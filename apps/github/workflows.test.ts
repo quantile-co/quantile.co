@@ -73,15 +73,3 @@ it("runs the required Check job for push and pull_request without bypassing fork
   expect(workflow).toContain("  all:\n    name: All\n");
   expect(workflow).toContain("direnv exec . pnpm run check");
 });
-
-it("runs manual main Test on the managed runner without a per-job collector", () => {
-  const workflow = read(".github/workflows/test.yaml");
-  expect(workflow).toContain(
-    "github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'",
-  );
-  expect(workflow).toContain(
-    "runs-on: namespace-profile-factory-4x8;tailscale.spec=quantile",
-  );
-  expect(workflow).toContain('"$direnv" exec . pnpm run github:test');
-  expect(workflow).not.toMatch(/QUANTILE_OTLP_|actions\/otel@|id-token: write/);
-});

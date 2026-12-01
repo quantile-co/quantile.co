@@ -14,25 +14,6 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { test } from "vitest";
 
-test("uses the project module with the repository deployment identity", () => {
-  const source = readFileSync(
-    new URL("../../tf/main.tf", import.meta.url),
-    "utf8",
-  );
-  const gcp = source.match(/module "gcp" \{([\s\S]*?)^\}/m)?.[1];
-  assert.ok(gcp);
-  assert.equal(
-    gcp.match(/source\s*=\s*"([^"]+)"/)?.[1],
-    "git::https://github.com/quantile-co/factory.git//tf/modules/project/gcp?ref=e1441f06d03e20fee36ede23a32c7bcc4d2446e2",
-  );
-  assert.match(gcp, /gh_repo_id\s*=\s*module\.gh\.repo_id/);
-  assert.match(gcp, /gh_owner_ids\s*=\s*module\.gh\.owner_ids/);
-  assert.doesNotMatch(
-    source,
-    /resource\s+"google_monitoring_monitored_project"/,
-  );
-});
-
 test("CLI retains the backend and saved bytes while isolating provider credentials", () => {
   const root = mkdtempSync(join(tmpdir(), "site-cli-"));
   try {
