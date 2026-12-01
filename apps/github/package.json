@@ -8,5 +8,8 @@
   "dependencies": {
     "@quantile-co/factory-github": "0.1.1",
     "commander": "15.1.0"
+  },
+  "devDependencies": {
+    "yaml": "2.9.1"
   }
 }

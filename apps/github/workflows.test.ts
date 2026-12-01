@@ -1,26 +1,13 @@
 // biome-ignore-all lint/suspicious/noTemplateCurlyInString: GitHub expressions are literal workflow source.
-import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
+import { parse } from "yaml";
 
 const read = (path: string) =>
   readFileSync(new URL(`../../${path}`, import.meta.url), "utf8");
 
 function workflow(phase: string) {
-  return JSON.parse(
-    // BaseLoader leaves Actions keys such as "on" and scalar values as text.
-    execFileSync(
-      "python3",
-      [
-        "-c",
-        "import json,sys,yaml; json.dump(yaml.load(sys.stdin, Loader=yaml.BaseLoader), sys.stdout)",
-      ],
-      {
-        input: read(`.github/workflows/${phase}.yaml`),
-        encoding: "utf8",
-      },
-    ),
-  );
+  return parse(read(`.github/workflows/${phase}.yaml`));
 }
 
 it("provisions the repository bank with ephemeral credentials only in protected Plan/Apply", () => {
@@ -42,7 +29,7 @@ it("provisions the repository bank with ephemeral credentials only in protected 
     const data = workflow(phase);
     expect(data.concurrency).toEqual({
       group: "site-production",
-      "cancel-in-progress": "false",
+      "cancel-in-progress": false,
     });
     expect(data.env?.HINDSIGHT_API_TOKEN).toBeUndefined();
     const job = data.jobs.infrastructure;
@@ -92,7 +79,7 @@ it.each(["check", "test"])(
       steps.find((step) => step.uses?.startsWith("actions/checkout@"))?.with?.[
         "persist-credentials"
       ],
-    ).toBe("false");
+    ).toBe(false);
     const task = steps.find((step) =>
       step.run?.includes(
         phase === "check" ? "pnpm run check" : "pnpm run github:test",
