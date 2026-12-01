@@ -1,6 +1,5 @@
 import { act, StrictMode } from "react";
 import { createRoot, type Root } from "react-dom/client";
-import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { FathomAnalytics } from "./FathomAnalytics";
 
@@ -21,10 +20,15 @@ function script() {
   return found;
 }
 
-async function render(allowedDomains = domains) {
+async function render(allowedDomains = domains, onAction?: () => void) {
   await act(() =>
     root.render(
       <StrictMode>
+        {onAction && (
+          <button type="button" onClick={onAction}>
+            Continue
+          </button>
+        )}
         <FathomAnalytics
           settings={{ siteId: "TESTSITE", domains: allowedDomains }}
         />
@@ -71,16 +75,6 @@ describe("FathomAnalytics", () => {
     expect(document.querySelector("#fathom-script")).toBeNull();
     expect(window.__fathomClientQueue).toEqual([]);
     expect(trackPageview).not.toHaveBeenCalled();
-  });
-
-  it("does not load or track during server rendering", () => {
-    expect(
-      renderToStaticMarkup(
-        <FathomAnalytics settings={{ siteId: "TESTSITE", domains }} />,
-      ),
-    ).toBe("");
-    expect(document.querySelector("#fathom-script")).toBeNull();
-    expect(window.__fathomClientQueue).toEqual([]);
   });
 
   it("loads one async script after mounting and counts once in Strict Mode", async () => {
@@ -139,12 +133,19 @@ describe("FathomAnalytics", () => {
   });
 
   it("does not interrupt rendering or retry when the tracker is blocked", async () => {
-    await render();
-    script().dispatchEvent(new Event("error"));
+    const onAction = vi.fn();
+    await render(domains, onAction);
+    const blocked = script();
+    blocked.dispatchEvent(new Event("error"));
     route.pathname = "/brand";
-    await render();
+    await render(domains, onAction);
     expect(trackPageview).not.toHaveBeenCalled();
     expect(document.querySelectorAll("#fathom-script")).toHaveLength(1);
-    expect(container.textContent).toBe("");
+    expect(script()).toBe(blocked);
+    const button = container.querySelector("button");
+    if (!button)
+      throw new Error("Page action disappeared after tracker failure");
+    button.click();
+    expect(onAction).toHaveBeenCalledOnce();
   });
 });

@@ -16,6 +16,11 @@ const meta = {
     ),
   ],
   play: async ({ canvas }) => {
+    const main = canvas.getByRole("main");
+    await expect(main).toHaveAttribute("id", "main-content");
+    await expect(
+      canvas.getByRole("link", { name: "Skip to content" }),
+    ).toHaveAttribute("href", `#${main.id}`);
     await expect(
       canvas.getByRole("heading", { name: "Page not found." }),
     ).toBeVisible();

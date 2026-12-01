@@ -71,7 +71,10 @@ describe("Fathom build settings", () => {
 
   it("rejects a malformed site ID without exposing the supplied value", () => {
     expect(() =>
-      readFathomSettings({ ...configured, NEXT_PUBLIC_FATHOM_SITE_ID: "bad" }),
-    ).toThrow("Invalid Fathom configuration.");
+      readFathomSettings({
+        ...configured,
+        NEXT_PUBLIC_FATHOM_SITE_ID: "invalid-fixture-id",
+      }),
+    ).toThrow(/^Invalid Fathom configuration\.$/);
   });
 });
