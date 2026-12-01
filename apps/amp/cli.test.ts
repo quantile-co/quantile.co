@@ -21,7 +21,7 @@ vi.mock("@quantile-co/factory-amp", () => ({
 import { connect, resume, setup } from "@quantile-co/factory-amp";
 import { cli } from "./cli";
 
-it("delegates this repository and replaces only retired Factory plugins with its unified bundle", async () => {
+it("upgrades the installed plugin without replacing consumer-owned plugins", async () => {
   const temporary = mkdtempSync(join(tmpdir(), "site-amp-"));
   vi.stubEnv("XDG_CONFIG_HOME", temporary);
   try {
@@ -48,25 +48,28 @@ it("delegates this repository and replaces only retired Factory plugins with its
     expect(readFileSync(join(directory, "unrelated.js"), "utf8")).toBe(
       "unrelated",
     );
-    await cli.parseAsync(
-      ["resume", "--directory", "/disposable/repo", "--thread", "test-thread"],
-      { from: "user" },
-    );
-    expect(resume).toHaveBeenCalledWith(
-      { repository: "quantile-co/quantile.co", thread: "test-thread" },
-      "/disposable/repo",
-    );
-    await cli.parseAsync(
-      ["connect", "--thread", "test-thread", "--title", "Manual test"],
-      { from: "user" },
-    );
-    expect(connect).toHaveBeenCalledWith({
-      repository: "quantile-co/quantile.co",
-      thread: "test-thread",
-      title: "Manual test",
-    });
   } finally {
     vi.unstubAllEnvs();
     rmSync(temporary, { recursive: true, force: true });
   }
+});
+
+it("delegates connect and resume with the public repository identity", async () => {
+  await cli.parseAsync(
+    ["resume", "--directory", "/disposable/repo", "--thread", "test-thread"],
+    { from: "user" },
+  );
+  expect(resume).toHaveBeenCalledWith(
+    { repository: "quantile-co/quantile.co", thread: "test-thread" },
+    "/disposable/repo",
+  );
+  await cli.parseAsync(
+    ["connect", "--thread", "test-thread", "--title", "Manual test"],
+    { from: "user" },
+  );
+  expect(connect).toHaveBeenCalledWith({
+    repository: "quantile-co/quantile.co",
+    thread: "test-thread",
+    title: "Manual test",
+  });
 });

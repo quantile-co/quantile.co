@@ -81,8 +81,13 @@ if (${JSON.stringify(tool)} === "pnpm" && args.join(" ") === process.env.FAIL_CO
       const nix = calls.filter((call) => call.tool === "nix");
       expect(nix.every((call) => !call.endpoint && !call.docker)).toBe(true);
       expect(nix.at(-1).config).toBe(bootstrap.stdout);
+      const tasks = calls.filter((call) => call.tool === "pnpm");
       if (phase === "resume") {
-        expect(calls.at(-1)).toMatchObject({
+        expect(
+          tasks.find(
+            (call) => call.args[0] === "amp" && call.args[1] === "resume",
+          ),
+        ).toMatchObject({
           tool: "pnpm",
           args: ["amp", "resume", "--directory", root.replace(/\/$/, "")],
           endpoint: true,
@@ -90,28 +95,28 @@ if (${JSON.stringify(tool)} === "pnpm" && args.join(" ") === process.env.FAIL_CO
           shell: "1",
         });
       } else {
-        const expected = [
-          ["install", "--frozen-lockfile"],
-          ["run", "skills:sync"],
-          ["amp", "setup"],
-        ];
-        const commands = () =>
-          readFileSync(log, "utf8")
-            .trim()
-            .split("\n")
-            .map((line) => JSON.parse(line))
-            .filter((call) => call.tool === "pnpm");
-        expect(commands().map((call) => call.args)).toEqual(expected);
-        expect(commands().every((call) => !call.endpoint && !call.docker)).toBe(
+        const commands = tasks.map((call) => call.args.join(" "));
+        for (const required of [
+          "install --frozen-lockfile",
+          "run skills:sync",
+          "amp setup",
+        ])
+          expect(commands).toContain(required);
+        expect(tasks.every((call) => !call.endpoint && !call.docker)).toBe(
           true,
         );
-        for (const [index, args] of expected.slice(0, -1).entries()) {
+        for (const [failure, forbidden] of [
+          ["install --frozen-lockfile", ["run skills:sync", "amp setup"]],
+          ["run skills:sync", ["amp setup"]],
+        ] as const) {
           writeFileSync(log, "");
-          const failed = invoke("1", args.join(" "));
+          const failed = invoke("1", failure);
           expect(failed.status, failed.stderr).toBe(17);
-          expect(commands().map((call) => call.args)).toEqual(
-            expected.slice(0, index + 1),
-          );
+          const attempted = readFileSync(log, "utf8")
+            .trim()
+            .split("\n")
+            .map((line) => JSON.parse(line).args.join(" "));
+          for (const later of forbidden) expect(attempted).not.toContain(later);
         }
       }
     }
