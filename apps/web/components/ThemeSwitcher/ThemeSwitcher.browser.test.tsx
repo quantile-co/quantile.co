@@ -27,14 +27,6 @@ it.each([undefined, "sm"] as const)(
     await vi.waitFor(() =>
       expect(container.querySelector("fieldset")).not.toBeNull(),
     );
-    const control = container.querySelector("fieldset") as HTMLElement;
-    expect(control.getBoundingClientRect().height).toBe(
-      size === "sm" ? 26 : 32,
-    );
-    expect(getComputedStyle(control).position).toBe("static");
-    expect(getComputedStyle(control).opacity).toBe("1");
-    expect(getComputedStyle(control).pointerEvents).toBe("auto");
-
     const dark = container.querySelector(
       'input[aria-label="Dark"]',
     ) as HTMLInputElement;

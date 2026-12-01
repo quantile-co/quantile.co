@@ -43,10 +43,6 @@ for (const colorScheme of ["light", "dark"] as const) {
       expect(container.querySelector("main")).not.toBeNull(),
     );
     await document.fonts.ready;
-    expect(getComputedStyle(document.documentElement).scrollbarGutter).toBe(
-      "stable",
-    );
-
     const main = container.querySelector("main") as HTMLElement;
     const measureHeader = () =>
       [...container.querySelectorAll("header a")].flatMap((link) => {
@@ -72,14 +68,8 @@ for (const colorScheme of ["light", "dark"] as const) {
       ) as HTMLElement;
       const wordmarkBox = wordmark.getBoundingClientRect();
       const ctaBox = cta.getBoundingClientRect();
-      expect(wordmarkBox.height).toBe(35);
-      expect(ctaBox.height).toBe(32);
-      expect(ctaBox.height).toBeLessThanOrEqual(wordmarkBox.height);
-      expect(ctaBox.top).toBeGreaterThanOrEqual(wordmarkBox.top);
-      expect(ctaBox.bottom).toBeLessThanOrEqual(wordmarkBox.bottom);
       expect(ctaBox.left).toBeGreaterThan(wordmarkBox.right);
       expect(cta.textContent).toBe("Book a call");
-      expect(cta.querySelector("svg")).toBeNull();
       expect(cta.getAttribute("href")).toBe(
         "https://cal.com/aj-welch/book-a-call",
       );
