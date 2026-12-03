@@ -1,6 +1,6 @@
 { pkgs, factory }:
 {
-  toolingConfigFile = factory.biome.formatFile "vitest.config.mts" (
+  toolingConfigFile = factory.oxfmt.formatFile "vitest.config.mts" (
     pkgs.writeText "vitest.config.mts" ''
       import { fileURLToPath } from "node:url";
       import { defineConfig } from "vitest/config";
@@ -10,7 +10,7 @@
       });
     ''
   );
-  configFile = factory.biome.formatFile "vitest.config.mts" (
+  configFile = factory.oxfmt.formatFile "vitest.config.mts" (
     pkgs.writeText "vitest.config.mts" ''
       import path from "node:path";
       import { fileURLToPath } from "node:url";
@@ -20,7 +20,7 @@
 
       const dirname = path.dirname(fileURLToPath(import.meta.url));
       const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH;
-      if (!executablePath) {
+      if (executablePath === undefined || executablePath === "") {
         throw new Error("Enter the direnv shell to use the pinned Playwright browser.");
       }
       const browser = () => ({
@@ -32,7 +32,7 @@
       });
 
       export default defineConfig({
-        resolve: { alias: { "@": dirname } },
+        resolve: { alias: { "@": path.join(dirname, "src") } },
         test: {
           projects: [
             {
@@ -49,9 +49,7 @@
                 name: "unit",
                 environment: "node",
                 include: [
-                  "app/**/*.test.{ts,tsx}",
-                  "components/**/*.test.{ts,tsx}",
-                  "lib/**/*.test.ts",
+                  "src/**/*.test.{ts,tsx}",
                   "*.test.ts",
                 ],
                 exclude: ["**/*.browser.test.{ts,tsx}"],
@@ -61,11 +59,11 @@
               extends: true,
               resolve: { alias: { "next/image": fileURLToPath(import.meta.resolve("@quantile-co/quantile.co-testing/next-image")) } },
               optimizeDeps: {
-                include: ["@mantine/hooks", "@tabler/icons-react", "fathom-client", "next/navigation", "react-dom", "react-dom/client"],
+                include: ["next-themes", "lucide-react", "fathom-client", "next/navigation", "react-dom", "react-dom/client"],
               },
               test: {
                 name: "browser",
-                include: ["app/**/*.browser.test.tsx", "components/**/*.browser.test.tsx"],
+                include: ["src/**/*.browser.test.tsx"],
                 browser: browser(),
               },
             },

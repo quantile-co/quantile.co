@@ -10,13 +10,9 @@ authoritative, not recalled memory or historical guides.
 **README edits require explicit approval.** Preserve approved marketing copy.
 Keep this root index; do not recreate nested `AGENTS.md` files.
 
-The application has a consulting letter at `/`, `/brand` downloads and a minimal
-404. The homepage has no header and only centered, stacked copyright/theme
-controls at the bottom. Brand and 404 share a header pairing
-the home wordmark with an arrow-free “Book a call” CTA, plus the theme footer. Newsletter, article, subscription and campaign UI/routes are removed.
-There is no Checkout, webhook, transactional email, welcome route or application
-database. Preserve approved copy. Source cleanup does not establish production
-retirement.
+The App Router site lives under `apps/web/src`. The newsletter grid at `/`, archive at `/newsletter`, and articles at `/newsletter/[slug]` use local Markdown. The subscribe UI has no submission backend. The main consulting letter is at `/consulting`; `/lp/trust` is a noindex campaign. Brand downloads and 404 share a booking header. Preserve approved copy and assets. There is no application database, checkout, webhook or transactional email.
+
+Keep routes thin and product code under `features/`. Consulting owns campaigns and uses the `lp` shell, never the reverse. Prefer native HTML and custom Tailwind-styled components; use a direct Radix dependency only for interaction behavior that needs it. Do not copy shadcn components. Scope custom CSS beside its owner.
 
 Check and manual main-only Test use Factory’s public context: read-only contents,
 no job environment or reusable secrets, and only job-local writable caches. Fork

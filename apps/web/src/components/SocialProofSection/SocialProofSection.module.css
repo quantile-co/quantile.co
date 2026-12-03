@@ -1,0 +1,132 @@
+.section {
+  --proof-foreground: currentColor;
+  --proof-scale: 1;
+  --proof-row-gap: 0.1875rem;
+  container-type: inline-size;
+  color: inherit;
+}
+
+.experienceGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: clamp(0.25rem, 1cqw, 1rem);
+}
+
+.proofCard {
+  --company-logo-size: calc(clamp(1.5rem, 5cqw, 3rem) * var(--proof-scale));
+
+  display: grid;
+  min-width: 0;
+  grid-template-rows: 1fr auto;
+  gap: var(--proof-row-gap);
+  font-size: clamp(0.75rem, 2.1cqw, 1.125rem);
+}
+
+.companyHeader {
+  display: grid;
+  grid-template-columns: var(--company-logo-size) minmax(0, 1fr);
+  align-items: center;
+  gap: 0.125rem clamp(0.1875rem, 0.75cqw, 0.5rem);
+}
+
+.mediaSquare {
+  display: grid;
+  width: 100%;
+  aspect-ratio: 1;
+  border: 1px solid var(--proof-foreground);
+  border-radius: 0.25rem;
+  place-items: center;
+}
+
+.googleMark {
+  width: 60%;
+  height: 60%;
+  background-color: var(--proof-foreground);
+  mask: url("./google-mark.svg") center / contain no-repeat;
+}
+
+.companyMarkImage {
+  width: 54%;
+  height: 54%;
+  background-color: var(--proof-foreground);
+  mask: var(--logo-image) center / contain no-repeat;
+}
+
+.proofTitle {
+  margin: 0;
+  font-size: calc(clamp(0.625rem, 3.8cqw, 1.25rem) * var(--proof-scale));
+  white-space: nowrap;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.experienceContext {
+  color: var(--proof-foreground);
+  font-size: calc(min(1.9cqw, 0.75rem) * var(--proof-scale));
+  letter-spacing: -0.05em;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.customerLogos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  gap: var(--proof-row-gap);
+}
+
+.customers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+}
+
+.proofCard[data-company="Chartio"] .customers {
+  grid-template-columns: 1.1fr 1.1fr 0.8fr;
+}
+
+.customer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  gap: 0.125rem;
+}
+
+.customerName {
+  font-size: calc(clamp(0.45rem, 1cqw, 0.75rem) * var(--proof-scale));
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.customerLogo {
+  width: min(
+    calc(1rem * var(--proof-scale)),
+    calc(var(--company-logo-size) * 0.55)
+  );
+  height: min(
+    calc(1rem * var(--proof-scale)),
+    calc(var(--company-logo-size) * 0.55)
+  );
+  background-color: var(--proof-foreground);
+  mask: var(--logo-image) left center / contain no-repeat;
+}
+
+@media (min-width: 62em) {
+  .section {
+    --proof-scale: 1.1;
+  }
+}
+
+@media (min-width: 75em) {
+  .section {
+    --proof-scale: 1.2;
+  }
+}
+
+@media (forced-colors: active) {
+  .mediaSquare {
+    border-color: CanvasText;
+  }
+}

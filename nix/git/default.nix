@@ -20,6 +20,7 @@
       storybook-static/
       **/__screenshots__/
       .vitest-attachments/
+      .vitest/
       .DS_Store
       *.pem
       *-debug.log*

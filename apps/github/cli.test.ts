@@ -114,10 +114,11 @@ else if(a[0] !== "storage" || a[1] !== "cp") process.exit(82);
       );
     }
     assert.match(readFileSync(join(root, "summary"), "utf8"), /456\/1\/42/);
-    const providers = readFileSync(providerLog, "utf8")
-      .trim()
-      .split("\n")
-      .map((line) => JSON.parse(line));
+    const providers: { args: string[]; env: NodeJS.ProcessEnv }[] =
+      readFileSync(providerLog, "utf8")
+        .trim()
+        .split("\n")
+        .map((line) => JSON.parse(line));
     assert.deepEqual(providers[0].args, [
       "-chdir=tf",
       "init",
@@ -147,7 +148,10 @@ else if(a[0] !== "storage" || a[1] !== "cp") process.exit(82);
       assert.equal(call.env.TF_VAR_unapproved, undefined);
       assert.equal(call.env.TF_BACKEND_PREFIX, undefined);
     }
-    const storage = readFileSync(storageLog, "utf8")
+    const storage: { args: string[]; env: NodeJS.ProcessEnv }[] = readFileSync(
+      storageLog,
+      "utf8",
+    )
       .trim()
       .split("\n")
       .map((line) => JSON.parse(line));

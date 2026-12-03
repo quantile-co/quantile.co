@@ -7,7 +7,6 @@ export default function BrowserImage({
   ...props
 }: ComponentProps<"img"> & { fill?: boolean }) {
   return (
-    // biome-ignore lint/performance/noImgElement: The browser test runner runs in Vite, not Next.js.
     <img
       alt={alt ?? ""}
       {...props}

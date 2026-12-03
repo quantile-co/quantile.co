@@ -1,4 +1,3 @@
-// biome-ignore-all lint/suspicious/noTemplateCurlyInString: GitHub expressions are literal workflow source.
 import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import { parse } from "yaml";
@@ -76,14 +75,14 @@ it.each(["check", "test"])(
       env?: Record<string, string>;
     }[];
     expect(
-      steps.find((step) => step.uses?.startsWith("actions/checkout@"))?.with?.[
-        "persist-credentials"
-      ],
+      steps.find((step) => step.uses?.startsWith("actions/checkout@") === true)
+        ?.with?.["persist-credentials"],
     ).toBe(false);
-    const task = steps.find((step) =>
-      step.run?.includes(
-        phase === "check" ? "pnpm run check" : "pnpm run github:test",
-      ),
+    const task = steps.find(
+      (step) =>
+        step.run?.includes(
+          phase === "check" ? "pnpm run check" : "pnpm run github:test",
+        ) === true,
     );
     expect(task).toBeDefined();
     expect(

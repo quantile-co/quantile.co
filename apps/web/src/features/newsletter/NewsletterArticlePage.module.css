@@ -1,0 +1,183 @@
+.article {
+  container: newsletter-article / inline-size;
+  padding-block: 2rem 1rem;
+}
+
+.bylineRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+  text-wrap: pretty;
+}
+
+.summary,
+.prose {
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+
+.summary {
+  color: var(--site-text-secondary);
+}
+
+@media (min-width: 48em) {
+  .summary,
+  .prose {
+    font-size: 1.25rem;
+  }
+}
+
+.prose :where(h1, h2, h3, h4, h5, h6) {
+  margin-block: 1.6rem 0.625rem;
+  font-weight: 700;
+}
+
+.prose h1 {
+  margin-top: 3rem;
+  font-size: 2.125rem;
+  line-height: 1.3;
+}
+
+.prose h2 {
+  margin-top: 2rem;
+  font-size: 1.625rem;
+  line-height: 1.35;
+}
+
+.prose h3 {
+  font-size: 1.375rem;
+  line-height: 1.4;
+}
+
+.prose h4 {
+  font-size: 1.125rem;
+  line-height: 1.45;
+}
+
+.prose :where(h5, h6) {
+  margin-top: 1rem;
+  line-height: 1.5;
+}
+
+.prose h5 {
+  font-size: 1rem;
+}
+
+.prose h6 {
+  font-size: 0.875rem;
+}
+
+.prose p {
+  margin-bottom: 1.25rem;
+}
+
+.prose :not(pre) > code {
+  padding: 1px 5px;
+  border-radius: 0.25rem;
+  background: var(--site-surface-raised-hover);
+  font-size: 0.75rem;
+}
+
+.prose :where(ul, ol) {
+  margin-block: 1em 1rem;
+  padding-inline-start: 2rem;
+}
+
+.prose ul {
+  list-style: disc;
+}
+
+.prose ol {
+  list-style: decimal;
+}
+
+.prose > :first-child {
+  margin-top: 0;
+}
+
+.prose > :last-child {
+  margin-bottom: 0;
+}
+
+.prose :where(p, li) a {
+  color: var(--site-text-primary);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+@media (hover: hover) {
+  .prose :where(p, li) a:hover {
+    color: var(--site-text-secondary);
+    text-decoration: underline;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prose :where(p, li) a {
+    transition: none;
+  }
+}
+
+.forwarded {
+  display: grid;
+  grid-template-columns: minmax(0, max-content) minmax(13rem, 1fr);
+  align-items: center;
+  gap: 0.5rem;
+  margin-block: -1.25rem;
+  padding-block: 1.25rem;
+  border-block: 1px solid var(--site-divider-color);
+}
+
+.forwardedPrompt {
+  min-width: 0;
+  text-align: start;
+  text-wrap: balance;
+}
+
+.forwardedPrompt > span {
+  display: block;
+}
+
+.forwardedForm {
+  min-width: 0;
+}
+
+.forwardedForm > form {
+  max-width: none;
+}
+
+@container newsletter-article (min-width: 43rem) {
+  .forwardedPrompt > span {
+    display: inline;
+  }
+}
+
+@container newsletter-article (max-width: 28rem) {
+  .forwarded {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .forwardedPrompt {
+    text-wrap: pretty;
+  }
+
+  .forwardedPrompt > span {
+    display: inline;
+  }
+}
+
+.image {
+  width: 100%;
+  height: auto;
+  border-radius: 0.25rem;
+}

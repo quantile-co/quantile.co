@@ -1,6 +1,6 @@
 { pkgs, factory }:
 {
-  configFile = factory.biome.formatFile "next.config.ts" (
+  configFile = factory.oxfmt.formatFile "next.config.ts" (
     pkgs.writeText "next.config.ts" ''
       import path from "node:path";
       import { fileURLToPath } from "node:url";
@@ -59,9 +59,6 @@
           ];
         },
         images: { unoptimized: true },
-        experimental: {
-          optimizePackageImports: ["@mantine/core", "@mantine/hooks"],
-        },
       } satisfies NextConfig;
 
       export default nextConfig;

@@ -1,0 +1,173 @@
+.page {
+  --letter-font-size: 1rem;
+  --section-gap: clamp(2rem, 6vw, 4rem);
+  container-type: inline-size;
+}
+
+.proof {
+  --site-page-padding: 0px;
+
+  min-width: 0;
+  margin-bottom: 1em;
+}
+
+.letter {
+  width: 100%;
+  margin-inline: auto;
+  color: var(--site-text-primary);
+  font-size: var(--letter-font-size);
+  font-weight: 400;
+  letter-spacing: var(--letter-tracking, normal);
+  line-height: var(--letter-line-height, 1.55);
+  overflow-wrap: break-word;
+}
+
+.videoPlaceholder {
+  display: grid;
+  aspect-ratio: 16 / 9;
+  align-content: center;
+  justify-items: center;
+  border: 1px solid var(--site-surface-outline);
+  border-radius: 0.25rem;
+  margin-top: 2.25rem;
+  background: #000;
+  color: #fff;
+  gap: 0.75rem;
+}
+
+.videoPlaceholder p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.videoPlay {
+  display: grid;
+  width: clamp(3rem, 6vw, 4.5rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff;
+  color: #000;
+  place-items: center;
+}
+
+.videoPlay svg {
+  translate: 2px 0;
+}
+
+.letter[data-with-video] {
+  padding-top: var(--section-gap);
+}
+
+.letter > p {
+  margin: 0 0 1em;
+  text-box-edge: cap alphabetic;
+}
+
+.letter > p:first-child {
+  text-box-trim: trim-start;
+}
+
+.letter strong {
+  font-weight: 500;
+}
+
+.letter :where(p:not(.signature), li) a {
+  color: var(--site-text-primary);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.letterClosing {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.letter .signature {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125em;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.signature a {
+  font-size: max(1rem, 0.9375em);
+  line-height: 1.5;
+  width: fit-content;
+  border-radius: 0.125rem;
+  color: var(--site-text-secondary);
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+@media (hover: hover) {
+  .letter :where(p:not(.signature), li) a:hover {
+    color: var(--site-text-secondary);
+  }
+
+  .signature a:hover {
+    color: var(--site-text-primary);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letter :where(p:not(.signature), li) a,
+  .signature a {
+    transition: none;
+  }
+}
+
+.letterAction {
+  display: flex;
+}
+
+.letterAction > a {
+  min-width: calc(var(--letter-font-size) * 5.2);
+  height: auto;
+  min-height: 32px;
+  margin-block: 2px;
+  padding-inline: 1em;
+  font-size: max(1rem, calc(var(--letter-font-size) * 0.875));
+}
+
+.postscript {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: var(--letter-font-size);
+  font-size: 1rem;
+  text-align: center;
+}
+
+.postscript > p {
+  max-width: 44ch;
+  margin: 0;
+  font-size: var(--letter-font-size);
+  font-style: italic;
+  text-wrap: balance;
+}
+
+@media (max-width: 48em) {
+  .videoPlaceholder {
+    margin-top: 1.75rem;
+  }
+}
+
+@media (max-width: 47.9375em) {
+  .letterClosing {
+    gap: 0.25rem;
+  }
+
+  .postscript {
+    width: 100%;
+    max-width: 20rem;
+    margin-inline: auto;
+    margin-top: calc(var(--section-gap) * 1.5);
+    padding-bottom: calc(var(--section-gap) * 0.5);
+  }
+}

@@ -60,9 +60,6 @@ const nextConfig = {
     ];
   },
   images: { unoptimized: true },
-  experimental: {
-    optimizePackageImports: ["@mantine/core", "@mantine/hooks"],
-  },
 } satisfies NextConfig;
 
 export default nextConfig;

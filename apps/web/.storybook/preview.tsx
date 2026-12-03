@@ -1,8 +1,7 @@
-import "@fontsource-variable/outfit";
-import "../app/globals.css";
-import { type MantineColorScheme, MantineProvider } from "@mantine/core";
+import "../src/styles/preview-font.css";
+import "../src/styles/globals.css";
 import type { Preview } from "@storybook/nextjs-vite";
-import { theme } from "../app/theme";
+import { ThemeProvider } from "next-themes";
 
 const preview: Preview = {
   initialGlobals: { theme: "light" },
@@ -33,22 +32,18 @@ const preview: Preview = {
   },
   decorators: [
     (Story, context) => {
-      const colorScheme = context.globals.theme as MantineColorScheme;
+      const colorScheme =
+        context.globals.theme === "auto" ? "system" : context.globals.theme;
       return (
-        <MantineProvider
+        <ThemeProvider
           key={colorScheme}
-          theme={theme}
-          defaultColorScheme={colorScheme}
-          colorSchemeManager={{
-            get: () => colorScheme,
-            set: () => {},
-            subscribe: () => {},
-            unsubscribe: () => {},
-            clear: () => {},
-          }}
+          attribute="class"
+          defaultTheme={colorScheme}
+          storageKey={`storybook-theme-${colorScheme}`}
+          enableSystem
         >
           <Story />
-        </MantineProvider>
+        </ThemeProvider>
       );
     },
   ],

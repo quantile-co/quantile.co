@@ -30,17 +30,17 @@ describe("brand asset commands", () => {
 
   it("reports stale and missing assets without repairing them during checks", async () => {
     await generateBrandAssets(root);
-    const stale = path.join(root, "app/icon.svg");
-    const missing = path.join(root, "app/favicon.ico");
+    const stale = path.join(root, "src/app/icon.svg");
+    const missing = path.join(root, "src/app/favicon.ico");
     await writeFile(stale, "outdated");
     await rm(missing);
 
     expect(await checkBrandAssets(root)).toBe(1);
     expect(console.error).toHaveBeenCalledWith(
-      expect.stringContaining("app/icon.svg"),
+      expect.stringContaining("src/app/icon.svg"),
     );
     expect(console.error).toHaveBeenCalledWith(
-      expect.stringContaining("app/favicon.ico"),
+      expect.stringContaining("src/app/favicon.ico"),
     );
     expect(await readFile(stale, "utf8")).toBe("outdated");
     await expect(access(missing)).rejects.toMatchObject({ code: "ENOENT" });

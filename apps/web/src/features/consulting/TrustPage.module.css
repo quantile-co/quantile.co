@@ -1,0 +1,36 @@
+.campaign {
+  --campaign-width: min(61rem, calc(100vw * 695 / 1024));
+
+  padding-block: clamp(1.5rem, 4vw, 3rem) var(--section-gap);
+}
+
+.campaign main {
+  --letter-font-size: clamp(1rem, calc(100vw / 54), 1.5rem);
+  --letter-line-height: 1.4;
+  --letter-tracking: -0.025em;
+
+  width: var(--campaign-width);
+  max-width: none;
+  padding-inline: 0;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(1.75rem, calc(var(--campaign-width) * 63 / 976), 3.9375rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+
+@media (max-width: 48em) {
+  .campaign {
+    --campaign-width: calc(100cqw - 66px);
+  }
+}
+
+@media (max-width: 36em) {
+  .title {
+    font-size: clamp(1.3125rem, calc(var(--campaign-width) / 11.5), 1.875rem);
+  }
+}

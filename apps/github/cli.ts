@@ -20,7 +20,7 @@ interface Options {
 
 function required(name: string) {
   const value = process.env[name];
-  if (!value) throw new Error(`Missing ${name}`);
+  if (value === undefined || value === "") throw new Error(`Missing ${name}`);
   return value;
 }
 

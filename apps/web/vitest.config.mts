@@ -6,7 +6,7 @@ import { defineConfig } from "vitest/config";
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH;
-if (!executablePath) {
+if (executablePath === undefined || executablePath === "") {
   throw new Error(
     "Enter the direnv shell to use the pinned Playwright browser.",
   );
@@ -22,7 +22,7 @@ const browser = () => ({
 });
 
 export default defineConfig({
-  resolve: { alias: { "@": dirname } },
+  resolve: { alias: { "@": path.join(dirname, "src") } },
   test: {
     projects: [
       {
@@ -40,12 +40,7 @@ export default defineConfig({
         test: {
           name: "unit",
           environment: "node",
-          include: [
-            "app/**/*.test.{ts,tsx}",
-            "components/**/*.test.{ts,tsx}",
-            "lib/**/*.test.ts",
-            "*.test.ts",
-          ],
+          include: ["src/**/*.test.{ts,tsx}", "*.test.ts"],
           exclude: ["**/*.browser.test.{ts,tsx}"],
         },
       },
@@ -54,16 +49,15 @@ export default defineConfig({
         resolve: {
           alias: {
             "next/image": fileURLToPath(
-              import.meta.resolve(
-                "@quantile-co/quantile.co-testing/next-image",
-              ),
+              import.meta
+                .resolve("@quantile-co/quantile.co-testing/next-image"),
             ),
           },
         },
         optimizeDeps: {
           include: [
-            "@mantine/hooks",
-            "@tabler/icons-react",
+            "next-themes",
+            "lucide-react",
             "fathom-client",
             "next/navigation",
             "react-dom",
@@ -72,10 +66,7 @@ export default defineConfig({
         },
         test: {
           name: "browser",
-          include: [
-            "app/**/*.browser.test.tsx",
-            "components/**/*.browser.test.tsx",
-          ],
+          include: ["src/**/*.browser.test.tsx"],
           browser: browser(),
         },
       },

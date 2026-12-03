@@ -1,18 +1,18 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import * as fontkit from "fontkit";
+import { openSync, type Font } from "fontkit";
 import pngToIco from "png-to-ico";
 import sharp from "sharp";
 
 const fontUrl = new URL(
   import.meta.resolve("@fontsource/prompt/files/prompt-latin-800-italic.woff"),
 );
-const openedFont = fontkit.openSync(fileURLToPath(fontUrl));
+const openedFont = openSync(fileURLToPath(fontUrl));
 if (!("layout" in openedFont)) {
   throw new Error("Brand assets require a single font, not a font collection.");
 }
-const font: fontkit.Font = openedFont;
+const font: Font = openedFont;
 const generatedComment = "Generated brand asset. Do not edit.";
 const zinc50 = "#fafafa";
 const zinc950 = "#09090b";
@@ -245,21 +245,21 @@ async function buildAssets() {
   const brandOpenGraph = await png(brandSocialSvg(), 1200, 630);
 
   return new Map([
-    ["app/favicon.ico", await pngToIco(faviconPngs)],
-    ["app/icon.svg", Buffer.from(appIcon)],
-    ["app/apple-icon.png", await png(appleIcon, 180, 180)],
-    ["app/opengraph-image.png", openGraph],
-    ["app/opengraph-image.alt.txt", Buffer.from("Quantile wordmark\n")],
-    ["app/twitter-image.png", openGraph],
-    ["app/twitter-image.alt.txt", Buffer.from("Quantile wordmark\n")],
-    ["app/(root)/brand/opengraph-image.png", brandOpenGraph],
+    ["src/app/favicon.ico", await pngToIco(faviconPngs)],
+    ["src/app/icon.svg", Buffer.from(appIcon)],
+    ["src/app/apple-icon.png", await png(appleIcon, 180, 180)],
+    ["src/app/opengraph-image.png", openGraph],
+    ["src/app/opengraph-image.alt.txt", Buffer.from("Quantile wordmark\n")],
+    ["src/app/twitter-image.png", openGraph],
+    ["src/app/twitter-image.alt.txt", Buffer.from("Quantile wordmark\n")],
+    ["src/app/(root)/brand/opengraph-image.png", brandOpenGraph],
     [
-      "app/(root)/brand/opengraph-image.alt.txt",
+      "src/app/(root)/brand/opengraph-image.alt.txt",
       Buffer.from("Quantile wordmark above Brand assets\n"),
     ],
-    ["app/(root)/brand/twitter-image.png", brandOpenGraph],
+    ["src/app/(root)/brand/twitter-image.png", brandOpenGraph],
     [
-      "app/(root)/brand/twitter-image.alt.txt",
+      "src/app/(root)/brand/twitter-image.alt.txt",
       Buffer.from("Quantile wordmark above Brand assets\n"),
     ],
     ["public/images/brand/wordmark-dark.svg", Buffer.from(darkWordmark)],

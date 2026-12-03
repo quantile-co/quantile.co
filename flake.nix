@@ -2,7 +2,7 @@
   description = "Quantile marketing site";
 
   inputs = {
-    factory.url = "github:quantile-co/factory/f038b5f9d06666e553f094583e6c965be783b4bf";
+    factory.url = "github:quantile-co/factory/4a92113e5dd15c6216f05eeb5adb6566114c66bf";
     nixpkgs.follows = "factory/nixpkgs";
   };
 
@@ -123,7 +123,6 @@
               ];
             };
             files.entries = {
-              ".biome/no-literal-type-assertions.grit" = copy factory.biome.literalAssertionsPluginFile;
               ".semgrep/typescript" = copy (factory.semgrep.rulesDir + "/typescript");
               ".semgrep/tests/typescript" = copy (factory.semgrep.test.fixturesDir + "/typescript");
               "sonar-project.properties" = copy (
@@ -162,7 +161,9 @@
               ".husky/pre-push" = copy factory.husky.prePushFile;
               ".editorconfig" = copy factory.editorconfig.configFile;
               ".editorconfig-checker.json" = copy site.editorconfig.checker.configFile;
-              ".markdownlint-cli2.jsonc" = copy factory.markdownlint-cli2.configFile;
+              ".markdownlint-cli2.jsonc" = copy (
+                factory.oxfmt.formatFile ".markdownlint-cli2.jsonc" factory.markdownlint-cli2.configFile
+              );
               ".pre-commit-config.yaml" = copy factory.prek.configFile;
               ".gitleaks.toml" = copy factory.gitleaks.configFile;
               ".cz.toml" = copy factory.commitizen.configFile;
@@ -179,7 +180,9 @@
               ".vale.ini" = copy site.vale.configFile;
               ".vale" = copy factory.vale.stylesDirectory;
               ".yamllint.yaml" = copy factory.yamllint.configFile;
-              "biome.json" = copy site.biome.configFile;
+              ".oxlint/policy.mjs" = copy factory.oxlint.policyPluginFile;
+              ".oxlintrc.json" = copy site.ox.lintConfigFile;
+              ".oxfmtrc.json" = copy site.ox.formatConfigFile;
               "knip.json" = copy site.knip.configFile;
               "apps/web/next.config.ts" = copy site.next.configFile;
               "apps/web/postcss.config.cjs" = copy site.postcss.configFile;
@@ -214,10 +217,10 @@
               ".github/workflows/apply.yaml" = copy site.github.workflows.apply.configFile;
               ".github/dependabot.yml" = copy site.dependabot.configFile;
               ".pi/settings.json" = copy (
-                factory.biome.formatFile "settings.json" factory.hindsight.piSettingsFile
+                factory.oxfmt.formatFile "settings.json" factory.hindsight.piSettingsFile
               );
               ".pi/hindsight.json" = copy (
-                factory.biome.formatFile "hindsight.json" factory.hindsight.configFile
+                factory.oxfmt.formatFile "hindsight.json" factory.hindsight.configFile
               );
               ".semgrep/tf" = copy (factory.semgrep.rulesDir + "/tf");
               ".semgrep/tests/tf" = copy (factory.semgrep.test.fixturesDir + "/tf");

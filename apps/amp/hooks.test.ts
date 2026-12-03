@@ -79,7 +79,9 @@ if (${JSON.stringify(tool)} === "pnpm" && args.join(" ") === process.env.FAIL_CO
         .split("\n")
         .map((line) => JSON.parse(line));
       const nix = calls.filter((call) => call.tool === "nix");
-      expect(nix.every((call) => !call.endpoint && !call.docker)).toBe(true);
+      expect(
+        nix.every((call) => call.endpoint === false && call.docker === false),
+      ).toBe(true);
       expect(nix.at(-1).config).toBe(bootstrap.stdout);
       const tasks = calls.filter((call) => call.tool === "pnpm");
       if (phase === "resume") {
@@ -102,9 +104,11 @@ if (${JSON.stringify(tool)} === "pnpm" && args.join(" ") === process.env.FAIL_CO
           "amp setup",
         ])
           expect(commands).toContain(required);
-        expect(tasks.every((call) => !call.endpoint && !call.docker)).toBe(
-          true,
-        );
+        expect(
+          tasks.every(
+            (call) => call.endpoint === false && call.docker === false,
+          ),
+        ).toBe(true);
         for (const [failure, forbidden] of [
           ["install --frozen-lockfile", ["run skills:sync", "amp setup"]],
           ["run skills:sync", ["amp setup"]],

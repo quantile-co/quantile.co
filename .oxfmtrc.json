@@ -1,0 +1,21 @@
+{
+  "ignorePatterns": [
+    "*",
+    "!*/",
+    "!*.{js,jsx,ts,tsx,mjs,cjs,mts,cts,json,jsonc}",
+    "!*.{css,graphql,gql,html}",
+    "**/.next/**",
+    "**/dist/**",
+    "**/build/**",
+    ".pi/skills/**",
+    ".semgrep/**",
+    ".oxlint/**"
+  ],
+  "overrides": [
+    { "files": ["**/*.jsonc"], "options": { "trailingComma": "none" } }
+  ],
+  "printWidth": 80,
+  "sortImports": { "newlinesBetween": false },
+  "sortPackageJson": false,
+  "tabWidth": 2
+}

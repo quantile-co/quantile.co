@@ -1,0 +1,117 @@
+.page {
+  padding-block: 4rem 2rem;
+}
+
+.page main {
+  --letter-font-size: 1.125rem;
+  --letter-line-height: 1.55;
+  --letter-tracking: normal;
+
+  width: 100%;
+}
+
+.heading {
+  --consulting-title-size: clamp(2rem, 4vw, 3rem);
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.page h1 {
+  min-width: 0;
+  text-box-trim: trim-start;
+  text-box-edge: cap alphabetic;
+  font-size: var(--consulting-title-size);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+  text-align: start;
+  text-align-last: auto;
+  text-wrap: balance;
+}
+
+.portraitRow {
+  font-size: var(--consulting-title-size);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.portrait {
+  display: inline-block;
+  /* Preserve title leading and align the image top to its cap height. */
+  vertical-align: calc(1cap - var(--consulting-title-size) * 2);
+  width: calc(var(--consulting-title-size) * 2);
+  height: calc(var(--consulting-title-size) * 2);
+  border: 2px solid var(--site-text-primary);
+  border-radius: 0.25rem;
+  object-fit: cover;
+}
+
+.bulletColumns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1em clamp(1.5rem, 3vw, 3rem);
+  margin-bottom: var(--letter-font-size);
+}
+
+.bulletColumns h2 {
+  margin: 0 0 0.35em;
+  font-size: inherit;
+  font-weight: 600;
+  line-height: inherit;
+}
+
+.bulletColumns ul {
+  margin: 0;
+  list-style: disc;
+  padding-inline-start: 1.1em;
+}
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.footer p {
+  margin: 0;
+  color: var(--site-text-secondary);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1;
+  text-align: center;
+}
+
+@media (min-width: 36em) {
+  .bulletColumns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 48em) {
+  .page main {
+    --letter-font-size: 1.25rem;
+  }
+}
+
+/* Keep ordinary desktop-height viewports compact without changing typography. */
+@media (min-width: 64em) and (max-height: 70em) {
+  .page {
+    padding-bottom: 1.25rem;
+  }
+
+  .footer {
+    margin-top: 1rem;
+  }
+}
+
+@media (forced-colors: active) {
+  .portrait {
+    border-color: CanvasText;
+  }
+}

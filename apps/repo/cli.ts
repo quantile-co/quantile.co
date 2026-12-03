@@ -22,6 +22,13 @@ function run(
   }
   if (result.status !== 0) process.exit(result.status ?? 1);
 }
+const lintArgs = ["exec", "oxlint", "--ignore-path", ".gitignore"];
+
+// Keep the formatter on the previous source formats; other checks own YAML,
+// Markdown, and the remaining repository file types.
+const formatFiles =
+  "**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,json,jsonc,css,graphql,gql,html}";
+
 const [action, ...args] = process.argv.slice(2);
 if (args.length) throw new Error("Unexpected repository task arguments");
 switch (action) {
@@ -62,7 +69,9 @@ switch (action) {
       "check-tflint",
     ])
       run(command, [], { TF_DIR: "tf" });
-    run("pnpm", ["exec", "biome", "check", "."]);
+    run("pnpm", [...lintArgs, "."]);
+    run("pnpm", ["run", "lint:css"]);
+    run("pnpm", ["exec", "oxfmt", "--check", formatFiles]);
     run("pnpm", ["exec", "knip"]);
     run("check-sonarqube", [], { SONAR_HOST_URL, SONAR_TOKEN });
     break;
@@ -76,7 +85,9 @@ switch (action) {
       "fix-editorconfig-eof",
     ])
       run(command);
-    run("pnpm", ["exec", "biome", "check", "--write", "."]);
+    run("pnpm", ["run", "lint:css", "--fix"]);
+    run("pnpm", ["exec", "oxfmt", "--write", formatFiles]);
+    run("pnpm", [...lintArgs, "--fix", "."]);
     break;
   case "test":
     run("test-semgrep", [], { SEMGREP_TESTS_DIR: ".semgrep/tests" });

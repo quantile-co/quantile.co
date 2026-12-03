@@ -1,0 +1,20 @@
+.header {
+  position: sticky;
+  z-index: 1003;
+  top: 0;
+  border-bottom: 1px solid var(--site-divider-color);
+  background-color: color-mix(
+    in srgb,
+    var(--site-surface-raised) 92%,
+    transparent
+  );
+  backdrop-filter: blur(16px);
+}
+
+.wordmark {
+  display: block;
+  width: 102px;
+  height: 35px;
+  background-color: var(--site-text-primary);
+  mask: url("/images/brand/wordmark-dark.svg") center / contain no-repeat;
+}
