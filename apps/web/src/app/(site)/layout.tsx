@@ -1,13 +1,13 @@
 import type { ReactNode } from "react";
-import { CTAButton } from "@/components/CTAButton/CTAButton";
 import { Header } from "@/components/Header/Header";
+import { SiteNav } from "@/components/Header/SiteNav";
 import { SiteLayout } from "@/components/SiteLayout/SiteLayout";
 import { ThemeSwitcher } from "@/components/ThemeSwitcher/ThemeSwitcher";
 
-export default function BrandLayout({ children }: { children: ReactNode }) {
+export default function MainLayout({ children }: { children: ReactNode }) {
   return (
     <SiteLayout
-      header={<Header action={<CTAButton />} />}
+      header={<Header action={<SiteNav />} />}
       theme={<ThemeSwitcher />}
     >
       {children}

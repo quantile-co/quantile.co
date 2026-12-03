@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { CTAButton } from "@/components/CTAButton/CTAButton";
+import { BookingButton } from "@/components/CTAButton/CTAButton";
 import { SocialProofSection } from "@/components/SocialProofSection/SocialProofSection";
 import { LandingPage } from "@/features/lp/components/LandingPage/LandingPage";
 import { createPageMetadata } from "@/fns/metadata";
@@ -30,13 +30,13 @@ export default function TrustPage({
       proof={
         <SocialProofSection ariaLabel="Company experience and client work" />
       }
-      action={<CTAButton />}
+      action={<BookingButton />}
       showVideo
       postscript={
-        <>
+        <div className={classes.postscript}>
           <p>P.S. Subscribe to the AI newsletter for data leaders below.</p>
           {newsletterForm}
-        </>
+        </div>
       }
     >
       <p>

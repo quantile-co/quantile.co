@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect } from "storybook/test";
+import MainLayout from "@/app/(site)/layout";
 import { SkipLink } from "../../components/SkipLink/SkipLink";
 import Home from "./ConsultingPage";
 
@@ -10,7 +11,9 @@ const meta = {
     (Story) => (
       <div className="flex min-h-svh flex-col">
         <SkipLink href="#main-content">Skip to content</SkipLink>
-        <Story />
+        <MainLayout>
+          <Story />
+        </MainLayout>
       </div>
     ),
   ],

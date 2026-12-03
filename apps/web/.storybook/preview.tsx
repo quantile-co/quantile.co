@@ -1,4 +1,3 @@
-import "../src/styles/preview-font.css";
 import "../src/styles/globals.css";
 import type { Preview } from "@storybook/nextjs-vite";
 import { ThemeProvider } from "next-themes";
@@ -41,6 +40,7 @@ const preview: Preview = {
           defaultTheme={colorScheme}
           storageKey={`storybook-theme-${colorScheme}`}
           enableSystem
+          disableTransitionOnChange
         >
           <Story />
         </ThemeProvider>

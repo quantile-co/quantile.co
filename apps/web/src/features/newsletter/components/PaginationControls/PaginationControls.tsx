@@ -11,7 +11,7 @@ function pageNumbers(page: number, total: number): number[] {
 }
 
 const control =
-  "inline-flex size-[2.375rem] items-center justify-center rounded-xs text-sm font-medium text-(--site-text-secondary) hover:text-(--site-text-primary) aria-[current=page]:font-bold aria-[current=page]:text-(--site-text-primary) forced-colors:aria-[current=page]:outline";
+  "inline-flex size-[2.375rem] items-center justify-center rounded-xs text-sm font-medium text-(--site-text-secondary) [&:any-link:hover]:text-(--site-text-primary) aria-[current=page]:font-bold aria-[current=page]:text-(--site-text-primary) forced-colors:aria-[current=page]:outline";
 
 export function PaginationControls({
   page,

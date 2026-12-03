@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-export function NewsletterNav() {
+export function SiteNav() {
   const pathname = usePathname();
   return (
     <nav aria-label="Main navigation" className="flex items-center gap-1">

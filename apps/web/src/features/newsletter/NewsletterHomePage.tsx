@@ -53,7 +53,7 @@ export default async function Home({
       )}
       <div className="mx-auto max-w-(--site-width) px-(--site-page-padding) pb-8">
         <NewsletterHero>
-          <NewsletterSubscribeForm layout="compact" showLabel />
+          <NewsletterSubscribeForm />
         </NewsletterHero>
         <section
           aria-label="Newsletter articles"

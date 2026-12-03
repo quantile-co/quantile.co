@@ -11,7 +11,6 @@ export function LandingPage({
   showVideo = false,
   postscript,
   children,
-  footer,
 }: {
   className?: string;
   heading: ReactNode;
@@ -21,7 +20,6 @@ export function LandingPage({
   showVideo?: boolean;
   postscript?: ReactNode;
   children: ReactNode;
-  footer?: ReactNode;
 }) {
   return (
     <div className={`${classes.page} ${className ?? ""}`} id="top">
@@ -57,11 +55,8 @@ export function LandingPage({
             </p>
             <div className={classes.letterAction}>{action}</div>
           </div>
-          {postscript != null && (
-            <div className={classes.postscript}>{postscript}</div>
-          )}
+          {postscript}
         </article>
-        {footer}
       </main>
     </div>
   );

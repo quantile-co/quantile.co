@@ -31,37 +31,9 @@
 }
 
 .description {
-  margin: 1.25rem auto 0;
+  margin: 1.25rem auto 3rem;
   color: var(--site-text-secondary);
   font-size: clamp(1rem, 1.8vw, 1.25rem);
   line-height: 1.55;
   text-wrap: balance;
-}
-
-.homeLink {
-  display: inline-flex;
-  min-height: 44px;
-  padding: 0.75rem 1.25rem;
-  margin-top: calc(2rem * 1.5);
-  align-items: center;
-  justify-content: center;
-  border-radius: 999px;
-  background-color: var(--site-text-primary);
-  color: var(--site-background);
-  font-size: 0.875rem;
-  font-weight: 600;
-  gap: 0.625rem;
-  text-decoration: none;
-}
-
-@media (hover: hover) {
-  .homeLink:hover {
-    background-color: var(--site-text-secondary);
-    color: var(--site-background);
-  }
-}
-
-.homeLink:focus-visible {
-  outline: 2px solid var(--site-focus-ring);
-  outline-offset: 3px;
 }

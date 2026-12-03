@@ -5,7 +5,6 @@ import * as newsletter from "@/features/newsletter/server/articles";
 import { site } from "@/fns/metadata";
 import Article, { generateMetadata } from "./page";
 
-vi.mock("next/font/local", () => ({ default: () => ({ variable: "outfit" }) }));
 vi.mock("server-only", () => ({}));
 vi.mock("@/components/FathomAnalytics/FathomAnalytics", () => ({
   FathomAnalytics: () => null,

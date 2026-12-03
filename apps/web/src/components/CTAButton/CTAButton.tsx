@@ -1,13 +1,27 @@
-export function CTAButton() {
+import Link from "next/link";
+import type { ComponentProps } from "react";
+import classes from "./CTAButton.module.css";
+
+type CTAButtonProps = Pick<
+  ComponentProps<typeof Link>,
+  "children" | "href" | "target" | "rel"
+> & {
+  size?: "small" | "large";
+};
+
+export function CTAButton({ size = "small", ...props }: CTAButtonProps) {
+  return <Link {...props} className={classes.button} data-size={size} />;
+}
+
+export function BookingButton() {
   return (
-    <a
-      className="inline-flex h-8 items-center justify-center whitespace-nowrap rounded-full bg-(--site-text-primary) px-3.5 text-[0.8125rem] font-semibold tracking-[-0.01em] transition-colors hover:bg-(--site-text-secondary) motion-reduce:transition-none"
+    <CTAButton
       data-site-cta="booking"
       href="https://cal.com/aj-welch/book-a-call"
       rel="noopener noreferrer"
       target="_blank"
     >
-      <span className="text-(--site-surface-raised)">Book a call</span>
-    </a>
+      Book a call
+    </CTAButton>
   );
 }

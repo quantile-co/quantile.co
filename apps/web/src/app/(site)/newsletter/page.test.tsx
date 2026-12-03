@@ -4,7 +4,6 @@ import RootLayout from "@/app/layout";
 import { site } from "@/fns/metadata";
 import Newsletter, { generateMetadata } from "./page";
 
-vi.mock("next/font/local", () => ({ default: () => ({ variable: "outfit" }) }));
 vi.mock("server-only", () => ({}));
 vi.mock("@/components/FathomAnalytics/FathomAnalytics", () => ({
   FathomAnalytics: () => null,

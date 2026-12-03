@@ -66,7 +66,16 @@ function logoStyle(url: string): CSSProperties & { "--logo-image": string } {
 
 function CompanyMark({ company }: { company: ExperienceItem["company"] }) {
   if (company === "Google") {
-    return <span aria-hidden="true" className={classes.googleMark} />;
+    return (
+      <svg
+        aria-hidden="true"
+        className={classes.googleMark}
+        viewBox="0 0 24 24"
+        fill="currentColor"
+      >
+        <use href="/images/logos/google-mark.svg#google-mark" />
+      </svg>
+    );
   }
 
   const logo =

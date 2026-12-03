@@ -1,13 +1,7 @@
-import type { ReactNode } from "react";
+import { NewsletterSubscribeForm } from "../NewsletterSubscribeForm/NewsletterSubscribeForm";
 import classes from "./NewsletterSubscribeFooter.module.css";
 
-export function NewsletterSubscribeFooter({
-  titleId,
-  form,
-}: {
-  titleId: string;
-  form: ReactNode;
-}) {
+export function NewsletterSubscribeFooter({ titleId }: { titleId: string }) {
   return (
     <footer
       aria-labelledby={titleId}
@@ -16,7 +10,9 @@ export function NewsletterSubscribeFooter({
       <h2 id={titleId} className={classes.title}>
         The AI newsletter for data leaders.
       </h2>
-      <div className={classes.form}>{form}</div>
+      <div className={classes.form}>
+        <NewsletterSubscribeForm />
+      </div>
     </footer>
   );
 }

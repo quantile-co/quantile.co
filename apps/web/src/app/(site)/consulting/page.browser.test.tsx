@@ -1,9 +1,13 @@
 import "@/styles/globals.css";
 import { ThemeProvider } from "next-themes";
 import { createRoot, type Root } from "react-dom/client";
-import { afterEach, expect, it, vi } from "vitest";
+import { afterAll, afterEach, expect, it, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import Home from "./page";
+
+// Next Link reads build-time environment flags outside the Next bundler.
+vi.hoisted(() => vi.stubGlobal("process", { env: {} }));
+afterAll(() => vi.unstubAllGlobals());
 
 let container: HTMLDivElement;
 let root: Root;

@@ -10,7 +10,7 @@ authoritative, not recalled memory or historical guides.
 **README edits require explicit approval.** Preserve approved marketing copy.
 Keep this root index; do not recreate nested `AGENTS.md` files.
 
-The App Router site lives under `apps/web/src`. The newsletter grid at `/`, archive at `/newsletter`, and articles at `/newsletter/[slug]` use local Markdown. The subscribe UI has no submission backend. The main consulting letter is at `/consulting`; `/lp/trust` is a noindex campaign. Brand downloads and 404 share a booking header. Preserve approved copy and assets. There is no application database, checkout, webhook or transactional email.
+The App Router site lives under `apps/web/src`. The newsletter grid at `/`, archive at `/newsletter`, and articles at `/newsletter/[slug]` use local Markdown. The subscribe UI has no submission backend. The main consulting letter is at `/consulting`; `/lp/trust` is a noindex campaign. The `(site)` route group and the 404 use the same navigation header and site footer. The campaign has the footer but no header. Preserve approved copy and assets. There is no application database, checkout, webhook or transactional email.
 
 Keep routes thin and product code under `features/`. Consulting owns campaigns and uses the `lp` shell, never the reverse. Prefer native HTML and custom Tailwind-styled components; use a direct Radix dependency only for interaction behavior that needs it. Do not copy shadcn components. Scope custom CSS beside its owner.
 

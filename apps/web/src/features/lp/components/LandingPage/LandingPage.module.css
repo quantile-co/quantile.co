@@ -134,24 +134,6 @@
   font-size: max(1rem, calc(var(--letter-font-size) * 0.875));
 }
 
-.postscript {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.25rem;
-  margin-top: var(--letter-font-size);
-  font-size: 1rem;
-  text-align: center;
-}
-
-.postscript > p {
-  max-width: 44ch;
-  margin: 0;
-  font-size: var(--letter-font-size);
-  font-style: italic;
-  text-wrap: balance;
-}
-
 @media (max-width: 48em) {
   .videoPlaceholder {
     margin-top: 1.75rem;
@@ -161,13 +143,5 @@
 @media (max-width: 47.9375em) {
   .letterClosing {
     gap: 0.25rem;
-  }
-
-  .postscript {
-    width: 100%;
-    max-width: 20rem;
-    margin-inline: auto;
-    margin-top: calc(var(--section-gap) * 1.5);
-    padding-bottom: calc(var(--section-gap) * 0.5);
   }
 }

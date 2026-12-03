@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect } from "storybook/test";
-import SiteLayout from "@/app/(root)/layout";
+import SiteLayout from "@/app/(site)/layout";
 import { SkipLink } from "@/components/SkipLink/SkipLink";
 import BrandPage from "./BrandPage";
 

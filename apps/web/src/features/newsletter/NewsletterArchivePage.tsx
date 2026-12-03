@@ -49,7 +49,7 @@ export default async function Newsletter({
     <main id="main-content" tabIndex={-1}>
       <div className="mx-auto max-w-(--site-width) px-(--site-page-padding) pb-8">
         <NewsletterHero>
-          <NewsletterSubscribeForm layout="compact" showLabel />
+          <NewsletterSubscribeForm />
         </NewsletterHero>
         <div className="mx-auto max-w-[45rem]" id="articles">
           <nav

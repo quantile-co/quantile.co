@@ -5,7 +5,7 @@ import { NewsletterHero } from "./NewsletterHero";
 const meta = {
   title: "Newsletter/NewsletterHero",
   component: NewsletterHero,
-  args: { children: <NewsletterSubscribeForm layout="compact" showLabel /> },
+  args: { children: <NewsletterSubscribeForm /> },
 } satisfies Meta<typeof NewsletterHero>;
 export default meta;
 export const Default: StoryObj<typeof meta> = {};

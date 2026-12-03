@@ -41,8 +41,7 @@
 .googleMark {
   width: 60%;
   height: 60%;
-  background-color: var(--proof-foreground);
-  mask: url("./google-mark.svg") center / contain no-repeat;
+  color: var(--proof-foreground);
 }
 
 .companyMarkImage {

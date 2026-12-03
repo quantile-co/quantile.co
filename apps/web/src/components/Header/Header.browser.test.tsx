@@ -5,7 +5,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { afterAll, afterEach, expect, it, vi } from "vitest";
 import { page } from "vitest/browser";
 // oxlint-disable-next-line no-restricted-imports -- Verify the real app-composed CTA fits beside the header wordmark.
-import { CTAButton } from "@/components/CTAButton/CTAButton";
+import { BookingButton } from "@/components/CTAButton/CTAButton";
 import { Header } from "./Header";
 
 // Next Link reads build-time environment flags outside the Next bundler.
@@ -33,7 +33,7 @@ for (const colorScheme of ["light", "dark"] as const) {
     root = createRoot(container);
     root.render(
       <ThemeProvider attribute="class" forcedTheme={colorScheme}>
-        <Header action={<CTAButton />} />
+        <Header action={<BookingButton />} />
         <main style={{ height: 100 }} />
       </ThemeProvider>,
     );

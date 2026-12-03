@@ -1,5 +1,5 @@
-import Link from "next/link";
-import SiteLayout from "./(root)/layout";
+import { CTAButton } from "@/components/CTAButton/CTAButton";
+import SiteLayout from "./(site)/layout";
 import classes from "./not-found.module.css";
 
 export default function NotFound() {
@@ -10,9 +10,9 @@ export default function NotFound() {
           <p className={classes.code}>404</p>
           <h1 className={classes.title}>Page not found.</h1>
           <p className={classes.description}>We couldn’t find that page.</p>
-          <Link className={classes.homeLink} href="/">
+          <CTAButton href="/" size="large">
             Back to home
-          </Link>
+          </CTAButton>
         </div>
       </main>
     </SiteLayout>

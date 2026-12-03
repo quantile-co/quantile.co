@@ -1,5 +1,4 @@
 import "@/styles/globals.css";
-import "@/styles/preview-font.css";
 import { createRoot, type Root } from "react-dom/client";
 import { afterAll, afterEach, expect, it, vi } from "vitest";
 import { page } from "vitest/browser";
@@ -91,7 +90,7 @@ for (const colorScheme of ["light", "dark"] as const) {
     root.render(
       <div className="mx-auto max-w-(--site-width) px-(--site-page-padding)">
         <NewsletterHero>
-          <NewsletterSubscribeForm layout="compact" showLabel />
+          <NewsletterSubscribeForm />
         </NewsletterHero>
       </div>,
     );

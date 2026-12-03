@@ -98,11 +98,7 @@ export default async function NewsletterArticle({
               <span>Get it straight to your inbox:</span>
             </p>
             <div className={classes.forwardedForm}>
-              <NewsletterSubscribeForm
-                layout="compact"
-                inputSize="sm"
-                showLabel
-              />
+              <NewsletterSubscribeForm inputSize="sm" />
             </div>
           </section>
           <Image
@@ -116,10 +112,7 @@ export default async function NewsletterArticle({
           <div className={classes.prose}>
             <Markdown>{article.content}</Markdown>
           </div>
-          <NewsletterSubscribeFooter
-            titleId="article-subscribe-title"
-            form={<NewsletterSubscribeForm layout="compact" showLabel />}
-          />
+          <NewsletterSubscribeFooter titleId="article-subscribe-title" />
         </article>
       </div>
     </main>

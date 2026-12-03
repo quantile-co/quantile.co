@@ -1,8 +1,8 @@
 import Image from "next/image";
-import { CTAButton } from "@/components/CTAButton/CTAButton";
+import { BookingButton } from "@/components/CTAButton/CTAButton";
 import { SocialProofSection } from "@/components/SocialProofSection/SocialProofSection";
-import { ThemeSwitcher } from "@/components/ThemeSwitcher/ThemeSwitcher";
 import { LandingPage } from "@/features/lp/components/LandingPage/LandingPage";
+import { NewsletterSubscribeFooter } from "@/features/newsletter/components/NewsletterSubscribeFooter/NewsletterSubscribeFooter";
 import {
   createPageMetadata,
   organization,
@@ -11,7 +11,6 @@ import {
 } from "@/fns/metadata";
 import classes from "./ConsultingPage.module.css";
 
-const year = new Date().getFullYear();
 const pageTitle = "Data and AI Engineering";
 
 export const metadata = createPageMetadata({
@@ -44,12 +43,9 @@ export default function ConsultingPage() {
         proof={
           <SocialProofSection ariaLabel="Company experience and client work" />
         }
-        action={<CTAButton />}
-        footer={
-          <footer className={classes.footer}>
-            <p>© {year} Quantile LLC</p>
-            <ThemeSwitcher size="sm" />
-          </footer>
+        action={<BookingButton />}
+        postscript={
+          <NewsletterSubscribeFooter titleId="consulting-subscribe-title" />
         }
       >
         <p>

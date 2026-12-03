@@ -252,14 +252,14 @@ async function buildAssets() {
     ["src/app/opengraph-image.alt.txt", Buffer.from("Quantile wordmark\n")],
     ["src/app/twitter-image.png", openGraph],
     ["src/app/twitter-image.alt.txt", Buffer.from("Quantile wordmark\n")],
-    ["src/app/(root)/brand/opengraph-image.png", brandOpenGraph],
+    ["src/app/(site)/brand/opengraph-image.png", brandOpenGraph],
     [
-      "src/app/(root)/brand/opengraph-image.alt.txt",
+      "src/app/(site)/brand/opengraph-image.alt.txt",
       Buffer.from("Quantile wordmark above Brand assets\n"),
     ],
-    ["src/app/(root)/brand/twitter-image.png", brandOpenGraph],
+    ["src/app/(site)/brand/twitter-image.png", brandOpenGraph],
     [
-      "src/app/(root)/brand/twitter-image.alt.txt",
+      "src/app/(site)/brand/twitter-image.alt.txt",
       Buffer.from("Quantile wordmark above Brand assets\n"),
     ],
     ["public/images/brand/wordmark-dark.svg", Buffer.from(darkWordmark)],

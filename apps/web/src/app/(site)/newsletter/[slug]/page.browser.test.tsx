@@ -1,5 +1,4 @@
 import "@/styles/globals.css";
-import "@/styles/preview-font.css";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, expect, it, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
