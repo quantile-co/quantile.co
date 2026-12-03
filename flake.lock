@@ -46,17 +46,17 @@
         "tailscale-nixpkgs": "tailscale-nixpkgs"
       },
       "locked": {
-        "lastModified": 1795888272,
-        "narHash": "sha256-gkCFWHfOkG5ZWSxg08j4KlsidAK8Aej29DID3M+kjKU=",
+        "lastModified": 1796289111,
+        "narHash": "sha256-XeAaxMFjIQ8c+bVyMV3mWn63Ck0A8UQxjYOaUO8QF1o=",
         "owner": "quantile-co",
         "repo": "factory",
-        "rev": "f038b5f9d06666e553f094583e6c965be783b4bf",
+        "rev": "51c32d1877a6a4ba9ce469cacd8b818d56446ad1",
         "type": "github"
       },
       "original": {
         "owner": "quantile-co",
         "repo": "factory",
-        "rev": "f038b5f9d06666e553f094583e6c965be783b4bf",
+        "rev": "51c32d1877a6a4ba9ce469cacd8b818d56446ad1",
         "type": "github"
       }
     },

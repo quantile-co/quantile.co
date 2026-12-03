@@ -116,6 +116,5 @@ it("limits publication permissions to the Build application job", () => {
     ),
   ).toEqual({
     application: { contents: "write", actions: "read" },
-    "reject-ref": {},
   });
 });
