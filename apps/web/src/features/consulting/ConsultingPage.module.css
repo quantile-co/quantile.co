@@ -1,5 +1,5 @@
 .page {
-  padding-block: 4rem 2rem;
+  padding-block: 4rem 3rem;
 }
 
 .page main {
@@ -79,13 +79,6 @@
 @media (min-width: 48em) {
   .page main {
     --letter-font-size: 1.25rem;
-  }
-}
-
-/* Keep ordinary desktop-height viewports compact without changing typography. */
-@media (min-width: 64em) and (max-height: 70em) {
-  .page {
-    padding-bottom: 1.25rem;
   }
 }
 
