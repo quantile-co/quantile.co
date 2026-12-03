@@ -45,7 +45,9 @@ export default function ConsultingPage() {
         }
         action={<BookingButton />}
         postscript={
-          <NewsletterSubscribeFooter titleId="consulting-subscribe-title" />
+          <div className="pt-8">
+            <NewsletterSubscribeFooter titleId="consulting-subscribe-title" />
+          </div>
         }
       >
         <p>
