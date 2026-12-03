@@ -53,6 +53,18 @@ export default function ConsultingPage() {
         <p>
           I work with small data teams at companies with fewer than 500
           employees. In particular, I've been helping teams use{" "}
+          <a href="https://dspy.ai/" target="_blank" rel="noopener noreferrer">
+            DSPy
+          </a>
+          ,{" "}
+          <a
+            href="https://gepa-ai.github.io/gepa/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GEPA
+          </a>
+          ,{" "}
           <a
             href="https://langfuse.com/"
             target="_blank"
@@ -60,17 +72,13 @@ export default function ConsultingPage() {
           >
             Langfuse
           </a>
-          ,{" "}
-          <a href="https://dspy.ai/" target="_blank" rel="noopener noreferrer">
-            DSPy
-          </a>{" "}
-          and{" "}
+          , and{" "}
           <a
-            href="https://gepa-ai.github.io/gepa/"
+            href="https://clickhouse.com/"
             target="_blank"
             rel="noopener noreferrer"
           >
-            GEPA
+            ClickHouse
           </a>{" "}
           to optimize both the AI and data platform layers of their stack.
         </p>
