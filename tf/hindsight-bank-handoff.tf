@@ -1,5 +1,5 @@
-# Remove after the protected handoff has verified the original bank ID.
-# OpenTofu resolves this alias from the old state address, not from source.
+# Keep the original provider for the final refresh before forgetting the bank.
+# Remove this file after the protected Apply verifies detachment.
 # tflint-ignore: terraform_unused_declarations
 provider "restapi" {
   alias        = "hindsight"
@@ -12,16 +12,4 @@ removed {
   lifecycle {
     destroy = false
   }
-}
-
-import {
-  to = module.hindsight.restful_resource.bank
-  id = jsonencode({
-    id                     = "/v1/default/banks"
-    path                   = "/v1/default/banks/quantile-co--quantile-co"
-    query                  = { q = ["quantile-co--quantile-co"], limit = ["1000"] }
-    read_selector          = "[banks.#.{\"bank_id\":bank_id,\"name\":name}]|@flatten|{\"bank\":#(bank_id==\"quantile-co--quantile-co\")}"
-    read_response_template = "$(body.bank)"
-    body                   = { name = null }
-  })
 }

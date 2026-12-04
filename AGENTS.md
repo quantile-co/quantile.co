@@ -1,9 +1,7 @@
 # Project knowledge index
 
 This is **public** `quantile-co/quantile.co`. Read affected source/tests before
-changes. Native Hindsight uses bank `quantile-co--quantile-co`, configured in
-[.pi/hindsight.json](.pi/hindsight.json) through the pinned development shell.
-Use the `hindsight` skill selected by `pnpm run skills:sync`.
+changes.
 Never copy private infrastructure or DNS guidance here. Current source is
 authoritative, not recalled memory or historical guides.
 

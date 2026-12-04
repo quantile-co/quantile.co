@@ -3,17 +3,6 @@ locals {
   project_members = []
 }
 
-module "hindsight" {
-  source = "git::https://github.com/quantile-co/factory.git//tf/modules/project/hindsight?ref=cfd80679d22a7f0c6c6c4a259f65c6d357058963"
-
-  providers = {
-    restful = restful.hindsight
-  }
-
-  bank_id = "quantile-co--quantile-co"
-  name    = "quantile-co/quantile.co"
-}
-
 # trivy:ignore:AVD-GIT-0001
 module "gh" {
   source = "git::https://github.com/quantile-co/factory.git//tf/modules/project/github?ref=d11aca2ddb613ba40699f75df42e2c597b543688"

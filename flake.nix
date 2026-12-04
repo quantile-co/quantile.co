@@ -33,7 +33,6 @@
               url = "https://raw.githubusercontent.com/quantile-co/factory/1ead65dc2696e4d6647be54ab11124f3a8897e27/etc/pi/settings.json";
               hash = "sha256-FWmgtrJoSpNpp28SHFqsjn32XqZdjgawKeW2qaOePA0=";
             };
-            hindsight.bankId = "quantile-co--quantile-co";
             github.workflows = {
               context = "public";
               layers = [ "infrastructure" ];
@@ -46,7 +45,6 @@
             flake.devShell = {
               shellHook = lib.concatStringsSep "\n" [
                 factory.files.shellHook
-                factory.hindsight.shellHook
                 factory.otelcol-contrib.shellHook
                 ''
                   export NEXT_TELEMETRY_DISABLED=1
@@ -89,7 +87,6 @@
                 factory.otelcol-contrib.package
                 factory.langfuse.package
                 factory.pi.package
-                factory.hindsight.package
                 factory.prek.package
                 factory.prek.tools.package
                 factory.dependabot.check.package
@@ -214,10 +211,7 @@
               ".github/workflows/apply.yaml" = copy site.github.workflows.apply.configFile;
               ".github/dependabot.yml" = copy site.dependabot.configFile;
               ".pi/settings.json" = copy (
-                factory.biome.formatFile "settings.json" factory.hindsight.piSettingsFile
-              );
-              ".pi/hindsight.json" = copy (
-                factory.biome.formatFile "hindsight.json" factory.hindsight.configFile
+                factory.biome.formatFile "settings.json" factory.pi.settingsFile
               );
               ".semgrep/tf" = copy (factory.semgrep.rulesDir + "/tf");
               ".semgrep/tests/tf" = copy (factory.semgrep.test.fixturesDir + "/tf");

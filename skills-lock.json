@@ -67,13 +67,6 @@
       "computedHash": "344ecec0a92a8e56ae86c2bc4cd30d94478a4fb85790e0c8de35cb7cd7ef48a9",
       "via": "@quantile-co/factory-pi"
     },
-    "hindsight": {
-      "source": "@quantile-co/factory-pi",
-      "sourceType": "node_modules",
-      "skillPath": "skills/hindsight/SKILL.md",
-      "version": "0.1.13",
-      "computedHash": "39c134a6e3694d0a3a86f16379a4db5583417c7a56ed55373030b177f35cb598"
-    },
     "modern-web-guidance": {
       "source": "GoogleChrome/modern-web-guidance",
       "ref": "64a6d708f5a43f2cd3fde5d4d7db3905ba1bdf65",

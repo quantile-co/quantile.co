@@ -1,40 +1,38 @@
 {
-  "defaultModel": "gpt-6-sol-latest",
   "defaultProvider": "langfuse-openai",
+  "defaultModel": "gpt-6-sol-latest",
   "defaultTools": ["+codemode", "+tool_search"],
-  "extensions": [
-    "./git/github.com/herdrdev/herdr/src/integration/assets/pi/herdr-agent-state.ts",
-    "./npm/node_modules/@vectorize-io/hindsight-coding-agents/dist/pi.js"
-  ],
+  "showCacheMissNotices": true,
   "packages": [
     {
-      "extensions": ["dist/index.js"],
-      "prompts": [],
-      "skills": [],
       "source": "../node_modules/@quantile-co/factory-pi",
+      "extensions": ["dist/index.js"],
+      "skills": [],
+      "prompts": [],
       "themes": []
     },
     {
-      "extensions": [],
-      "prompts": [],
-      "skills": [],
       "source": "git:github.com/herdrdev/herdr@2ecf19a92fc3a7fff75b6ce3655ef04f4625ec01",
+      "extensions": [],
+      "skills": [],
+      "prompts": [],
       "themes": []
     },
     "npm:pi-goal-x@0.34.1",
     {
-      "extensions": ["index.ts"],
-      "prompts": [],
-      "skills": [],
       "source": "git:github.com/dbreunig/pi-mast-steer@eb07aaa75de6cbd38f77feda7372d0c9b387b505",
+      "extensions": ["index.ts"],
+      "skills": [],
+      "prompts": [],
       "themes": []
     },
     "npm:pi-web-access@0.42.0",
     "npm:@langfuse/pi-observability-plugin@0.1.2",
     "npm:@langfuse/tracing@5.14.0",
-    "npm:@opentelemetry/api@1.9.0",
-    "npm:@vectorize-io/hindsight-coding-agents@0.8.7"
+    "npm:@opentelemetry/api@1.9.0"
   ],
-  "showCacheMissNotices": true,
-  "skills": []
+  "skills": [],
+  "extensions": [
+    "./git/github.com/herdrdev/herdr/src/integration/assets/pi/herdr-agent-state.ts"
+  ]
 }

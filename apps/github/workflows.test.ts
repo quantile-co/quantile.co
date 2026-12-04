@@ -10,7 +10,7 @@ function workflow(phase: string) {
   return parse(read(`.github/workflows/${phase}.yaml`));
 }
 
-it("provisions the repository bank with ephemeral credentials only in protected Plan/Apply", () => {
+it("limits the final bank refresh credential to protected Plan/Apply", () => {
   const variable = read("tf/variables.tf").match(
     /variable "hindsight_api_token" \{([\s\S]*?)\n\}/,
   )?.[1];
@@ -18,13 +18,6 @@ it("provisions the repository bank with ephemeral credentials only in protected 
   expect(variable).toMatch(/sensitive\s*=\s*true/);
   expect(variable).toMatch(/ephemeral\s*=\s*true/);
   expect(variable).not.toMatch(/default\s*=/);
-  expect(read("tf/providers.tf")).toMatch(
-    /alias\s*=\s*"hindsight"\s+base_url\s*=\s*"https:\/\/api\.hindsight\.vectorize\.io"\s+security\s*=\s*\{\s*http\s*=\s*\{\s*token\s*=\s*\{\s*token\s*=\s*var\.hindsight_api_token/,
-  );
-  const main = read("tf/main.tf");
-  expect(main).toMatch(/restful\s*=\s*restful\.hindsight/);
-  expect(main).toMatch(/bank_id\s*=\s*"quantile-co--quantile-co"/);
-  expect(main).toMatch(/name\s*=\s*"quantile-co\/quantile\.co"/);
   for (const phase of ["plan", "apply"]) {
     const data = workflow(phase);
     expect(data.concurrency).toEqual({
