@@ -210,9 +210,7 @@
               ".github/workflows/plan.yaml" = copy site.github.workflows.plan.configFile;
               ".github/workflows/apply.yaml" = copy site.github.workflows.apply.configFile;
               ".github/dependabot.yml" = copy site.dependabot.configFile;
-              ".pi/settings.json" = copy (
-                factory.biome.formatFile "settings.json" factory.pi.settingsFile
-              );
+              ".pi/settings.json" = copy (factory.biome.formatFile "settings.json" factory.pi.settingsFile);
               ".semgrep/tf" = copy (factory.semgrep.rulesDir + "/tf");
               ".semgrep/tests/tf" = copy (factory.semgrep.test.fixturesDir + "/tf");
               ".semgrep/packs/typescript.yaml" = copy factory.semgrep.packs.typescript;
