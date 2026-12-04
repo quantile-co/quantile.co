@@ -212,8 +212,8 @@ importers:
   apps/github:
     dependencies:
       '@quantile-co/factory-github':
-        specifier: 0.1.1
-        version: 0.1.1
+        specifier: 0.2.0
+        version: 0.2.0
       commander:
         specifier: 15.1.0
         version: 15.1.0
@@ -1561,8 +1561,8 @@ packages:
     resolution: {integrity: sha512-DGJp0VOAeJ6Zwx7ltD2k9iRKEzYI3jTlsIDK5cTk6392Sr2Oe0qA19Sb1Ipse8JoQm2VO4Jk2CJcog4LjKfvag==}
     engines: {node: '>=24'}
 
-  '@quantile-co/factory-github@0.1.1':
-    resolution: {integrity: sha512-tZ06wsi0Xs2nBCR45uS7inL0RtxnJQwZa5BK2LzfDYoAhsh7vSj4Oc0/xTBucfzgWGV14fXsx6UxZh4u5FBrdA==}
+  '@quantile-co/factory-github@0.2.0':
+    resolution: {integrity: sha512-Al8u34FesQXknBb3ScISWKM00xsLhxeT2NQV6g8piz/GagVJkdICPdzysUm1Bk4iNL5BU15zRkS9m5TTzUU2Mg==}
     engines: {node: '>=24'}
 
   '@quantile-co/factory-otel@0.5.0':
@@ -4084,7 +4084,9 @@ snapshots:
       '@opentelemetry/api': 1.9.1
       '@quantile-co/factory-otel': 0.5.0
 
-  '@quantile-co/factory-github@0.1.1': {}
+  '@quantile-co/factory-github@0.2.0':
+    dependencies:
+      '@quantile-co/factory-otel': 0.5.0
 
   '@quantile-co/factory-otel@0.5.0':
     dependencies:
