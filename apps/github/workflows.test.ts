@@ -10,21 +10,13 @@ function workflow(phase: string) {
   return parse(read(`.github/workflows/${phase}.yaml`));
 }
 
-it("limits the final bank refresh credential to protected Plan/Apply", () => {
-  const variable = read("tf/variables.tf").match(
-    /variable "hindsight_api_token" \{([\s\S]*?)\n\}/,
-  )?.[1];
-  expect(variable).toBeDefined();
-  expect(variable).toMatch(/sensitive\s*=\s*true/);
-  expect(variable).toMatch(/ephemeral\s*=\s*true/);
-  expect(variable).not.toMatch(/default\s*=/);
+it("keeps infrastructure dispatch on protected main", () => {
   for (const phase of ["plan", "apply"]) {
     const data = workflow(phase);
     expect(data.concurrency).toEqual({
       group: "site-production",
       "cancel-in-progress": false,
     });
-    expect(data.env?.HINDSIGHT_API_TOKEN).toBeUndefined();
     const job = data.jobs.infrastructure;
     expect(Object.keys(data.on)).toEqual(["workflow_dispatch"]);
     expect(job.if.split(/\s*&&\s*/).sort()).toEqual([
@@ -33,25 +25,7 @@ it("limits the final bank refresh credential to protected Plan/Apply", () => {
       "inputs.tf_layer == 'infrastructure'",
     ]);
     expect(job.environment).toBe("prod");
-    expect(job.env?.HINDSIGHT_API_TOKEN).toBeUndefined();
-    const exposed = job.steps.filter(
-      (step: { env?: Record<string, string> }) =>
-        step.env?.HINDSIGHT_API_TOKEN !== undefined,
-    );
-    expect(exposed).toHaveLength(1);
-    expect(exposed[0].env.HINDSIGHT_API_TOKEN).toBe(
-      "${{ secrets.HINDSIGHT_API_TOKEN }}",
-    );
-    expect(exposed[0].run).toContain(`pnpm run github:${phase}`);
-    for (const [name, other] of Object.entries(data.jobs)) {
-      if (name !== "infrastructure")
-        expect(JSON.stringify(other)).not.toContain("HINDSIGHT_API_TOKEN");
-    }
   }
-  for (const phase of ["check", "test", "build"])
-    expect(JSON.stringify(workflow(phase))).not.toContain(
-      "HINDSIGHT_API_TOKEN",
-    );
 });
 
 it.each(["check", "test"])(
