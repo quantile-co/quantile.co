@@ -38,7 +38,7 @@ module "gh" {
 }
 
 module "gcp" {
-  source = "git::https://github.com/quantile-co/factory.git//tf/modules/project/gcp?ref=e1441f06d03e20fee36ede23a32c7bcc4d2446e2"
+  source = "git::https://github.com/quantile-co/factory.git//tf/modules/project/gcp?ref=cbba4a5e46361f9951076cd890dbc1115ff51347"
 
   project_prefix    = "quantile-co"
   folder_id         = "145094075590"
@@ -48,8 +48,9 @@ module "gcp" {
   owners            = [for person in local.project_owners : person.gcp_email]
   members           = [for person in local.project_members : person.gcp_email]
 
-  gh_repo_id   = module.gh.repo_id
-  gh_owner_ids = module.gh.owner_ids
+  github_repository = { owner_id = "215202076", full_name = "quantile-co/${module.gh.repo_name}" }
+  gh_repo_id        = module.gh.repo_id
+  gh_owner_ids      = module.gh.owner_ids
 }
 
 # Release immutability belongs to this application's publication contract.
