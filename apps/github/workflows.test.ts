@@ -71,6 +71,29 @@ it.each(["check", "test"])(
   },
 );
 
+it("releases only main, and only after tests and the worker image succeed", () => {
+  const data = workflow("release");
+  expect(data.on).toEqual({ push: { branches: ["main"] } });
+  expect(data.concurrency["cancel-in-progress"]).toBe(true);
+  expect(data.jobs.worker.needs).toBe("test");
+  expect(data.jobs.production.needs).toBe("worker");
+  expect(
+    Object.fromEntries(
+      Object.entries(data.jobs).map(([name, job]) => [
+        name,
+        (job as { permissions?: Record<string, string> }).permissions ??
+          data.permissions,
+      ]),
+    ),
+  ).toEqual({
+    test: { contents: "read" },
+    worker: { contents: "read", "id-token": "write" },
+    production: { contents: "write" },
+  });
+  // Registry-only OIDC and the job token; no stored credential or environment.
+  expect(JSON.stringify(data)).not.toMatch(/\bsecrets\.|\bvars\.|environment/);
+});
+
 it("limits publication permissions to the Build application job", () => {
   const data = workflow("build");
   expect(

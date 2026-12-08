@@ -8,6 +8,7 @@ import {
   type TransportOptions,
 } from "@quantile-co/factory-github";
 import { Command, Option } from "commander";
+import { advanceProduction, publishWorker } from "./production.ts";
 import { publishRelease } from "./release.ts";
 
 interface Options {
@@ -57,6 +58,14 @@ program
       .makeOptionMandatory(),
   )
   .action(() => publishRelease(process.env, abort.signal));
+program
+  .command("worker")
+  .description("Publish the Nix worker image to Vercel Container Registry")
+  .action(() => publishWorker(process.env, abort.signal));
+program
+  .command("production")
+  .description("Advance the production branch to the tested main revision")
+  .action(() => advanceProduction(process.env, abort.signal));
 for (const phase of ["plan", "apply"] as const) {
   const command = program
     .command(phase)

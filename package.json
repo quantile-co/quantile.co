@@ -22,6 +22,8 @@
     "github:build": "tsx apps/github/cli.ts build",
     "github:plan": "tsx apps/github/cli.ts plan",
     "github:apply": "tsx apps/github/cli.ts apply",
+    "github:worker": "tsx apps/github/cli.ts worker",
+    "github:production": "tsx apps/github/cli.ts production",
     "skills:sync": "skills experimental_sync --agent pi --copy --yes --include @quantile-co/factory-pi#break-glass @quantile-co/factory-pi#modern-web-guidance @quantile-co/factory-pi#deploy @quantile-co/factory-pi#day-zero-deploy @quantile-co/factory-pi#seo-audit @quantile-co/factory-pi#web-design-guidelines @quantile-co/factory-pi#web-perf @quantile-co/factory-pi#web-quality-audit @quantile-co/factory-pi#webapp-testing @quantile-co/factory-pi#performance @quantile-co/factory-pi#core-web-vitals @quantile-co/factory-pi#accessibility @quantile-co/factory-pi#seo @quantile-co/factory-pi#best-practices .#copy-editing"
   },
   "skills": [

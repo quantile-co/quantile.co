@@ -28,6 +28,17 @@ Build, Plan or Apply; require separate explicit review before each production
 phase. Preserve WIF, state locks, provenance and release immutability. Do not
 commit credentials, state, saved plans or customer payloads.
 
+Release runs on every `main` push: full tests, then the Nix worker image
+(`.#worker-image`) pushed to Vercel Container Registry with registry-only OIDC,
+then a CI-generated, fast-forward commit on `production`. That commit is the
+tested `main` tree with `worker/Containerfile` pinned by digest and
+`.github/workflows/` removed, and its message records `Source-Commit` and
+`Worker-Image`. Failed, superseded or rewound runs never move `production`.
+`vercel.json` lets Vercel build only `production`; Production domain
+auto-assignment stays off, so a Vercel Owner promotes or rolls back. Never push
+to `production` by hand. Release publishes nothing until its public Vercel
+identifiers are set.
+
 Do not write Markdown memory files or memory commits. Legacy `.pi/memory/`
 and its memory-only QMD collection are retired; do not recreate them. Runtime activation
 requires separate approval and a fresh session, not resuming legacy transcripts.
@@ -82,11 +93,13 @@ Do not add scans to shell hooks, checks or CI.
 - [package.json](package.json): workspace commands.
 - [apps/web/](apps/web/): Next application, configuration, assets and tests.
 - [apps/repo/](apps/repo/): repository checks and fixes.
-- [apps/github/](apps/github/): immutable source publication and saved-plan transport.
+- [apps/github/](apps/github/): source releases, worker publication, `production` updates and saved-plan transport.
 - [.agents/](.agents/): Factory-managed Amp orb setup and resume hooks.
 - [packages/brand/](packages/brand/): shared asset generator and CLI.
 - [packages/testing/](packages/testing/): reusable browser-test support.
 - [apps/web/next.config.ts](apps/web/next.config.ts): Next configuration and headers.
+- [nix/worker/](nix/worker/) and [worker/](worker/): Nix worker image and its Vercel daemon Containerfile.
+- [vercel.json](vercel.json): `production`-only Git builds, the web service and the worker daemon.
 - [tf/](tf/): repository/state infrastructure, not application hosting.
 - [.github/workflows/](.github/workflows/): checks, source releases and protected infrastructure.
 

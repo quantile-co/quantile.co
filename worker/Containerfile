@@ -1,0 +1,4 @@
+# Release replaces this placeholder on the `production` branch with the tested
+# Nix worker image, pinned by digest. Vercel never builds `main`.
+FROM worker:unreleased
+USER 65534:65534

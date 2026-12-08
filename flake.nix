@@ -40,6 +40,10 @@
             flake.packages = {
               direnv = pkgs.direnv;
               github-code-quality = factory.github.codeQuality.package;
+            }
+            // lib.optionalAttrs (pkgs.stdenv.hostPlatform.system == "x86_64-linux") {
+              # Vercel runs daemons on linux/amd64 only.
+              worker-image = site.worker.image;
             };
             flake.devShell = {
               shellHook = lib.concatStringsSep "\n" [
@@ -63,6 +67,7 @@
                 pkgs.gh
                 pkgs.google-cloud-sdk
                 pkgs.opentofu
+                pkgs.skopeo
                 pkgs.tflint
                 pkgs.actionlint
                 pkgs.gitleaks

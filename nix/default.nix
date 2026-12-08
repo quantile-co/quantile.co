@@ -14,4 +14,5 @@
   typescript = import ./typescript { inherit factory; };
   vale = import ./vale { inherit pkgs factory; };
   vitest = import ./vitest { inherit pkgs factory; };
+  worker = import ./worker { inherit pkgs; };
 }
