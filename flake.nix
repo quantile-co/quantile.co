@@ -2,7 +2,7 @@
   description = "Quantile marketing site";
 
   inputs = {
-    factory.url = "github:quantile-co/factory/fb1841a84bc720a179b7ef3406021f1137215af3";
+    factory.url = "github:quantile-co/factory/24488e67bdcd0554da98e1541f66ed62170bd0a6";
     nixpkgs.follows = "factory/nixpkgs";
   };
 
@@ -20,7 +20,6 @@
         let
           factory = config.quantile-co.factory;
           agents = inputs.factory.inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
-          tailscale = inputs.factory.packages.${pkgs.stdenv.hostPlatform.system}.tailscale;
           copy = source: {
             inherit source;
             mode = "copy";
@@ -45,7 +44,6 @@
             flake.devShell = {
               shellHook = lib.concatStringsSep "\n" [
                 factory.files.shellHook
-                factory.otelcol-contrib.shellHook
                 ''
                   export NEXT_TELEMETRY_DISABLED=1
                   export PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH="${factory.playwright.withVersion (builtins.fromJSON (builtins.readFile ./apps/web/package.json)).devDependencies.playwright}/bin/chromium-headless-shell"
@@ -59,8 +57,6 @@
                 pkgs.git
                 pkgs.git-lfs
                 pkgs.jq
-                pkgs.openssh
-                tailscale
                 pkgs.nix
                 pkgs.nodejs_24
                 pkgs.pnpm
@@ -80,11 +76,9 @@
                 pkgs.yamllint
                 (factory.playwright.withVersion (builtins.fromJSON (builtins.readFile ./apps/web/package.json))
                   .devDependencies.playwright)
-                agents.herdr
                 agents.amp
                 agents.antigravity-cli
                 agents.hunk
-                factory.otelcol-contrib.package
                 factory.langfuse.package
                 factory.pi.package
                 factory.prek.package
@@ -156,6 +150,8 @@
               "NOTICE.md" = copy factory.license.noticeFile;
               ".gitignore" = copy site.git.ignoreFile;
               ".envrc" = copy factory.direnv.configFile;
+              ".agents/setup" = copy factory.amp.setupFile;
+              ".agents/resume" = copy factory.amp.resumeFile;
               ".husky/pre-push" = copy factory.husky.prePushFile;
               ".editorconfig" = copy factory.editorconfig.configFile;
               ".editorconfig-checker.json" = copy site.editorconfig.checker.configFile;
@@ -192,7 +188,6 @@
                     types = [ "node" ];
                   };
                   include = [
-                    "apps/amp/**/*.ts"
                     "apps/github/**/*.ts"
                     "apps/repo/**/*.ts"
                   ];

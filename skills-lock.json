@@ -58,15 +58,6 @@
       "version": "0.1.13",
       "computedHash": "6f133abddfb3bc7ced4ae6bbd29a9ea420d736b9fe75caf946a9515e11eddba3"
     },
-    "herdr": {
-      "source": "herdrdev/herdr",
-      "ref": "2ecf19a92fc3a7fff75b6ce3655ef04f4625ec01",
-      "commit": "2ecf19a92fc3a7fff75b6ce3655ef04f4625ec01",
-      "sourceType": "github",
-      "skillPath": "skills/herdr/SKILL.md",
-      "computedHash": "344ecec0a92a8e56ae86c2bc4cd30d94478a4fb85790e0c8de35cb7cd7ef48a9",
-      "via": "@quantile-co/factory-pi"
-    },
     "modern-web-guidance": {
       "source": "GoogleChrome/modern-web-guidance",
       "ref": "64a6d708f5a43f2cd3fde5d4d7db3905ba1bdf65",
