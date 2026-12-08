@@ -159,7 +159,7 @@ it("releases the tested main tree with only the worker pin and workflows changed
     "apps/web/page.tsx": "page v1\n",
     "worker/Containerfile": "FROM worker:unreleased\n",
     ".github/workflows/check.yaml": "name: Check\n",
-    ".github/dependabot.yml": "version: 2\n",
+    ".github/renovate.json": "{}\n",
   });
   const created = release(first);
   expect(created.status, created.stderr).toBe(0);

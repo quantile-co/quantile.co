@@ -88,7 +88,6 @@
                 factory.pi.package
                 factory.prek.package
                 factory.prek.tools.package
-                factory.dependabot.check.package
                 factory.prek.check.package
                 factory.nixfmt.check.package
                 factory.deadnix.check.package
@@ -209,7 +208,7 @@
               ".github/workflows/build.yaml" = copy site.github.workflows.build.configFile;
               ".github/workflows/plan.yaml" = copy site.github.workflows.plan.configFile;
               ".github/workflows/apply.yaml" = copy site.github.workflows.apply.configFile;
-              ".github/dependabot.yml" = copy site.dependabot.configFile;
+              ".github/renovate.json" = copy site.renovate.configFile;
               ".pi/settings.json" = copy (factory.biome.formatFile "settings.json" factory.pi.settingsFile);
               ".semgrep/tf" = copy (factory.semgrep.rulesDir + "/tf");
               ".semgrep/tests/tf" = copy (factory.semgrep.test.fixturesDir + "/tf");
