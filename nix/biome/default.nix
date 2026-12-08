@@ -13,7 +13,6 @@ in
             "!.next"
             "!dist"
             "!build"
-            "!!.pi/skills"
             "!!.semgrep"
             "!!.biome"
             "!**/*.{yml,yaml}"

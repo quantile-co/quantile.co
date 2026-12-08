@@ -172,9 +172,6 @@ importers:
       '@biomejs/biome':
         specifier: 2.6.5
         version: 2.6.5
-      '@quantile-co/factory-pi':
-        specifier: 0.1.13
-        version: 0.1.13
       '@types/node':
         specifier: 26.6.5
         version: 26.6.5
@@ -896,18 +893,6 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@langfuse/core@6.1.1':
-    resolution: {integrity: sha512-vIZBxzbN06P865d8CQHkVOGaFASwoNjX/pQndAQxnX1uUrxGSw1b0oqYlRlirzWzCXhKqBLYjwd68iIv3pfGeg==}
-    engines: {node: '>=22'}
-    peerDependencies:
-      '@opentelemetry/api': ^1.9.0
-
-  '@langfuse/tracing@6.1.1':
-    resolution: {integrity: sha512-+pYnZLGwsET/gG2kmsg/kFyoRE3k2Sd8lUKCPkXo6oWyWyyAdhHEVhk6ix7nZ97ehqkV5VO/9X99Tm3aayYc+Q==}
-    engines: {node: '>=22'}
-    peerDependencies:
-      '@opentelemetry/api': ^1.9.0
-
   '@mantine/core@9.7.5':
     resolution: {integrity: sha512-NiOTHpAZssi1Z5ISZBvcXEA4XDn0BWcxwpmmUthFx/eL0CsJ18FXMn/ydRCJmoeMGcIKmRE+pjt90KM70GOsUw==}
     peerDependencies:
@@ -1521,21 +1506,6 @@ packages:
   '@quantile-co/factory-github@0.1.1':
     resolution: {integrity: sha512-tZ06wsi0Xs2nBCR45uS7inL0RtxnJQwZa5BK2LzfDYoAhsh7vSj4Oc0/xTBucfzgWGV14fXsx6UxZh4u5FBrdA==}
     engines: {node: '>=24'}
-
-  '@quantile-co/factory-pi@0.1.13':
-    resolution: {integrity: sha512-SRXbR3/DI2VYrRB4KeDjWFd2aUvqkbTOFladfiaDs2qEADdEJX6WlGmqqZM5BQ8ZtPwIaEZN01Dc128TN85ZLw==}
-    engines: {node: '>=24'}
-    peerDependencies:
-      '@earendil-works/pi-ai': '*'
-      '@earendil-works/pi-coding-agent': '*'
-      typebox: '*'
-    peerDependenciesMeta:
-      '@earendil-works/pi-ai':
-        optional: true
-      '@earendil-works/pi-coding-agent':
-        optional: true
-      typebox:
-        optional: true
 
   '@rolldown/binding-android-arm-eabi@1.2.15':
     resolution: {integrity: sha512-aLcgK9gIJ3YRvrrtfSBbRa27F5WrpiTaPulnFpsHPxpUHgFlSgnU4854MHwoRGEBhfRJDWCS2WQ7lIjskE9Olw==}
@@ -3602,15 +3572,6 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@langfuse/core@6.1.1(@opentelemetry/api@1.9.1)':
-    dependencies:
-      '@opentelemetry/api': 1.9.1
-
-  '@langfuse/tracing@6.1.1(@opentelemetry/api@1.9.1)':
-    dependencies:
-      '@langfuse/core': 6.1.1(@opentelemetry/api@1.9.1)
-      '@opentelemetry/api': 1.9.1
-
   '@mantine/core@9.7.5(@mantine/hooks@9.8.1(react@19.3.1))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@floating-ui/react': 0.27.20(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -3999,11 +3960,6 @@ snapshots:
   '@polka/url@1.0.0-next.29': {}
 
   '@quantile-co/factory-github@0.1.1': {}
-
-  '@quantile-co/factory-pi@0.1.13':
-    dependencies:
-      '@langfuse/tracing': 6.1.1(@opentelemetry/api@1.9.1)
-      '@opentelemetry/api': 1.9.1
 
   '@rolldown/binding-android-arm-eabi@1.2.15':
     optional: true

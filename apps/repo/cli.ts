@@ -37,13 +37,8 @@ switch (action) {
     ])
       run(command);
     for (const command of ["check-shellcheck", "check-shfmt"])
-      run(command, [".", ":(exclude,glob).pi/skills/**"]);
-    run("check-markdown", [
-      "*.md",
-      ":(exclude,glob).pi/memory/**",
-      ":(exclude,glob).pi/skills/**",
-      ":(exclude)AGENTS.md",
-    ]);
+      run(command, ["."]);
+    run("check-markdown", ["*.md", ":(exclude)AGENTS.md"]);
     for (const command of [
       "check-actionlint",
       "check-semgrep",

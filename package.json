@@ -24,9 +24,107 @@
     "github:apply": "tsx apps/github/cli.ts apply",
     "github:worker": "tsx apps/github/cli.ts worker",
     "github:production": "tsx apps/github/cli.ts production",
-    "skills:sync": "skills experimental_sync --agent pi --copy --yes --include @quantile-co/factory-pi#break-glass @quantile-co/factory-pi#modern-web-guidance @quantile-co/factory-pi#deploy @quantile-co/factory-pi#day-zero-deploy @quantile-co/factory-pi#seo-audit @quantile-co/factory-pi#web-design-guidelines @quantile-co/factory-pi#web-perf @quantile-co/factory-pi#web-quality-audit @quantile-co/factory-pi#webapp-testing @quantile-co/factory-pi#performance @quantile-co/factory-pi#core-web-vitals @quantile-co/factory-pi#accessibility @quantile-co/factory-pi#seo @quantile-co/factory-pi#best-practices .#copy-editing"
+    "skills:sync": "skills experimental_sync --agent amp --copy --yes"
   },
   "skills": [
+    {
+      "source": "quantile-co/factory/packages/skills/skills/break-glass",
+      "ref": "973077dbc2629981141649c38a77dc2ee54805e3",
+      "skills": [
+        "break-glass"
+      ]
+    },
+    {
+      "source": "quantile-co/factory/packages/skills/skills/day-zero-deploy",
+      "ref": "973077dbc2629981141649c38a77dc2ee54805e3",
+      "skills": [
+        "day-zero-deploy"
+      ]
+    },
+    {
+      "source": "quantile-co/factory/packages/skills/skills/deploy",
+      "ref": "973077dbc2629981141649c38a77dc2ee54805e3",
+      "skills": [
+        "deploy"
+      ]
+    },
+    {
+      "source": "coreyhaines31/marketingskills/skills/seo-audit",
+      "ref": "6b9e9387265d9e3049258f7eae3f746d3c3ddf87",
+      "skills": [
+        "seo-audit"
+      ]
+    },
+    {
+      "source": "GoogleChrome/modern-web-guidance/skills/modern-web-guidance",
+      "ref": "64a6d708f5a43f2cd3fde5d4d7db3905ba1bdf65",
+      "skills": [
+        "modern-web-guidance"
+      ]
+    },
+    {
+      "source": "vercel-labs/agent-skills/skills/web-design-guidelines",
+      "ref": "ba46938889d4e58635362fb8f618e1178ac3ec46",
+      "skills": [
+        "web-design-guidelines"
+      ]
+    },
+    {
+      "source": "cloudflare/skills/skills/web-perf",
+      "ref": "3af2c77450c91af61384887def098fbfd247bbad",
+      "skills": [
+        "web-perf"
+      ]
+    },
+    {
+      "source": "addyosmani/web-quality-skills/skills/web-quality-audit",
+      "ref": "c6b06ad1285cd6b129b58455b2eec96ab6b67fa7",
+      "skills": [
+        "web-quality-audit"
+      ]
+    },
+    {
+      "source": "addyosmani/web-quality-skills/skills/performance",
+      "ref": "c6b06ad1285cd6b129b58455b2eec96ab6b67fa7",
+      "skills": [
+        "performance"
+      ]
+    },
+    {
+      "source": "addyosmani/web-quality-skills/skills/core-web-vitals",
+      "ref": "c6b06ad1285cd6b129b58455b2eec96ab6b67fa7",
+      "skills": [
+        "core-web-vitals"
+      ]
+    },
+    {
+      "source": "addyosmani/web-quality-skills/skills/accessibility",
+      "ref": "c6b06ad1285cd6b129b58455b2eec96ab6b67fa7",
+      "skills": [
+        "accessibility"
+      ]
+    },
+    {
+      "source": "addyosmani/web-quality-skills/skills/seo",
+      "ref": "c6b06ad1285cd6b129b58455b2eec96ab6b67fa7",
+      "skills": [
+        "seo"
+      ]
+    },
+    {
+      "source": "addyosmani/web-quality-skills/skills/best-practices",
+      "ref": "c6b06ad1285cd6b129b58455b2eec96ab6b67fa7",
+      "skills": [
+        "best-practices"
+      ]
+    },
+    {
+      "source": "anthropics/skills/skills/webapp-testing",
+      "ref": "b9e19e6f44773509fbdd7001d77ff41a49a486c1",
+      "skills": [
+        "webapp-testing"
+      ]
+    },
     {
       "source": "coreyhaines31/marketingskills/skills/copy-editing",
       "ref": "6b9e9387265d9e3049258f7eae3f746d3c3ddf87",
@@ -37,7 +135,6 @@
   ],
   "devDependencies": {
     "@biomejs/biome": "2.6.5",
-    "@quantile-co/factory-pi": "0.1.13",
     "@types/node": "26.6.5",
     "husky": "9.1.7",
     "knip": "6.41.0",

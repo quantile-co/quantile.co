@@ -9,7 +9,6 @@ in
         base
         // {
           Exclude = base.Exclude ++ [
-            "^\\.pi/skills/"
             "^apps/web/public/images/logos/"
           ];
         }

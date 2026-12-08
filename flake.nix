@@ -2,7 +2,7 @@
   description = "Quantile marketing site";
 
   inputs = {
-    factory.url = "github:quantile-co/factory/24488e67bdcd0554da98e1541f66ed62170bd0a6";
+    factory.url = "github:quantile-co/factory/973077dbc2629981141649c38a77dc2ee54805e3";
     nixpkgs.follows = "factory/nixpkgs";
   };
 
@@ -28,10 +28,7 @@
         in
         {
           quantile-co.factory = {
-            pi.settingsFile = pkgs.fetchurl {
-              url = "https://raw.githubusercontent.com/quantile-co/factory/1ead65dc2696e4d6647be54ab11124f3a8897e27/etc/pi/settings.json";
-              hash = "sha256-FWmgtrJoSpNpp28SHFqsjn32XqZdjgawKeW2qaOePA0=";
-            };
+            nixcache.publicKey = "quantile-co-nix-1:yta4fRrxneMltwNdE96I8yVACRYREZaP9qarCINA2HU=";
             github.workflows = {
               context = "public";
               layers = [ "infrastructure" ];
@@ -85,7 +82,7 @@
                 agents.antigravity-cli
                 agents.hunk
                 factory.langfuse.package
-                factory.pi.package
+                factory.amp.nixcache.package
                 factory.prek.package
                 factory.prek.tools.package
                 factory.prek.check.package
@@ -209,7 +206,6 @@
               ".github/workflows/plan.yaml" = copy site.github.workflows.plan.configFile;
               ".github/workflows/apply.yaml" = copy site.github.workflows.apply.configFile;
               ".github/renovate.json" = copy site.renovate.configFile;
-              ".pi/settings.json" = copy (factory.biome.formatFile "settings.json" factory.pi.settingsFile);
               ".semgrep/tf" = copy (factory.semgrep.rulesDir + "/tf");
               ".semgrep/tests/tf" = copy (factory.semgrep.test.fixturesDir + "/tf");
               ".semgrep/packs/typescript.yaml" = copy factory.semgrep.packs.typescript;

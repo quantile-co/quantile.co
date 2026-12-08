@@ -8,7 +8,7 @@
       "sourceType": "github",
       "skillPath": "skills/accessibility/SKILL.md",
       "computedHash": "c668809f5df57feb87cc06f1bc37fb340d1d92e26bacb6edbeab9258d22e76a5",
-      "via": "@quantile-co/factory-pi"
+      "via": "."
     },
     "best-practices": {
       "source": "addyosmani/web-quality-skills",
@@ -17,14 +17,16 @@
       "sourceType": "github",
       "skillPath": "skills/best-practices/SKILL.md",
       "computedHash": "071ad7608cf92ad980330a6b1646f6bc568f5651d615e4c4a9fde225ceb9360c",
-      "via": "@quantile-co/factory-pi"
+      "via": "."
     },
     "break-glass": {
-      "source": "@quantile-co/factory-pi",
-      "sourceType": "node_modules",
-      "skillPath": "skills/break-glass/SKILL.md",
-      "version": "0.1.13",
-      "computedHash": "29013b98ff5eb912b7956a0b5f5779e24514f593d696a50b0c1390a243b26b59"
+      "source": "quantile-co/factory",
+      "ref": "973077dbc2629981141649c38a77dc2ee54805e3",
+      "commit": "973077dbc2629981141649c38a77dc2ee54805e3",
+      "sourceType": "github",
+      "skillPath": "packages/skills/skills/break-glass/SKILL.md",
+      "computedHash": "29013b98ff5eb912b7956a0b5f5779e24514f593d696a50b0c1390a243b26b59",
+      "via": "."
     },
     "copy-editing": {
       "source": "coreyhaines31/marketingskills",
@@ -42,21 +44,25 @@
       "sourceType": "github",
       "skillPath": "skills/core-web-vitals/SKILL.md",
       "computedHash": "de50c203aa9dafa8dee9dd8c06782e3fc610704b83c1c408e4c5ee2337c4cd2a",
-      "via": "@quantile-co/factory-pi"
+      "via": "."
     },
     "day-zero-deploy": {
-      "source": "@quantile-co/factory-pi",
-      "sourceType": "node_modules",
-      "skillPath": "skills/day-zero-deploy/SKILL.md",
-      "version": "0.1.13",
-      "computedHash": "bc4bdd9d930537ad202187f6b08fe23cfec9c87c9f5382173e7b83f36a07e402"
+      "source": "quantile-co/factory",
+      "ref": "973077dbc2629981141649c38a77dc2ee54805e3",
+      "commit": "973077dbc2629981141649c38a77dc2ee54805e3",
+      "sourceType": "github",
+      "skillPath": "packages/skills/skills/day-zero-deploy/SKILL.md",
+      "computedHash": "b5298441611f756f5ba91a5798678f2cb1bb40e955eafa6e3cfd0a83c547e080",
+      "via": "."
     },
     "deploy": {
-      "source": "@quantile-co/factory-pi",
-      "sourceType": "node_modules",
-      "skillPath": "skills/deploy/SKILL.md",
-      "version": "0.1.13",
-      "computedHash": "6f133abddfb3bc7ced4ae6bbd29a9ea420d736b9fe75caf946a9515e11eddba3"
+      "source": "quantile-co/factory",
+      "ref": "973077dbc2629981141649c38a77dc2ee54805e3",
+      "commit": "973077dbc2629981141649c38a77dc2ee54805e3",
+      "sourceType": "github",
+      "skillPath": "packages/skills/skills/deploy/SKILL.md",
+      "computedHash": "bacf6b05f2445e77aaa9781a84366bd7532abd0240a20441726f626866955aac",
+      "via": "."
     },
     "modern-web-guidance": {
       "source": "GoogleChrome/modern-web-guidance",
@@ -65,7 +71,7 @@
       "sourceType": "github",
       "skillPath": "skills/modern-web-guidance/SKILL.md",
       "computedHash": "d9f3ceba8b5c77b12ae6f852932a349843ce086d03ce76ab5e2257e7e5acd16d",
-      "via": "@quantile-co/factory-pi"
+      "via": "."
     },
     "performance": {
       "source": "addyosmani/web-quality-skills",
@@ -74,7 +80,7 @@
       "sourceType": "github",
       "skillPath": "skills/performance/SKILL.md",
       "computedHash": "06902ebc4a8b91bfb8d1a99a03f186f0535b03d1a776ef751206104ef9b86c4c",
-      "via": "@quantile-co/factory-pi"
+      "via": "."
     },
     "seo": {
       "source": "addyosmani/web-quality-skills",
@@ -83,7 +89,7 @@
       "sourceType": "github",
       "skillPath": "skills/seo/SKILL.md",
       "computedHash": "fa30e94756c5c40663f4527e8220a985393abbe3a6256e43d02589948027467e",
-      "via": "@quantile-co/factory-pi"
+      "via": "."
     },
     "seo-audit": {
       "source": "coreyhaines31/marketingskills",
@@ -92,7 +98,7 @@
       "sourceType": "github",
       "skillPath": "skills/seo-audit/SKILL.md",
       "computedHash": "225caa84fe9e47ee23eb94ce6e1202a3dac203dd7ccb30b7b8fdf7675833d75a",
-      "via": "@quantile-co/factory-pi"
+      "via": "."
     },
     "web-design-guidelines": {
       "source": "vercel-labs/agent-skills",
@@ -101,7 +107,7 @@
       "sourceType": "github",
       "skillPath": "skills/web-design-guidelines/SKILL.md",
       "computedHash": "4f68ae07187fb0d1fb78c88b503d089da4cf5a9d9625d1f2e425b1590bf96d92",
-      "via": "@quantile-co/factory-pi"
+      "via": "."
     },
     "web-perf": {
       "source": "cloudflare/skills",
@@ -110,7 +116,7 @@
       "sourceType": "github",
       "skillPath": "skills/web-perf/SKILL.md",
       "computedHash": "6a3d1d5c19cd30d770d7b01ea63c0736a70152b4a3894a5e12755bc9cbd62e98",
-      "via": "@quantile-co/factory-pi"
+      "via": "."
     },
     "web-quality-audit": {
       "source": "addyosmani/web-quality-skills",
@@ -119,7 +125,7 @@
       "sourceType": "github",
       "skillPath": "skills/web-quality-audit/SKILL.md",
       "computedHash": "fed16ecc3591b557381b15f4c1659b5536f064cecea851799c2dad4668b325b4",
-      "via": "@quantile-co/factory-pi"
+      "via": "."
     },
     "webapp-testing": {
       "source": "anthropics/skills",
@@ -128,7 +134,7 @@
       "sourceType": "github",
       "skillPath": "skills/webapp-testing/SKILL.md",
       "computedHash": "48cd9a742a59250edec6db89cf081ef5465f365e2133f6d6c5e29c380b754b7d",
-      "via": "@quantile-co/factory-pi"
+      "via": "."
     }
   }
 }
