@@ -57,8 +57,13 @@ it.each(["check", "test"])(
       task?.env?.TURBO_CACHE ?? job.env?.TURBO_CACHE ?? data.env?.TURBO_CACHE,
     ).toBe("local:rw");
     expect(JSON.stringify(data)).not.toMatch(
-      /\bsecrets\b|remote:|nscloud-cache-action|actions\/cache@|cachix\/cachix-action@/,
+      /\bsecrets\b|remote:|nscloud-cache-action|actions\/cache@/,
     );
+    // Namespace egress injects the Cachix writer token; none is stored here.
+    expect(
+      steps.find((step) => step.uses?.startsWith("cachix/cachix-action@"))?.with
+        ?.authToken,
+    ).toBe("injected-by-namespace-egress");
     if (phase === "check") {
       expect(Object.keys(data.on).sort()).toEqual([
         "pull_request",

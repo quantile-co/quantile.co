@@ -17,7 +17,8 @@ database. Preserve approved copy. Source cleanup does not establish production
 retirement.
 
 Check and manual main-only Test use Factory’s public context: read-only contents,
-no job environment or reusable secrets, and only job-local writable caches. Fork
+no job environment or reusable secrets, and job-local writable caches plus Cachix,
+whose writer token the runner profile's egress policy injects. Fork
 pull requests require GitHub approval for all external contributors before Check
 gets a runner. Keep the required `All` job in Check; the release verifier reads
 that exact job from the successful push run for the reviewed SHA.
