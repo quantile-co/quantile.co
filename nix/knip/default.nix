@@ -10,6 +10,8 @@
             ignoreDependencies = [ "tsx" ];
           };
           "." = {
+            # Vercel loads this configuration at build time.
+            entry = [ "vercel.ts" ];
             # Semgrep runs these fixtures outside the TypeScript module graph.
             ignore = [ ".semgrep/tests/**" ];
             ignoreDependencies = [ "@biomejs/biome" ];

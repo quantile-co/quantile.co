@@ -35,9 +35,9 @@ the Nix worker image (`.#worker-image`) to Vercel Container Registry tagged with
 that revision, using registry-only OIDC; then an owner pushes the same revision
 to `production`. Build never writes to Git. Factory's `build` in
 `@quantile-co/factory-github` does the publishing; `apps/github/cli.ts` supplies
-only this site's Vercel team, project and daemon. `worker/Containerfile` builds
-FROM the image tagged with `VERCEL_GIT_COMMIT_SHA`, so a deployment fails unless
-Build published that revision. `vercel.json` lets Vercel build only
+only this site's Vercel team, project and daemon. `vercel.ts` points the worker
+daemon at the image tagged with `VERCEL_GIT_COMMIT_SHA`, so a deployment fails
+unless Build published that revision. `vercel.ts` lets Vercel build only
 `production`, and Production domain auto-assignment is on, so the push to
 `production` is the release; roll back in Vercel. The `production` rulesets let
 only repository admins create or update the branch, and only by signed
@@ -90,8 +90,8 @@ Do not add scans to shell hooks, checks or CI.
 - [packages/brand/](packages/brand/): shared asset generator and CLI.
 - [packages/testing/](packages/testing/): reusable browser-test support.
 - [apps/web/next.config.ts](apps/web/next.config.ts): Next configuration and headers.
-- [nix/worker/](nix/worker/) and [worker/](worker/): Nix worker image and its Vercel daemon Containerfile.
-- [vercel.json](vercel.json): `production`-only Git builds, the web service and the worker daemon.
+- [nix/worker/](nix/worker/): Nix worker image.
+- [vercel.ts](vercel.ts): `production`-only Git builds, the web service and the worker daemon's image.
 - [tf/](tf/): repository/state infrastructure, not application hosting.
 - [.github/workflows/](.github/workflows/): checks, source releases and protected infrastructure.
 

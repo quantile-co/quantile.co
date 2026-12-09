@@ -1,6 +1,0 @@
-# Build pushes the tested Nix worker image tagged with its main revision.
-# Vercel passes the deployed revision as this build argument, so a deployment
-# fails here unless Build published that exact revision first.
-ARG VERCEL_GIT_COMMIT_SHA
-FROM vcr.vercel.com/quantile-co/quantile-co/worker:${VERCEL_GIT_COMMIT_SHA}
-USER 65534:65534
