@@ -3,8 +3,9 @@ name: Build
 # Run by hand on main, after Test, for a revision you intend to release. Build
 # pushes the Nix worker image to Vercel Container Registry tagged with that
 # revision and never writes to Git. An owner then releases by pushing the same
-# revision to `production`: Vercel builds the Next.js app there, and the worker
-# Containerfile builds FROM the image tagged with the deployed revision.
+# revision to `production`: Vercel builds the Next.js app there, and vercel.ts
+# writes the worker Containerfile FROM the image tagged with the deployed
+# revision.
 on:
   workflow_dispatch:
 

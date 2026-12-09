@@ -27,6 +27,9 @@
       !.envrc
       *.tsbuildinfo
       next-env.d.ts
+
+      # vercel.ts writes the worker daemon's Containerfile during Vercel builds.
+      /worker/
     ''
   );
 }
