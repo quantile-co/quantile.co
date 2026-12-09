@@ -20,25 +20,29 @@ Check and manual main-only Test use Factory’s public context: read-only conten
 no job environment or reusable secrets, and job-local writable caches plus Cachix,
 whose writer token the runner profile's egress policy injects. Fork
 pull requests require GitHub approval for all external contributors before Check
-gets a runner. Keep the required `All` job in Check; the release verifier reads
-that exact job from the successful push run for the reviewed SHA.
+gets a runner. Keep the required `All` job in Check; `main` requires it on the
+exact pushed commit.
 
-Manual immutable-source Build, protected-main Plan and exact Apply are distinct
-from these checks. A source merge or passing Check does **not** authorize
-Build, Plan or Apply; require separate explicit review before each production
-phase. Preserve WIF, state locks, provenance and release immutability. Do not
-commit credentials, state, saved plans or customer payloads.
+Manual main-only Build, protected-main Plan and exact Apply are distinct from
+these checks. A source merge or passing Check does **not** authorize Build,
+Plan or Apply; require separate explicit review before each production phase.
+Preserve WIF, state locks and provenance. Do not commit credentials, state,
+saved plans or customer payloads.
 
-Release runs on every `main` push: full tests, then the Nix worker image
-(`.#worker-image`) pushed to Vercel Container Registry with registry-only OIDC,
-then a CI-generated, fast-forward commit on `production`. That commit is the
-tested `main` tree with `worker/Containerfile` pinned by digest and
-`.github/workflows/` removed, and its message records `Source-Commit` and
-`Worker-Image`. Failed, superseded or rewound runs never move `production`.
-`vercel.json` lets Vercel build only `production`; Production domain
-auto-assignment stays off, so a Vercel Owner promotes or rolls back. Never push
-to `production` by hand. Release publishes nothing until its public Vercel
-identifiers are set.
+Test, Build and release are manual, and nothing enforces their order. Release
+a revision in three steps: run Test on `main`; run Build on `main`, which pushes
+the Nix worker image (`.#worker-image`) to Vercel Container Registry tagged with
+that revision, using registry-only OIDC; then an owner pushes the same revision
+to `production`. Build never writes to Git. Factory's `build` in
+`@quantile-co/factory-github` does the publishing; `apps/github/cli.ts` supplies
+only this site's Vercel team, project and daemon. `worker/Containerfile` builds
+FROM the image tagged with `VERCEL_GIT_COMMIT_SHA`, so a deployment fails unless
+Build published that revision. `vercel.json` lets Vercel build only
+`production`, and Production domain auto-assignment is on, so the push to
+`production` is the release; roll back in Vercel. The `production` rulesets let
+only repository admins create or update the branch, and only by signed
+fast-forward. Build publishes to the `quantile-co` Vercel project; its team
+registry policy admits only Build on `main`.
 
 Do not write Markdown memory files or memory commits. Legacy `.pi/memory/`
 and its memory-only QMD collection are retired; do not recreate them. Runtime activation

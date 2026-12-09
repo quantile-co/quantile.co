@@ -32,7 +32,6 @@
             github.workflows = {
               context = "public";
               layers = [ "infrastructure" ];
-              build.layers = [ "application" ];
             };
             flake.packages = {
               direnv = pkgs.direnv;
@@ -202,7 +201,6 @@
               ".github/workflows/check.yaml" = copy factory.github.workflows.check.configFile;
               ".github/workflows/github-code-quality.yaml" = copy factory.github.workflows.codeQuality.configFile;
               ".github/workflows/test.yaml" = copy factory.github.workflows.test.configFile;
-              ".github/workflows/build.yaml" = copy site.github.workflows.build.configFile;
               ".github/workflows/plan.yaml" = copy site.github.workflows.plan.configFile;
               ".github/workflows/apply.yaml" = copy site.github.workflows.apply.configFile;
               ".github/renovate.json" = copy site.renovate.configFile;

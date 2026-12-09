@@ -200,8 +200,8 @@ importers:
   apps/github:
     dependencies:
       '@quantile-co/factory-github':
-        specifier: 0.1.1
-        version: 0.1.1
+        specifier: 0.4.0
+        version: 0.4.0
       commander:
         specifier: 15.1.0
         version: 15.1.0
@@ -1503,8 +1503,8 @@ packages:
   '@polka/url@1.0.0-next.29':
     resolution: {integrity: sha512-wwQAWhWSuHaag8c4q/KN/vCoeOJYshAIvMQwD4GpSb3OiZklFfvAgmj0VCBBImRpuF/aFgIRzllXlVX93Jevww==}
 
-  '@quantile-co/factory-github@0.1.1':
-    resolution: {integrity: sha512-tZ06wsi0Xs2nBCR45uS7inL0RtxnJQwZa5BK2LzfDYoAhsh7vSj4Oc0/xTBucfzgWGV14fXsx6UxZh4u5FBrdA==}
+  '@quantile-co/factory-github@0.4.0':
+    resolution: {integrity: sha512-vlCOXfv9kj88mYz6rIMoECOsDE1/r5rn38HV2KDnF6T290Hw5MmtHBbHrSjLh4nCe4huymSTKon1PD1kHTPAWw==}
     engines: {node: '>=24'}
 
   '@rolldown/binding-android-arm-eabi@1.2.15':
@@ -3959,7 +3959,7 @@ snapshots:
 
   '@polka/url@1.0.0-next.29': {}
 
-  '@quantile-co/factory-github@0.1.1': {}
+  '@quantile-co/factory-github@0.4.0': {}
 
   '@rolldown/binding-android-arm-eabi@1.2.15':
     optional: true

@@ -19,11 +19,9 @@
     "build:storybook": "pnpm --filter @quantile-co/quantile.co-web run build:storybook",
     "test:storybook": "pnpm --filter @quantile-co/quantile.co-web run test:storybook",
     "github:test": "pnpm test",
-    "github:build": "tsx apps/github/cli.ts build",
     "github:plan": "tsx apps/github/cli.ts plan",
     "github:apply": "tsx apps/github/cli.ts apply",
-    "github:worker": "tsx apps/github/cli.ts worker",
-    "github:production": "tsx apps/github/cli.ts production",
+    "github:build": "tsx apps/github/cli.ts build",
     "skills:sync": "skills experimental_sync --agent amp --copy --yes"
   },
   "skills": [

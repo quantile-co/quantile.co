@@ -7,6 +7,7 @@ verifyDepsBeforeRun: false
 # Reviewed exact Factory releases; normal release-age protection stays enabled.
 minimumReleaseAgeExclude:
   - '@quantile-co/factory-pi@0.1.13'
+  - '@quantile-co/factory-github@0.4.0'
 
 # Remove when the Storybook docgen plugin updates its glob dependency.
 overrides:

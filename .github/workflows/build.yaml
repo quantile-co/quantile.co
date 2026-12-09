@@ -1,68 +1,42 @@
 name: Build
 
+# Run by hand on main, after Test, for a revision you intend to release. Build
+# pushes the Nix worker image to Vercel Container Registry tagged with that
+# revision and never writes to Git. An owner then releases by pushing the same
+# revision to `production`: Vercel builds the Next.js app there, and the worker
+# Containerfile builds FROM the image tagged with the deployed revision.
 on:
   workflow_dispatch:
-    inputs:
-      app_sha:
-        description: Reviewed 40-character public application commit
-        required: true
-        type: string
-      check_run_id:
-        description: Successful exact-source public Check run on main ancestry
-        required: true
-        type: string
-      version:
-        description: Reviewed application release version
-        required: true
-        type: string
-      tf_layer:
-        description: Layer
-        required: true
-        type: choice
-        default: application
-        options:
-          - application
 
 permissions:
   contents: read
 
+# Queue rather than cancel, so a run never stops partway through a push.
 concurrency:
-  group: source-release
+  group: production
   cancel-in-progress: false
 
 env:
   pnpm_config_store_dir: /home/runner/.cache/pnpm-store
+  # Public identifiers, not credentials.
+  VERCEL_TEAM_ID: team_SWcJOnIajY83F2vPJLzgUMDe
+  VERCEL_TEAM_SLUG: quantile-co
+  VERCEL_PROJECT: quantile-co
 
 jobs:
-  application:
-    name: Application
+  build:
+    name: Build
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     permissions:
-      contents: write
-      actions: read
-    if: >-
-      github.event_name == 'workflow_dispatch' &&
-      github.ref == 'refs/heads/main' &&
-      inputs.tf_layer == 'application'
+      contents: read
+      id-token: write # Exchanged for a registry-only Vercel token.
     runs-on: namespace-profile-factory-4x8
-    environment: prod
     timeout-minutes: 30
     steps:
-      - name: Check out trusted release tooling
+      - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ github.sha }}
-          path: tooling
           persist-credentials: false
-          fetch-depth: 0 # Build checks can inspect repository history.
-
-      - name: Mount workflow caches
-        uses: namespacelabs/nscloud-cache-action@1124a6f3ce44e5cf84cc22111530961f4d2a15f9 # v1
-        with:
-          path: |
-            /nix
-            /home/runner/.cache/pnpm-store
-          spacectl-version: 0.12.3
-          spacectl-system-binary: ignore
 
       - name: Install Nix
         uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31.11.5
@@ -72,33 +46,9 @@ jobs:
             require-sigs = true
             build-dir = ${{ runner.temp }}
 
-      - name: Set up Cachix
-        uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
-        with:
-          name: ${{ github.repository_owner }}
-          # The runner profile's egress policy injects the Cachix writer token
-          # for cachix.org; the action pushes only when authToken is set.
-          authToken: injected-by-namespace-egress
-          useDaemon: false
-
-      - name: Check out candidate source
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ inputs.app_sha }}
-          path: source
-          persist-credentials: false
-
-      - name: Build
-        working-directory: tooling
-        env:
-          SOURCE_DIR: ${{ github.workspace }}/source
-          APP_SHA: ${{ inputs.app_sha }}
-          CHECK_RUN_ID: ${{ inputs.check_run_id }}
-          RELEASE_VERSION: ${{ inputs.version }}
-          GH_TOKEN: ${{ github.token }}
-          TURBO_CACHE: local:rw
+      - name: Publish the worker image
         run: |
           direnv="$(nix build --no-link --print-out-paths '.#direnv')/bin/direnv"
           "$direnv" allow .
           "$direnv" exec . pnpm install --frozen-lockfile
-          "$direnv" exec . pnpm run github:build --tf-layer application
+          "$direnv" exec . pnpm run github:build
