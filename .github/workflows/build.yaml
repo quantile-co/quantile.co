@@ -61,7 +61,6 @@ jobs:
           path: |
             /nix
             /home/runner/.cache/pnpm-store
-            tooling/.turbo/cache
           spacectl-version: 0.12.3
           spacectl-system-binary: ignore
 
@@ -97,12 +96,8 @@ jobs:
           CHECK_RUN_ID: ${{ inputs.check_run_id }}
           RELEASE_VERSION: ${{ inputs.version }}
           GH_TOKEN: ${{ github.token }}
-          TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+          TURBO_CACHE: local:rw
         run: |
-          export TURBO_CACHE=local:rw
-          if [ -n "$TURBO_TOKEN" ]; then
-            export TURBO_CACHE=local:rw,remote:rw
-          fi
           direnv="$(nix build --no-link --print-out-paths '.#direnv')/bin/direnv"
           "$direnv" allow .
           "$direnv" exec . pnpm install --frozen-lockfile
