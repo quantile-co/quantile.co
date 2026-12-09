@@ -7,19 +7,9 @@ dist/
 .turbo/
 /.husky/_/
 .envrc.local
-gha-creds-*.json
 .agents/skills/
 result
 result-*
-# Keep local Terraform data, backend overrides, plans, and diagnostics out of Git.
-.terraform/
-.terraform.tfstate.lock.info
-backend_override.tf
-*.tfstate
-*.tfstate.*
-*.tfplan
-plan.json
-crash.log
 
 # Legacy memory is preserved read-only; keep local recovery and indexes private.
 /.pi/memory/SCRATCHPAD.md

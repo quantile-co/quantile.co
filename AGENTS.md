@@ -23,11 +23,9 @@ on pushes and manual dispatches: push to a branch, wait for `All`, then push the
 same SHA to `main`. Keep the required `All` job in Check; `main` requires it on
 the exact pushed commit.
 
-Manual main-only Build, protected-main Plan and exact Apply are distinct from
-these checks. A source merge or passing Check does **not** authorize Build,
-Plan or Apply; require separate explicit review before each production phase.
-Preserve WIF, state locks and provenance. Do not commit credentials, state,
-saved plans or customer payloads.
+Manual main-only Build is distinct from these checks. A source merge or
+passing Check does **not** authorize Build; require separate explicit review
+before each production phase. Do not commit credentials or customer payloads.
 
 Test, Build and release are manual, and nothing enforces their order. Release
 a revision in three steps: run Test on `main`; run Build on `main`, which pushes
@@ -47,7 +45,7 @@ registry policy admits only Build on `main`.
 Do not write Markdown memory files or memory commits. Legacy `.pi/memory/`
 and its memory-only QMD collection are retired; do not recreate them. Runtime activation
 requires separate approval and a fresh session, not resuming legacy transcripts.
-Never retain credentials, state, saved plans or customer payloads.
+Never retain credentials or customer payloads.
 
 Human setup: [README.md](README.md). Development: `pnpm dev`.
 Checks and tests: `pnpm test`. Build: `pnpm run build`.
@@ -85,15 +83,14 @@ Do not add scans to shell hooks, checks or CI.
 - [package.json](package.json): workspace commands.
 - [apps/web/](apps/web/): Next application, configuration, assets and tests.
 - [apps/repo/](apps/repo/): repository checks and fixes.
-- [apps/github/](apps/github/): source releases, worker publication, `production` updates and saved-plan transport.
+- [apps/github/](apps/github/): worker image publication for Build.
 - [.agents/](.agents/): Factory-managed Amp orb setup and resume hooks.
 - [packages/brand/](packages/brand/): shared asset generator and CLI.
 - [packages/testing/](packages/testing/): reusable browser-test support.
 - [apps/web/next.config.ts](apps/web/next.config.ts): Next configuration and headers.
 - [nix/worker/](nix/worker/): Nix worker image.
 - [vercel.ts](vercel.ts): `production`-only Git builds, the web service and the generated worker daemon Containerfile.
-- [tf/](tf/): repository/state infrastructure, not application hosting.
-- [.github/workflows/](.github/workflows/): checks, source releases and protected infrastructure.
+- [.github/workflows/](.github/workflows/): checks, Build and Renovate.
 
 Before changing Next.js code, read the relevant version-matched guide under
 `apps/web/node_modules/next/dist/docs/`. The documented `agentRules: false`

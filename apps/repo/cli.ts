@@ -50,20 +50,12 @@ switch (action) {
     ])
       run(command);
     run("check-vale", ["README.md"]);
-    run("check-terraform-nonempty", ["tf"]);
-    for (const command of [
-      "check-terraform-format",
-      "check-terraform",
-      "check-tflint",
-    ])
-      run(command, [], { TF_DIR: "tf" });
     run("pnpm", ["exec", "biome", "check", "."]);
     run("pnpm", ["exec", "knip"]);
     run("check-sonarqube", [], { SONAR_HOST_URL, SONAR_TOKEN });
     break;
   case "fix":
     run("factory-files", ["write"]);
-    run("fix-terraform", [], { TF_DIR: "tf" });
     for (const command of [
       "fix-nixfmt",
       "fix-shfmt",

@@ -2,7 +2,7 @@
   description = "Quantile marketing site";
 
   inputs = {
-    factory.url = "github:quantile-co/factory/8d29e536ac9e3674be6609a4120de43131121317";
+    factory.url = "github:quantile-co/factory/9cde16754f7dd283280d9ea6e521cff82bccc555";
     nixpkgs.follows = "factory/nixpkgs";
   };
 
@@ -29,13 +29,11 @@
         {
           quantile-co.factory = {
             nixcache.publicKey = "quantile-co-nix-1:yta4fRrxneMltwNdE96I8yVACRYREZaP9qarCINA2HU=";
-            github.workflows = {
-              context = "public";
-              layers = [ "infrastructure" ];
-            };
+            github.workflows.context = "public";
             flake.packages = {
               direnv = pkgs.direnv;
               github-code-quality = factory.github.codeQuality.package;
+              renovate = factory.renovate.package;
             }
             // lib.optionalAttrs (pkgs.stdenv.hostPlatform.system == "x86_64-linux") {
               # Vercel runs daemons on linux/amd64 only.
@@ -61,10 +59,8 @@
                 pkgs.nodejs_24
                 pkgs.pnpm
                 pkgs.gh
-                pkgs.google-cloud-sdk
-                pkgs.opentofu
+                pkgs.namespace-cli
                 pkgs.skopeo
-                pkgs.tflint
                 pkgs.actionlint
                 pkgs.gitleaks
                 pkgs.semgrep
@@ -102,11 +98,6 @@
                 factory.yamllint.check.package
                 factory.taplo.check.package
                 factory.taplo.format.package
-                factory.opentofu.nonempty.package
-                factory.opentofu.format.package
-                factory.opentofu.check.package
-                factory.tflint.check.package
-                factory.opentofu.fix.package
                 factory.nixfmt.fix.package
                 factory.shfmt.fix.package
                 factory.taplo.fix.package
@@ -160,7 +151,6 @@
               ".gitleaks.toml" = copy factory.gitleaks.configFile;
               ".cz.toml" = copy factory.commitizen.configFile;
               ".shellcheckrc" = copy factory.shellcheck.configFile;
-              ".tflint.hcl" = copy factory.tflint.configFile;
               "statix.toml" = copy (
                 pkgs.writeText "statix.toml" ''
                   disabled = ["manual_inherit_from"]
@@ -201,13 +191,9 @@
               ".github/workflows/check.yaml" = copy factory.github.workflows.check.configFile;
               ".github/workflows/github-code-quality.yaml" = copy factory.github.workflows.codeQuality.configFile;
               ".github/workflows/test.yaml" = copy factory.github.workflows.test.configFile;
-              ".github/workflows/plan.yaml" = copy site.github.workflows.plan.configFile;
-              ".github/workflows/apply.yaml" = copy site.github.workflows.apply.configFile;
-              ".github/renovate.json" = copy site.renovate.configFile;
-              ".semgrep/tf" = copy (factory.semgrep.rulesDir + "/tf");
-              ".semgrep/tests/tf" = copy (factory.semgrep.test.fixturesDir + "/tf");
+              ".github/renovate.json" = copy factory.renovate.configFile;
+              ".github/workflows/renovate.yaml" = copy factory.github.workflows.renovate.configFile;
               ".semgrep/packs/typescript.yaml" = copy factory.semgrep.packs.typescript;
-              ".semgrep/packs/terraform.yaml" = copy factory.semgrep.packs.terraform;
               ".semgrep/packs/github-actions.yaml" = copy factory.semgrep.packs.github-actions;
               ".semgrepignore" = copy factory.semgrep.ignoreFile;
             };

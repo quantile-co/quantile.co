@@ -10,24 +10,6 @@ function workflow(phase: string) {
   return parse(read(`.github/workflows/${phase}.yaml`));
 }
 
-it("keeps infrastructure dispatch on protected main", () => {
-  for (const phase of ["plan", "apply"]) {
-    const data = workflow(phase);
-    expect(data.concurrency).toEqual({
-      group: "site-production",
-      "cancel-in-progress": false,
-    });
-    const job = data.jobs.infrastructure;
-    expect(Object.keys(data.on)).toEqual(["workflow_dispatch"]);
-    expect(job.if.split(/\s*&&\s*/).sort()).toEqual([
-      "github.event_name == 'workflow_dispatch'",
-      "github.ref == 'refs/heads/main'",
-      "inputs.tf_layer == 'infrastructure'",
-    ]);
-    expect(job.environment).toBe("prod");
-  }
-});
-
 it.each(["check", "test"])(
   "keeps public %s read-only with job-local caches",
   (phase) => {
