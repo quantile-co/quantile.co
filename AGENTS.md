@@ -18,10 +18,10 @@ retirement.
 
 Check and manual main-only Test use Factory’s public context: read-only contents,
 no job environment or reusable secrets, and job-local writable caches plus Cachix,
-whose writer token the runner profile's egress policy injects. Fork
-pull requests require GitHub approval for all external contributors before Check
-gets a runner. Keep the required `All` job in Check; `main` requires it on the
-exact pushed commit.
+whose writer token the runner profile's egress policy injects. Check runs only
+on pushes and manual dispatches: push to a branch, wait for `All`, then push the
+same SHA to `main`. Keep the required `All` job in Check; `main` requires it on
+the exact pushed commit.
 
 Manual main-only Build, protected-main Plan and exact Apply are distinct from
 these checks. A source merge or passing Check does **not** authorize Build,

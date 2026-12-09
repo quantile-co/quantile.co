@@ -66,7 +66,6 @@ it.each(["check", "test"])(
     ).toBe("injected-by-namespace-egress");
     if (phase === "check") {
       expect(Object.keys(data.on).sort()).toEqual([
-        "pull_request",
         "push",
         "workflow_dispatch",
       ]);
