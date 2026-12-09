@@ -17,7 +17,6 @@ concurrency:
 
 env:
   pnpm_config_store_dir: /home/runner/.cache/pnpm-store
-  OTEL_RESOURCE_ATTRIBUTES: service.namespace=${{ github.repository_owner }},service.name=${{ github.event.repository.name }}
   # Public identifiers, not credentials. Until they are set, Release runs the
   # tests and publishes nothing.
   VERCEL_TEAM_ID: ""
