@@ -61,9 +61,10 @@ tests, not a visual story. Theme, responsive and interaction stories are not a
 complete visual regression baseline; no hosted visual service is configured.
 
 Server tracing exports to managed ClickStack only when Vercel Production sets
-both the full `OTEL_EXPORTER_OTLP_TRACES_ENDPOINT` URL and this site's own
-`CLICKSTACK_INGESTION_API_KEY`; `OTEL_SERVICE_NAME` may override the
-`quantile.co` service name. No other environment holds these values. The site
+both the full `OTEL_EXPORTER_OTLP_TRACES_ENDPOINT` URL and
+`OTEL_EXPORTER_OTLP_TRACES_HEADERS` as `authorization=Bearer%20<key>`, with this
+site's own ingestion key; `OTEL_SERVICE_NAME` may override the `quantile.co`
+service name. No other environment holds these values. The site
 makes no AI calls, so it has no Langfuse project until it uses inference.
 
 ## Writing audit MCP servers

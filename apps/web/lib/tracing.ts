@@ -20,13 +20,21 @@ export async function registerTracing(endpoint: string) {
         throw new Error("Invalid trace endpoint");
       // biome-ignore lint/style/noProcessEnv: server-only runtime configuration.
       const env = process.env;
-      const key = env.CLICKSTACK_INGESTION_API_KEY;
-      if (!key) throw new Error("Missing ingestion key");
-      if (
-        (env.OTEL_EXPORTER_OTLP_HEADERS ?? "") !== "" ||
-        (env.OTEL_EXPORTER_OTLP_TRACES_HEADERS ?? "") !== ""
-      )
-        throw new Error("Ambiguous exporter authentication");
+      // OTel's comma-separated key=value list with URL-encoded values, such as
+      // authorization=Bearer%20<this site's ClickStack ingestion key>. A
+      // malformed list throws and leaves tracing off.
+      const headers = new Headers(
+        (env.OTEL_EXPORTER_OTLP_TRACES_HEADERS ?? "").split(",").map((pair) => {
+          const at = pair.indexOf("=");
+          if (at <= 0) throw new Error("Invalid exporter headers");
+          return [
+            pair.slice(0, at).trim(),
+            decodeURIComponent(pair.slice(at + 1).trim()),
+          ];
+        }),
+      );
+      if (!headers.get("authorization"))
+        throw new Error("Missing exporter authentication");
       // The pinned OTel 1.x API exposes its unregistered proxy. Do not let the
       // framework install instrumentation over another integration's provider.
       const provider = trace.getTracerProvider();
@@ -43,8 +51,7 @@ export async function registerTracing(endpoint: string) {
         new OTLPHttpJsonTraceExporter({
           url: url.href,
           timeoutMillis: 5000,
-          // Managed ClickStack's ingestion key for this application only.
-          headers: { authorization: `Bearer ${key}` },
+          headers: Object.fromEntries(headers),
         }),
       );
       env.NEXT_OTEL_VERBOSE ??= "1";

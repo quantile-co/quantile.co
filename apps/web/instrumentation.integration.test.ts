@@ -29,9 +29,10 @@ beforeEach(() => {
     "OTEL_EXPORTER_OTLP_TRACES_ENDPOINT",
     "https://ingest.example.test:4318/otel/v1/traces",
   );
-  vi.stubEnv("CLICKSTACK_INGESTION_API_KEY", "synthetic-ingestion-key");
-  vi.stubEnv("OTEL_EXPORTER_OTLP_HEADERS", undefined);
-  vi.stubEnv("OTEL_EXPORTER_OTLP_TRACES_HEADERS", undefined);
+  vi.stubEnv(
+    "OTEL_EXPORTER_OTLP_TRACES_HEADERS",
+    "authorization=Bearer%20synthetic-ingestion-key",
+  );
 });
 afterEach(async () => {
   for (const [provider] of registration.mock.calls)
@@ -51,7 +52,13 @@ afterEach(async () => {
   vi.unstubAllEnvs();
 });
 
-it.each(["path", "key", "headers", "trace-headers", "existing-provider"])(
+it.each([
+  "path",
+  "no-headers",
+  "no-authorization",
+  "bad-headers",
+  "existing-provider",
+])(
   "disables %s without replacing providers or exposing credentials",
   async (scenario) => {
     const previous = trace.getTracer("existing");
@@ -65,16 +72,14 @@ it.each(["path", "key", "headers", "trace-headers", "existing-provider"])(
         "OTEL_EXPORTER_OTLP_TRACES_ENDPOINT",
         "http://ingest.example.test/private-path",
       );
-    if (scenario === "key") vi.stubEnv("CLICKSTACK_INGESTION_API_KEY", "");
-    if (scenario === "headers")
-      vi.stubEnv(
-        "OTEL_EXPORTER_OTLP_HEADERS",
-        "authorization=synthetic-other-key",
-      );
-    if (scenario === "trace-headers")
+    if (scenario === "no-headers")
+      vi.stubEnv("OTEL_EXPORTER_OTLP_TRACES_HEADERS", undefined);
+    if (scenario === "no-authorization")
+      vi.stubEnv("OTEL_EXPORTER_OTLP_TRACES_HEADERS", "x-synthetic=value");
+    if (scenario === "bad-headers")
       vi.stubEnv(
         "OTEL_EXPORTER_OTLP_TRACES_HEADERS",
-        "authorization=synthetic-other-key",
+        "authorization=Bearer%2synthetic-ingestion-key",
       );
     await expect(register()).resolves.toBeUndefined();
     expect(registration).not.toHaveBeenCalled();
@@ -96,6 +101,10 @@ it("exports intact native spans with parent correlation through the maintained s
   vi.stubEnv("OTEL_SERVICE_NAME", "quantile.co-fixture");
   vi.stubEnv("OTEL_RESOURCE_ATTRIBUTES", "service.namespace=quantile-q1");
   vi.stubEnv("OTEL_EXPORTER_OTLP_ENDPOINT", "https://unrelated.example.test");
+  vi.stubEnv(
+    "OTEL_EXPORTER_OTLP_HEADERS",
+    "authorization=other,x-synthetic=other",
+  );
   await register();
   const tracer = trace.getTracer("fixture-scope");
   const root = tracer.startSpan("GET /brand?fixture=query", {
@@ -133,9 +142,9 @@ it("exports intact native spans with parent correlation through the maintained s
   const spans = transport.mock.calls.flatMap(([url, options]) => {
     expect(String(url)).toBe(endpoint);
     expect(options?.method).toBe("POST");
-    expect(new Headers(options?.headers).get("authorization")).toBe(
-      "Bearer synthetic-ingestion-key",
-    );
+    const sent = new Headers(options?.headers);
+    expect(sent.get("authorization")).toBe("Bearer synthetic-ingestion-key");
+    expect(sent.has("x-synthetic")).toBe(false);
     const body = String(options?.body);
     expect(body).not.toContain("synthetic-ingestion-key");
     const groups = JSON.parse(body).resourceSpans;
