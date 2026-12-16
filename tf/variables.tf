@@ -1,5 +1,5 @@
 variable "gcp_wif_pool" {
-  description = "Existing, trusted GitHub WIF pool resource path supplied by Q0."
+  description = "Resource path of the existing trusted GitHub WIF pool."
   type        = string
   nullable    = false
 }

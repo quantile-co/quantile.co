@@ -142,7 +142,7 @@ it("exports intact native spans with parent correlation through the maintained s
   vi.stubEnv("K_REVISION", "application-fixture");
   vi.stubEnv(
     "OTEL_RESOURCE_ATTRIBUTES",
-    "service.namespace=quantile-q1,service.name=quantile.co",
+    "service.namespace=test-namespace,service.name=quantile.co",
   );
   vi.stubEnv("OTEL_EXPORTER_OTLP_ENDPOINT", "https://unrelated.example.test");
   await register();
@@ -197,7 +197,7 @@ it("exports intact native spans with parent correlation through the maintained s
       });
       expect(attrs).toContainEqual({
         key: "service.namespace",
-        value: { stringValue: "quantile-q1" },
+        value: { stringValue: "test-namespace" },
       });
       const metadata = attrs.find(
         (a: { key: string }) => a.key === "quantile.metadata",
