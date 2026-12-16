@@ -27,6 +27,7 @@ beforeEach(() => {
     "OTEL_EXPORTER_OTLP_TRACES_ENDPOINT",
     "https://ingest.example.invalid/otel/v1/traces",
   );
+  vi.stubEnv("CLICKSTACK_INGESTION_API_KEY", "synthetic-ingestion-key");
   vi.stubEnv("OTEL_EXPORTER_OTLP_HEADERS", undefined);
   vi.stubEnv("OTEL_EXPORTER_OTLP_TRACES_HEADERS", undefined);
   native.flush.mockResolvedValue();
