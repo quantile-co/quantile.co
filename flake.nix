@@ -2,7 +2,7 @@
   description = "Quantile marketing site";
 
   inputs = {
-    factory.url = "github:quantile-co/factory/e35825672cc216e438f9870863c096f2b2da4731";
+    factory.url = "github:quantile-co/factory/49fbfd7306dbcb3b1f7407440954e5060719488e";
     nixpkgs.follows = "factory/nixpkgs";
   };
 
