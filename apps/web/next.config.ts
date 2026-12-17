@@ -29,9 +29,7 @@ const nextConfig = {
               "frame-src 'none'",
               "img-src 'self' data: blob: https://cdn.usefathom.com",
               "object-src 'none'",
-              "script-src 'self' 'unsafe-inline'" +
-                (development ? " 'unsafe-eval'" : "") +
-                " https://cdn.usefathom.com",
+              `script-src 'self' ${development ? "'unsafe-inline' 'unsafe-eval'" : "'unsafe-inline'"} https://cdn.usefathom.com`,
               "style-src 'self' 'unsafe-inline'",
             ].join("; "),
           },

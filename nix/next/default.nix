@@ -1,6 +1,6 @@
 { pkgs, factory }:
 {
-  configFile = factory.biome.formatFile "next.config.ts" (
+  configFile = factory.oxfmt.formatFile "next.config.ts" (
     pkgs.writeText "next.config.ts" ''
       import path from "node:path";
       import { fileURLToPath } from "node:url";
@@ -30,7 +30,7 @@
                     "frame-src 'none'",
                     "img-src 'self' data: blob: https://cdn.usefathom.com",
                     "object-src 'none'",
-                    "script-src 'self' 'unsafe-inline'" + (development ? " 'unsafe-eval'" : "") + " https://cdn.usefathom.com",
+                    `script-src 'self' ''${development ? "'unsafe-inline' 'unsafe-eval'" : "'unsafe-inline'"} https://cdn.usefathom.com`,
                     "style-src 'self' 'unsafe-inline'",
                   ].join("; "),
                 },

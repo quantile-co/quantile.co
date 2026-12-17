@@ -37,14 +37,14 @@ beforeEach(() => {
 afterEach(async () => {
   for (const [provider] of registration.mock.calls)
     await (
-      provider as typeof provider & { shutdown?(): Promise<void> }
+      provider as typeof provider & { shutdown?: () => Promise<void> }
     ).shutdown?.();
   trace.disable();
   context.disable();
   propagation.disable();
   for (const event of events)
     for (const listener of process.listeners(event))
-      if (!originalListeners.get(event)?.includes(listener))
+      if (originalListeners.get(event)?.includes(listener) !== true)
         process.removeListener(event, listener);
   delete (globalThis as { __quantileTracingRegistration?: Promise<void> })
     .__quantileTracingRegistration;
@@ -140,12 +140,13 @@ it("exports intact native spans with parent correlation through the maintained s
   // No forceFlush or batch timer is needed to begin export on span end.
   await vi.waitFor(() => expect(transport).toHaveBeenCalledTimes(2));
   const spans = transport.mock.calls.flatMap(([url, options]) => {
-    expect(String(url)).toBe(endpoint);
+    expect(url).toBe(endpoint);
     expect(options?.method).toBe("POST");
     const sent = new Headers(options?.headers);
     expect(sent.get("authorization")).toBe("Bearer synthetic-ingestion-key");
     expect(sent.has("x-synthetic")).toBe(false);
-    const body = String(options?.body);
+    expect(typeof options?.body).toBe("string");
+    const body = options?.body as string;
     expect(body).not.toContain("synthetic-ingestion-key");
     const groups = JSON.parse(body).resourceSpans;
     const attrs = groups[0].resource.attributes;

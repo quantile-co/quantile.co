@@ -6,7 +6,7 @@ import {
   VisuallyHidden,
 } from "@mantine/core";
 import { IconDeviceDesktop, IconMoon, IconSun } from "@tabler/icons-react";
-import { useId } from "react";
+import { type ReactElement, useId } from "react";
 import classes from "./ThemeSwitcher.module.css";
 
 const options = [
@@ -19,7 +19,11 @@ const options = [
   value: MantineColorScheme;
 }>;
 
-export function ThemeSwitcher({ size = "md" }: { size?: "sm" | "md" }) {
+export function ThemeSwitcher({
+  size = "md",
+}: {
+  size?: "sm" | "md";
+}): ReactElement {
   const id = useId();
   const { colorScheme, setColorScheme } = useMantineColorScheme();
 
@@ -40,6 +44,7 @@ export function ThemeSwitcher({ size = "md" }: { size?: "sm" | "md" }) {
               type="radio"
               value={option.value}
             />
+            {/* oxlint-disable-next-line jsx-a11y/label-has-associated-control -- The radio input carries the accessible name; this label is its visible icon. */}
             <label className={classes.label} htmlFor={optionId}>
               <option.icon
                 aria-hidden="true"

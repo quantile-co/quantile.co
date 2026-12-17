@@ -4,9 +4,9 @@ import { MantineProvider } from "@mantine/core";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, expect, it, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
-import layoutClasses from "./layout.module.css";
 import Home from "./page";
 import { theme } from "./theme";
+import layoutClasses from "./layout.module.css";
 
 let container: HTMLDivElement;
 let root: Root;

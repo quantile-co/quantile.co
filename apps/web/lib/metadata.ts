@@ -31,11 +31,11 @@ export function createPageMetadata({
   title,
   description,
   pathname,
-}: {
+}: Readonly<{
   title: string;
   description: string;
   pathname: string;
-}): Metadata {
+}>): Metadata {
   const pageTitle = `${title} | ${site.name}`;
   const social = {
     title: pageTitle,

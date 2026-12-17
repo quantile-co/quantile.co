@@ -1,5 +1,5 @@
 import { Container, type ContainerProps } from "@mantine/core";
-import type { ReactNode } from "react";
+import type { ReactElement, ReactNode } from "react";
 import classes from "./LandingPage.module.css";
 
 export function LandingPage({
@@ -20,7 +20,7 @@ export function LandingPage({
   action: ReactNode;
   children: ReactNode;
   footer?: ReactNode;
-}) {
+}): ReactElement {
   return (
     <div className={`${classes.page} ${className ?? ""}`} id="top">
       <Container

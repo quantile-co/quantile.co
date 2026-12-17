@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect } from "storybook/test";
 import { SkipLink } from "../../../components/SkipLink/SkipLink";
-import classes from "../../layout.module.css";
 import SiteLayout from "../layout";
 import BrandPage from "./page";
+import classes from "../../layout.module.css";
 
 const meta = {
   title: "Pages/Brand",

@@ -11,6 +11,11 @@ dist/
 result
 result-*
 
+# Next.js build output and generated types.
+.next/
+next-env.d.ts
+*.tsbuildinfo
+
 # Legacy memory is preserved read-only; keep local recovery and indexes private.
 /.pi/memory/SCRATCHPAD.md
 /.pi/memory/recovery/

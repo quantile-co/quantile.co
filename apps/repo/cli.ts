@@ -7,7 +7,7 @@ const { SONAR_HOST_URL, SONAR_TOKEN, ...repoEnv } = process.env;
 
 function run(
   command: string,
-  args: string[] = [],
+  args: readonly string[] = [],
   extra: NodeJS.ProcessEnv = {},
 ) {
   const result = spawnSync(command, args, {
@@ -22,6 +22,18 @@ function run(
   }
   if (result.status !== 0) process.exit(result.status ?? 1);
 }
+// Oxlint lints the scripts and Oxfmt formats them and the JSON manifests.
+const javascript = [
+  "apps",
+  "packages",
+  "nix",
+  "knip.json",
+  "package.json",
+  "tsconfig.json",
+  "turbo.json",
+  "vercel.ts",
+  "vitest.config.mts",
+];
 const [action, ...args] = process.argv.slice(2);
 if (args.length) throw new Error("Unexpected repository task arguments");
 switch (action) {
@@ -50,7 +62,8 @@ switch (action) {
     ])
       run(command);
     run("check-vale", ["README.md"]);
-    run("pnpm", ["exec", "biome", "check", "."]);
+    run("pnpm", ["exec", "oxlint", ...javascript]);
+    run("pnpm", ["exec", "oxfmt", "--check", ...javascript]);
     run("pnpm", ["exec", "knip"]);
     run("check-sonarqube", [], { SONAR_HOST_URL, SONAR_TOKEN });
     break;
@@ -63,7 +76,8 @@ switch (action) {
       "fix-editorconfig-eof",
     ])
       run(command);
-    run("pnpm", ["exec", "biome", "check", "--write", "."]);
+    run("pnpm", ["exec", "oxlint", "--fix", ...javascript]);
+    run("pnpm", ["exec", "oxfmt", "--write", ...javascript]);
     break;
   case "test":
     run("test-semgrep", [], { SEMGREP_TESTS_DIR: ".semgrep/tests" });

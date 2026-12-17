@@ -6,19 +6,23 @@ import {
   mantineHtmlProps,
 } from "@mantine/core";
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
+import type { ReactElement, ReactNode } from "react";
 import { FathomAnalytics } from "@/components/FathomAnalytics/FathomAnalytics";
 import { SkipLink } from "@/components/SkipLink/SkipLink";
 import { site } from "@/lib/metadata";
-import classes from "./layout.module.css";
 import { theme } from "./theme";
+import classes from "./layout.module.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: site.name,
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: ReactNode;
+}): ReactElement {
   return (
     <html lang="en" {...mantineHtmlProps}>
       <head>

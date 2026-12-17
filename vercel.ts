@@ -4,7 +4,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 // VERCEL_GIT_COMMIT_SHA. It writes the worker daemon's Containerfile to start
 // from the image Build pushed for that commit, so a deployment fails unless
 // Build published the same revision.
-// biome-ignore lint/style/noProcessEnv: Vercel's build sets the deployed commit.
+// oxlint-disable-next-line node/no-process-env -- Vercel's build sets the deployed commit.
 const revision = process.env.VERCEL_GIT_COMMIT_SHA ?? "";
 mkdirSync("worker", { recursive: true });
 writeFileSync(

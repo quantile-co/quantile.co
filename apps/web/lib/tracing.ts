@@ -2,11 +2,12 @@ import { ProxyTracerProvider, trace } from "@opentelemetry/api";
 import { SimpleSpanProcessor } from "@opentelemetry/sdk-trace-base";
 import { OTLPHttpJsonTraceExporter, registerOTel } from "@vercel/otel";
 
+// The registration promise is this module's own optional global slot.
 const state = globalThis as typeof globalThis & {
   __quantileTracingRegistration?: Promise<void>;
 };
 
-export async function registerTracing(endpoint: string) {
+export async function registerTracing(endpoint: string): Promise<void> {
   state.__quantileTracingRegistration ??= (async () => {
     try {
       const url = new URL(endpoint);
@@ -18,7 +19,7 @@ export async function registerTracing(endpoint: string) {
         url.hash
       )
         throw new Error("Invalid trace endpoint");
-      // biome-ignore lint/style/noProcessEnv: server-only runtime configuration.
+      // oxlint-disable-next-line node/no-process-env -- server-only runtime configuration.
       const env = process.env;
       // OTel's comma-separated key=value list with URL-encoded values, such as
       // authorization=Bearer%20<this site's ClickStack ingestion key>. A
@@ -33,7 +34,7 @@ export async function registerTracing(endpoint: string) {
           ];
         }),
       );
-      if (!headers.get("authorization"))
+      if ((headers.get("authorization") ?? "") === "")
         throw new Error("Missing exporter authentication");
       // The pinned OTel 1.x API exposes its unregistered proxy. Do not let the
       // framework install instrumentation over another integration's provider.
@@ -65,13 +66,15 @@ export async function registerTracing(endpoint: string) {
         instrumentations: [],
         propagators: ["tracecontext", "baggage"],
       });
-      const flush = () => {
-        void processor.forceFlush().catch(() => {
+      const flush = async () => {
+        try {
+          await processor.forceFlush();
+        } catch {
           console.error("OTel trace flush failed.");
-        });
+        }
       };
       for (const event of ["SIGINT", "SIGTERM", "beforeExit"] as const)
-        process.once(event, flush);
+        process.once(event, () => void flush());
     } catch {
       // Fail open without exposing credentials or raw transport diagnostics.
       console.error("OTel tracing initialization unavailable.");

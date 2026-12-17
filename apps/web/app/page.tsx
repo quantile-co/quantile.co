@@ -1,5 +1,6 @@
 import { Title } from "@mantine/core";
 import Image from "next/image";
+import type { ReactElement } from "react";
 import { CTAButton } from "@/components/CTAButton/CTAButton";
 import { LandingPage } from "@/components/LandingPage/LandingPage";
 import { SocialProofSection } from "@/components/SocialProofSection/SocialProofSection";
@@ -20,7 +21,7 @@ export const metadata = createPageMetadata({
   pathname: "/",
 });
 
-export default function Home() {
+export default function Home(): ReactElement {
   return (
     <>
       <LandingPage
@@ -50,7 +51,10 @@ export default function Home() {
         action={<CTAButton />}
         footer={
           <footer className={classes.footer}>
-            <p>© {new Date().getFullYear()} Quantile LLC</p>
+            <p>
+              {/* oxlint-disable-next-line react/purity -- Server-rendered once per request or build, so the year cannot change between renders. */}
+              © {new Date().getFullYear()} Quantile LLC
+            </p>
             <ThemeSwitcher size="sm" />
           </footer>
         }

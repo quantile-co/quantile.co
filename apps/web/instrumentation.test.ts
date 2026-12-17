@@ -36,7 +36,7 @@ beforeEach(() => {
 afterEach(() => {
   for (const event of events)
     for (const listener of process.listeners(event))
-      if (!originalListeners.get(event)?.includes(listener))
+      if (originalListeners.get(event)?.includes(listener) !== true)
         process.removeListener(event, listener);
   delete (globalThis as { __quantileTracingRegistration?: Promise<void> })
     .__quantileTracingRegistration;
@@ -61,7 +61,9 @@ it("registers once across concurrent calls and reload, and flushes on shutdown",
   for (const event of events) {
     const added = process
       .listeners(event)
-      .filter((listener) => !originalListeners.get(event)?.includes(listener));
+      .filter(
+        (listener) => originalListeners.get(event)?.includes(listener) !== true,
+      );
     expect(added).toHaveLength(1);
     added[0](0);
   }

@@ -5,9 +5,9 @@ import {
 } from "@quantile-co/factory-github";
 import { Command } from "commander";
 
-function required(name: string) {
+function required(name: string): string {
   const value = process.env[name];
-  if (!value) throw new Error(`Missing ${name}`);
+  if (value === undefined || value === "") throw new Error(`Missing ${name}`);
   return value;
 }
 

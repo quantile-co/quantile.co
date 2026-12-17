@@ -6,7 +6,7 @@ import { defineConfig } from "vitest/config";
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH;
-if (!executablePath) {
+if (executablePath === undefined || executablePath === "") {
   throw new Error(
     "Enter the direnv shell to use the pinned Playwright browser.",
   );
@@ -54,9 +54,8 @@ export default defineConfig({
         resolve: {
           alias: {
             "next/image": fileURLToPath(
-              import.meta.resolve(
-                "@quantile-co/quantile.co-testing/next-image",
-              ),
+              import.meta
+                .resolve("@quantile-co/quantile.co-testing/next-image"),
             ),
           },
         },

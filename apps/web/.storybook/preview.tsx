@@ -33,6 +33,7 @@ const preview: Preview = {
   },
   decorators: [
     (Story, context) => {
+      // The theme toolbar offers only Mantine color scheme values.
       const colorScheme = context.globals.theme as MantineColorScheme;
       return (
         <MantineProvider

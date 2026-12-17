@@ -6,7 +6,12 @@
     "apiUrl": "https://turbo.cache.namespaceapi.com",
     "teamSlug": "main"
   },
-  "globalDependencies": ["flake.lock", "tsconfig.json", "biome.json"],
+  "globalDependencies": [
+    "flake.lock",
+    "tsconfig.json",
+    ".oxlintrc.json",
+    ".oxfmtrc.json"
+  ],
   "globalPassThroughEnv": [
     "NIX_CONFIG",
     "NIX_PATH",

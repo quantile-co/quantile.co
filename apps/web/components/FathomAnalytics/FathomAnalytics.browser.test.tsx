@@ -21,7 +21,7 @@ function script() {
 }
 
 async function render(allowedDomains = domains, onAction?: () => void) {
-  await act(() =>
+  await act(async () =>
     root.render(
       <StrictMode>
         {onAction && (
@@ -62,7 +62,7 @@ beforeEach(() => {
   root = createRoot(container);
 });
 afterEach(async () => {
-  await act(() => root.unmount());
+  await act(async () => root.unmount());
   container.remove();
   document.querySelector("#fathom-script")?.remove();
   vi.restoreAllMocks();
@@ -71,7 +71,7 @@ afterEach(async () => {
 
 describe("FathomAnalytics", () => {
   it("does not load or track when configuration is disabled", async () => {
-    await act(() => root.render(<FathomAnalytics settings={null} />));
+    await act(async () => root.render(<FathomAnalytics settings={null} />));
     expect(document.querySelector("#fathom-script")).toBeNull();
     expect(window.__fathomClientQueue).toEqual([]);
     expect(trackPageview).not.toHaveBeenCalled();

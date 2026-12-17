@@ -3,7 +3,7 @@
   factory,
 }:
 {
-  biome = import ./biome { inherit pkgs factory; };
+  oxlint = import ./oxlint { inherit pkgs factory; };
   editorconfig = import ./editorconfig { inherit pkgs factory; };
   git = import ./git { inherit pkgs factory; };
   knip = import ./knip { inherit pkgs factory; };

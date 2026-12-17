@@ -1,13 +1,13 @@
-import type { ComponentProps } from "react";
+import type { ComponentProps, ReactElement } from "react";
 
 // Browser layout tests run in Vite, not Next.js. Keep the fill positioning.
 export default function BrowserImage({
   alt,
   fill,
   ...props
-}: ComponentProps<"img"> & { fill?: boolean }) {
+}: ComponentProps<"img"> & { fill?: boolean }): ReactElement {
   return (
-    // biome-ignore lint/performance/noImgElement: The browser test runner runs in Vite, not Next.js.
+    // oxlint-disable-next-line nextjs/no-img-element -- The browser test runner runs in Vite, not Next.js.
     <img
       alt={alt ?? ""}
       {...props}

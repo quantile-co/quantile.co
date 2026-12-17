@@ -1,13 +1,13 @@
 import "@fontsource-variable/outfit";
-// biome-ignore lint/style/noRestrictedImports: This browser fixture needs the site's actual global layout styles.
+// oxlint-disable-next-line eslint/no-restricted-imports -- This browser fixture needs the site's actual global layout styles.
 import "@/app/globals.css";
 import { MantineProvider } from "@mantine/core";
 import { createRoot, type Root } from "react-dom/client";
 import { afterAll, afterEach, expect, it, vi } from "vitest";
 import { page } from "vitest/browser";
-// biome-ignore lint/style/noRestrictedImports: Exercise the header under the site's actual theme.
+// oxlint-disable-next-line eslint/no-restricted-imports -- Exercise the header under the site's actual theme.
 import { theme } from "@/app/theme";
-// biome-ignore lint/style/noRestrictedImports: Verify the real app-composed CTA fits beside the header wordmark.
+// oxlint-disable-next-line eslint/no-restricted-imports -- Verify the real app-composed CTA fits beside the header wordmark.
 import { CTAButton } from "@/components/CTAButton/CTAButton";
 import { Header } from "./Header";
 

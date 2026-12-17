@@ -1,6 +1,6 @@
 import { Container, Text } from "@mantine/core";
 import { IconBrandGoogleFilled } from "@tabler/icons-react";
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactElement } from "react";
 import classes from "./SocialProofSection.module.css";
 
 const experience = [
@@ -125,7 +125,7 @@ export function SocialProofSection({
   ariaLabel = "Experience",
 }: {
   ariaLabel?: string;
-}) {
+}): ReactElement {
   return (
     <section aria-label={ariaLabel} className={classes.section}>
       <Container className={classes.wrapper} size="xl">

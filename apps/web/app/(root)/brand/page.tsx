@@ -1,6 +1,7 @@
 import { Container, Text, Title } from "@mantine/core";
 import type { Metadata } from "next";
 import Image from "next/image";
+import type { ReactElement } from "react";
 import classes from "./page.module.css";
 
 const brandDescription =
@@ -167,7 +168,7 @@ const groups = [
   },
 ] as const;
 
-export default function BrandPage() {
+export default function BrandPage(): ReactElement {
   return (
     <main className={classes.main} id="main-content" tabIndex={-1}>
       <Container className={classes.container} size="xl">

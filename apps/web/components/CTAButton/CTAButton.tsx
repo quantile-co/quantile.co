@@ -1,7 +1,8 @@
 import { Button } from "@mantine/core";
+import type { ReactElement } from "react";
 import classes from "./CTAButton.module.css";
 
-export function CTAButton() {
+export function CTAButton(): ReactElement {
   return (
     <Button
       autoContrast

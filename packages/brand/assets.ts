@@ -8,6 +8,7 @@ import sharp from "sharp";
 const fontUrl = new URL(
   import.meta.resolve("@fontsource/prompt/files/prompt-latin-800-italic.woff"),
 );
+// oxlint-disable-next-line import/namespace -- Oxlint resolves fontkit's browser build; Node's build exports openSync.
 const openedFont = fontkit.openSync(fileURLToPath(fontUrl));
 if (!("layout" in openedFont)) {
   throw new Error("Brand assets require a single font, not a font collection.");
@@ -41,7 +42,7 @@ function positionedText(
     pointSize,
     centerX,
     centerY,
-  }: { pointSize: number; centerX: number; centerY: number },
+  }: Readonly<{ pointSize: number; centerX: number; centerY: number }>,
   className: string,
 ) {
   const { bbox, paths } = textMarkup(text);
@@ -58,11 +59,11 @@ function documentSvg({
   width,
   height,
   body,
-}: {
+}: Readonly<{
   width: number;
   height: number;
   body: string;
-}) {
+}>) {
   return `<!-- ${generatedComment} -->
 <svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
   <title>Quantile</title>
@@ -79,7 +80,7 @@ function iconSvg({
   centerY,
   background = zinc950,
   foreground = zinc50,
-}: {
+}: Readonly<{
   size: number;
   pointSize: number;
   radius: number;
@@ -87,7 +88,7 @@ function iconSvg({
   centerY: number;
   background?: string;
   foreground?: string;
-}) {
+}>) {
   const backgroundFill = ` fill="${background}"`;
   const foregroundFill = ` fill="${foreground}"`;
   const mark = positionedText(
@@ -122,13 +123,13 @@ function bannerSvg({
   height,
   pointSize,
   width,
-}: {
+}: Readonly<{
   centerX?: number;
   centerY?: number;
   height: number;
   pointSize: number;
   width: number;
-}) {
+}>) {
   const mark = positionedText(
     ":quantile",
     {
@@ -239,7 +240,7 @@ async function buildAssets() {
   const social = socialSvg();
   const xHeader = bannerSvg({ height: 500, pointSize: 150, width: 1500 });
   const faviconPngs = await Promise.all(
-    faviconSpecs.map((spec) => png(iconSvg(spec), spec.size, spec.size)),
+    faviconSpecs.map(async (spec) => png(iconSvg(spec), spec.size, spec.size)),
   );
   const openGraph = await png(social, 1200, 630);
   const brandOpenGraph = await png(brandSocialSvg(), 1200, 630);
@@ -288,7 +289,7 @@ async function buildAssets() {
 }
 
 async function checkAssets(assets: Map<string, Buffer>, outputRoot: string) {
-  const stale = [];
+  const stale: string[] = [];
   for (const [path, expected] of assets) {
     try {
       const actual = await readFile(join(outputRoot, path));
@@ -319,10 +320,10 @@ async function writeAssets(assets: Map<string, Buffer>, outputRoot: string) {
   console.log(`Generated ${assets.size} brand assets.`);
 }
 
-export async function checkBrandAssets(outputRoot: string) {
+export async function checkBrandAssets(outputRoot: string): Promise<number> {
   return checkAssets(await buildAssets(), outputRoot);
 }
 
-export async function generateBrandAssets(outputRoot: string) {
+export async function generateBrandAssets(outputRoot: string): Promise<void> {
   await writeAssets(await buildAssets(), outputRoot);
 }

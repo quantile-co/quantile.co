@@ -130,10 +130,13 @@
     }
   ],
   "devDependencies": {
-    "@biomejs/biome": "2.6.5",
+    "@oxlint/plugins": "1.91.0",
     "@types/node": "26.6.5",
     "husky": "9.1.7",
     "knip": "6.41.0",
+    "oxfmt": "0.75.0",
+    "oxlint": "1.91.0",
+    "oxlint-tsgolint": "7.0.2009",
     "skills": "1.9.0",
     "tsx": "4.23.15",
     "turbo": "2.11.11",
