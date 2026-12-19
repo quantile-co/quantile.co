@@ -19,7 +19,8 @@
     "test:storybook": "pnpm --filter @quantile-co/quantile.co-web run test:storybook",
     "github:test": "pnpm test",
     "github:build": "tsx apps/github/cli.ts build",
-    "skills:sync": "skills experimental_sync --agent amp --copy --yes"
+    "skills:sync": "skills experimental_sync --agent amp --copy --yes",
+    "github:code-quality": "factory-github code-quality"
   },
   "skills": [
     {
@@ -130,6 +131,7 @@
   ],
   "devDependencies": {
     "@oxlint/plugins": "1.98.0",
+    "@quantile-co/factory": "0.1.0",
     "@types/node": "26.6.12",
     "husky": "9.1.7",
     "knip": "6.56.2",

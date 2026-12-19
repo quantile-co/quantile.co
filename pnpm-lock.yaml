@@ -191,6 +191,9 @@ importers:
       '@oxlint/plugins':
         specifier: 1.98.0
         version: 1.98.0
+      '@quantile-co/factory':
+        specifier: 0.1.0
+        version: 0.1.0
       '@types/node':
         specifier: 26.6.12
         version: 26.6.12
@@ -1780,6 +1783,11 @@ packages:
   '@quantile-co/factory-github@0.4.0':
     resolution: {integrity: sha512-vlCOXfv9kj88mYz6rIMoECOsDE1/r5rn38HV2KDnF6T290Hw5MmtHBbHrSjLh4nCe4huymSTKon1PD1kHTPAWw==}
     engines: {node: '>=24'}
+
+  '@quantile-co/factory@0.1.0':
+    resolution: {integrity: sha512-zH/oQXM4if6qhEPoUUXA3FTwF3byWvyJ/Ws+/Zm8GngWKV10tEh5ZbGswOyl4vje1iIAQqMpiwkIPXm3F1z7mA==}
+    engines: {node: '>=24'}
+    hasBin: true
 
   '@rolldown/binding-android-arm-eabi@1.2.15':
     resolution: {integrity: sha512-aLcgK9gIJ3YRvrrtfSBbRa27F5WrpiTaPulnFpsHPxpUHgFlSgnU4854MHwoRGEBhfRJDWCS2WQ7lIjskE9Olw==}
@@ -4380,6 +4388,8 @@ snapshots:
   '@polka/url@1.0.0-next.29': {}
 
   '@quantile-co/factory-github@0.4.0': {}
+
+  '@quantile-co/factory@0.1.0': {}
 
   '@rolldown/binding-android-arm-eabi@1.2.15':
     optional: true
