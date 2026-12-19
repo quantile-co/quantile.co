@@ -1,6 +1,29 @@
 import { ProxyTracerProvider, trace } from "@opentelemetry/api";
-import { SimpleSpanProcessor } from "@opentelemetry/sdk-trace-base";
+import {
+  SimpleSpanProcessor,
+  type SpanProcessor,
+} from "@opentelemetry/sdk-trace-base";
 import { OTLPHttpJsonTraceExporter, registerOTel } from "@vercel/otel";
+
+// Links carry emails, tokens and campaign IDs in query strings, so drop the
+// query string and fragment from every span URL before export and keep the
+// rest. Next puts the fetch URL last in its fetch span names.
+const withoutQuery = (value: string) => value.replace(/[?#][\s\S]*/u, "");
+const stripQueries: SpanProcessor = {
+  onStart: () => {},
+  // Runs while the span is still writable, before any processor exports it.
+  onEnding: (span) => {
+    span.updateName(withoutQuery(span.name));
+    for (const key of ["http.target", "http.url", "http.referer"]) {
+      const value = span.attributes[key];
+      if (typeof value === "string")
+        span.setAttribute(key, withoutQuery(value));
+    }
+  },
+  onEnd: () => {},
+  forceFlush: async () => {},
+  shutdown: async () => {},
+};
 
 // The registration promise is this module's own optional global slot.
 const state = globalThis as typeof globalThis & {
@@ -60,7 +83,7 @@ export async function registerTracing(endpoint: string): Promise<void> {
         // Every application shares the ClickStack service; OTEL_SERVICE_NAME
         // overrides this name.
         serviceName: "quantile.co",
-        spanProcessors: [processor],
+        spanProcessors: [stripQueries, processor],
         // Next already instruments fetch; retain its native spans rather than
         // installing a second fetch wrapper or an ambient/default exporter.
         instrumentations: [],

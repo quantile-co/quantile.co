@@ -92,7 +92,7 @@ it.each([
   },
 );
 
-it("exports intact native spans with parent correlation through the maintained serializer", async () => {
+it("exports native spans without URL query strings, with parent correlation, through the maintained serializer", async () => {
   // Intercept fetch, not the exporter or serializer; no network connection opens.
   const endpoint = "https://ingest.example.test:4318/otel/v1/traces";
   const transport = vi
@@ -107,11 +107,17 @@ it("exports intact native spans with parent correlation through the maintained s
   );
   await register();
   const tracer = trace.getTracer("fixture-scope");
-  const root = tracer.startSpan("GET /brand?fixture=query", {
+  const root = tracer.startSpan("GET /brand?email=fixture%40example.test", {
     kind: SpanKind.SERVER,
     attributes: {
+      "http.method": "GET",
       "http.route": "/brand",
-      "http.target": "/brand?fixture=query",
+      "http.target": "/brand?email=fixture%40example.test",
+      "http.url": "https://quantile.co/brand?token=fixture-token#top",
+      "http.referer":
+        "https://referrer.example.test/post?utm_campaign=fixture#comments",
+      "http.user_agent": "Fixture/1.0 (X11; Linux x86_64)?",
+      "fixture.unlisted": "/kept?fixture=unlisted",
       "fixture.array": ["one", "two"],
       "fixture.long": "x".repeat(1024),
     },
@@ -131,8 +137,13 @@ it("exports intact native spans with parent correlation through the maintained s
   root.addEvent("fixture-event");
   tracer
     .startSpan(
-      "render /brand",
-      { kind: SpanKind.INTERNAL },
+      "fetch GET https://api.example.test/items?token=fixture-token",
+      {
+        kind: SpanKind.CLIENT,
+        attributes: {
+          "http.url": "https://api.example.test/items?token=fixture-token",
+        },
+      },
       trace.setSpan(context.active(), root),
     )
     .end();
@@ -164,12 +175,33 @@ it("exports intact native spans with parent correlation through the maintained s
     );
   });
   expect(spans).toHaveLength(2);
+  // Query strings and fragments leave span names and URL attributes; paths,
+  // origins and every other attribute remain.
+  expect(JSON.stringify(spans)).not.toMatch(/fixture-token|email=|utm_|#/u);
   const exported = spans.find(
-    (span: { name: string }) => span.name === "GET /brand?fixture=query",
+    (span: { name: string }) => span.name === "GET /brand",
   );
   const child = spans.find(
-    (span: { name: string }) => span.name === "render /brand",
+    (span: { name: string }) =>
+      span.name === "fetch GET https://api.example.test/items",
   );
+  expect(child.attributes).toContainEqual({
+    key: "http.url",
+    value: { stringValue: "https://api.example.test/items" },
+  });
+  for (const [key, value] of Object.entries({
+    "http.method": "GET",
+    "http.route": "/brand",
+    "http.target": "/brand",
+    "http.url": "https://quantile.co/brand",
+    "http.referer": "https://referrer.example.test/post",
+    "http.user_agent": "Fixture/1.0 (X11; Linux x86_64)?",
+    "fixture.unlisted": "/kept?fixture=unlisted",
+  }))
+    expect(exported.attributes).toContainEqual({
+      key,
+      value: { stringValue: value },
+    });
   expect(child.parentSpanId).toBe(exported.spanId);
   expect(child.traceId).toBe(exported.traceId);
   expect(exported.status).toMatchObject({ code: 2, message: "fixture-status" });
