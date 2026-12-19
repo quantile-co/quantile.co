@@ -9,10 +9,9 @@
     "storybook": "storybook dev --port 6006 --host 127.0.0.1 --no-open",
     "build:storybook": "storybook build",
     "test:storybook": "vitest run --project storybook",
-    "check": "next typegen && tsc --noEmit --incremental false && quantile-brand-assets --check",
+    "check": "next typegen && tsc --noEmit --incremental false",
     "test": "vitest run",
-    "build": "next build",
-    "build:assets": "quantile-brand-assets"
+    "build": "next build"
   },
   "dependencies": {
     "@fontsource-variable/outfit": "5.3.1",
@@ -28,7 +27,6 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@quantile-co/quantile.co-brand": "workspace:*",
     "@quantile-co/quantile.co-testing": "workspace:*",
     "@storybook/addon-a11y": "10.6.10",
     "@storybook/addon-docs": "10.6.10",

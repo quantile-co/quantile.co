@@ -5,7 +5,6 @@
       "entry": ["vercel.ts"],
       "ignore": [".semgrep/tests/**", ".amp/plugins/factory.js"],
       "ignoreDependencies": ["oxfmt", "oxlint", "oxlint-tsgolint"]
-    },
-    "packages/brand": { "ignoreDependencies": ["tsx"] }
+    }
   }
 }

@@ -58,7 +58,6 @@ pnpm test # Run local tests.
 ### Build
 
 ```sh
-pnpm run build:assets # Generate brand assets.
 pnpm run build
 ```
 

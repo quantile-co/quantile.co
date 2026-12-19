@@ -49,7 +49,8 @@ Never retain credentials or customer payloads.
 
 Human setup: [README.md](README.md). Development: `pnpm dev`.
 Checks and tests: `pnpm test`. Build: `pnpm run build`.
-Brand asset generation: `pnpm run build:assets`.
+Factory generates the brand files; `flake.nix` copies them from
+`factory.brand.directory`.
 Local component explorer: `pnpm storybook`; static build: `pnpm build:storybook`;
 pinned-browser stories: `pnpm test:storybook`. Configuration lives in
 [apps/web/.storybook/](apps/web/.storybook/). Stories are colocated and match the
@@ -90,7 +91,6 @@ Do not add scans to shell hooks, checks or CI.
 - [apps/repo/](apps/repo/): repository checks and fixes.
 - [apps/github/](apps/github/): worker image publication for Build.
 - [.agents/](.agents/): Factory-managed Amp orb setup and resume hooks.
-- [packages/brand/](packages/brand/): shared asset generator and CLI.
 - [packages/testing/](packages/testing/): reusable browser-test support.
 - [apps/web/next.config.ts](apps/web/next.config.ts): Next configuration and headers.
 - [nix/worker/](nix/worker/): Nix worker image.
