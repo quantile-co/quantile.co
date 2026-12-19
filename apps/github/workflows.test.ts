@@ -15,9 +15,13 @@ it.each(["check", "test"])(
     const data = workflow(phase);
     expect(Object.keys(data.jobs)).toEqual(["all"]);
     const job = data.jobs.all;
-    expect(job.permissions ?? data.permissions).toEqual({ contents: "read" });
+    expect(job.permissions ?? data.permissions).toEqual({
+      contents: "read",
+      "id-token": "write",
+    });
     expect(job.environment).toBeUndefined();
     const steps = job.steps as {
+      if?: string;
       uses?: string;
       with?: Record<string, unknown>;
       run?: string;
@@ -40,12 +44,19 @@ it.each(["check", "test"])(
     expect(JSON.stringify(data)).not.toMatch(
       /\bsecrets\b|remote:|nscloud-cache-action|actions\/cache@/,
     );
-    // Namespace egress injects the Cachix writer token; none is stored here.
+    // Only main jobs push to Cachix, revealing the writer token through OIDC.
     expect(
       steps.find(
         (step) => step.uses?.startsWith("cachix/cachix-action@") === true,
       )?.with?.authToken,
-    ).toBe("injected-by-namespace-egress");
+    ).toBe(
+      `\${{ github.ref == 'refs/heads/main' && 'replaced-from-vault' || '' }}`,
+    );
+    expect(
+      steps.find(
+        (step) => step.run?.includes("cachix authtoken --stdin") === true,
+      )?.if,
+    ).toBe("github.ref == 'refs/heads/main'");
     if (phase === "check") {
       expect(Object.keys(data.on).sort()).toEqual([
         "push",
