@@ -2,7 +2,7 @@
   description = "Quantile marketing site";
 
   inputs = {
-    factory.url = "github:quantile-co/factory/0b4c68b232bc5788b50eaed1a9725a6bb66f4ac2";
+    factory.url = "github:quantile-co/factory/a797e1bfc5a50202aa0d27d98b5e5074be0e9ee9";
     nixpkgs.follows = "factory/nixpkgs";
   };
 
@@ -179,6 +179,7 @@
                 }
               );
               ".github/actionlint.yaml" = copy factory.actionlint.configFile;
+              ".github/check-squared.json" = copy factory.check-squared.configFile;
               ".github/workflows/check.yaml" = copy factory.github.workflows.check.configFile;
               ".github/workflows/github-code-quality.yaml" = copy factory.github.workflows.codeQuality.configFile;
               ".github/workflows/test.yaml" = copy factory.github.workflows.test.configFile;
