@@ -3,8 +3,6 @@ import { execFileSync, spawnSync } from "node:child_process";
 const root = execFileSync("git", ["rev-parse", "--show-toplevel"], {
   encoding: "utf8",
 }).trim();
-const { SONAR_HOST_URL, SONAR_TOKEN, ...repoEnv } = process.env;
-
 function run(
   command: string,
   args: readonly string[] = [],
@@ -12,7 +10,7 @@ function run(
 ) {
   const result = spawnSync(command, args, {
     cwd: root,
-    env: { ...repoEnv, ...extra },
+    env: { ...process.env, ...extra },
     stdio: "inherit",
   });
   if (result.error) throw result.error;
@@ -65,7 +63,6 @@ switch (action) {
     run("pnpm", ["exec", "oxlint", ...javascript]);
     run("pnpm", ["exec", "oxfmt", "--check", ...javascript]);
     run("pnpm", ["exec", "knip"]);
-    run("check-sonarqube", [], { SONAR_HOST_URL, SONAR_TOKEN });
     break;
   case "fix":
     run("factory-files", ["write"]);

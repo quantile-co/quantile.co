@@ -2,7 +2,7 @@
   description = "Quantile marketing site";
 
   inputs = {
-    factory.url = "github:quantile-co/factory/2ca55b40f0d6c82e62076a2700bd21b6e814b378";
+    factory.url = "github:quantile-co/factory/9d445f20592b58f544d7ea3706c33607b18bb0e7";
     nixpkgs.follows = "factory/nixpkgs";
   };
 
@@ -91,7 +91,6 @@
                 factory.actionlint.check.package
                 factory.semgrep.test.package
                 factory.semgrep.check.package
-                factory.sonarqube.check.package
                 factory.trivy.check.package
                 factory.typos.check.package
                 factory.vale.check.package
@@ -107,16 +106,6 @@
             files.entries = {
               ".semgrep/typescript" = copy (factory.semgrep.rulesDir + "/typescript");
               ".semgrep/tests/typescript" = copy (factory.semgrep.test.fixturesDir + "/typescript");
-              "sonar-project.properties" = copy (
-                factory.sonarqube.withProject {
-                  projectKey = "quantile-co_quantile.co";
-                  roots = [
-                    "apps"
-                    "packages"
-                    "vitest.config.mts"
-                  ];
-                }
-              );
               "README.md" = {
                 source = factory.readme.withProject {
                   name = "quantile.co";
