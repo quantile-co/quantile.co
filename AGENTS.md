@@ -57,8 +57,9 @@ pinned-browser stories: `pnpm test:storybook`. Configuration lives in
 source basename/case (`Header.stories.tsx`, reserved `page.stories.tsx`). React
 components use PascalCase; framework-reserved filenames stay unchanged.
 Stories import production UI/theme/assets; the preview replaces only root document
-and provider mounting, omitting analytics. Fathom remains covered by its browser
-tests, not a visual story. Theme, responsive and interaction stories are not a
+and provider mounting, omitting analytics. Vercel Web Analytics mounts only in
+the root layout of production builds and remains covered by its browser tests,
+not a visual story. Theme, responsive and interaction stories are not a
 complete visual regression baseline; no hosted visual service is configured.
 
 Server tracing exports to managed ClickStack only when Vercel Production sets

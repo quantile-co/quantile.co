@@ -25,11 +25,15 @@ describe("site response policies", () => {
           return [name, sources];
         }),
       );
-      for (const name of ["script-src", "img-src", "connect-src"])
-        expect(directives.get(name)).toContain("https://cdn.usefathom.com");
+      // Vercel Web Analytics loads its script and sends page views on the
+      // site's own origin (/_vercel/insights/*), so no third-party host is needed.
+      expect(directives.get("connect-src")).toEqual(["'self'"]);
+      expect(
+        directives.get("script-src")?.filter((s) => !s.startsWith("'")),
+      ).toEqual([]);
+      expect(directives.get("img-src")).toEqual(["'self'", "data:", "blob:"]);
       for (const name of ["object-src", "frame-ancestors", "form-action"])
         expect(directives.get(name)).toEqual(["'none'"]);
-      expect(policy).not.toContain("https://*.usefathom.com");
       expect(policy.includes("'unsafe-eval'")).toBe(development);
       expect(rules.some((rule) => rule.source === "/images/:path*")).toBe(
         !development,

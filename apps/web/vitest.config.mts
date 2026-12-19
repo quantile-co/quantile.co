@@ -63,11 +63,13 @@ export default defineConfig({
           include: [
             "@mantine/hooks",
             "@tabler/icons-react",
-            "fathom-client",
             "next/navigation",
+            "next/navigation.js",
             "react-dom",
             "react-dom/client",
           ],
+          // Serve the ESM package unbundled, so tests can mock the next/navigation.js it imports.
+          exclude: ["@vercel/analytics"],
         },
         test: {
           name: "browser",

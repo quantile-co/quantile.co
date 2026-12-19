@@ -61,7 +61,9 @@
               extends: true,
               resolve: { alias: { "next/image": fileURLToPath(import.meta.resolve("@quantile-co/quantile.co-testing/next-image")) } },
               optimizeDeps: {
-                include: ["@mantine/hooks", "@tabler/icons-react", "fathom-client", "next/navigation", "react-dom", "react-dom/client"],
+                include: ["@mantine/hooks", "@tabler/icons-react", "next/navigation", "next/navigation.js", "react-dom", "react-dom/client"],
+                // Serve the ESM package unbundled, so tests can mock the next/navigation.js it imports.
+                exclude: ["@vercel/analytics"],
               },
               test: {
                 name: "browser",

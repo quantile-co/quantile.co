@@ -33,7 +33,6 @@ in
               files = [
                 "apps/web/app/**/page.tsx"
                 "apps/web/app/**/layout.tsx"
-                "apps/web/components/FathomAnalytics/FathomAnalytics.tsx"
                 "apps/*/cli.ts"
                 "**/*.test.{ts,tsx}"
                 "**/test.ts"

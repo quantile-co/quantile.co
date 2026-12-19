@@ -7,8 +7,8 @@ import {
 } from "@mantine/core";
 import type { Metadata } from "next";
 import type { ReactElement, ReactNode } from "react";
-import { FathomAnalytics } from "@/components/FathomAnalytics/FathomAnalytics";
 import { SkipLink } from "@/components/SkipLink/SkipLink";
+import { WebAnalytics } from "@/components/WebAnalytics/WebAnalytics";
 import { site } from "@/lib/metadata";
 import { theme } from "./theme";
 import classes from "./layout.module.css";
@@ -35,7 +35,7 @@ export default function RootLayout({
             {children}
           </div>
         </MantineProvider>
-        <FathomAnalytics />
+        {process.env.NODE_ENV === "production" && <WebAnalytics />}
       </body>
     </html>
   );
