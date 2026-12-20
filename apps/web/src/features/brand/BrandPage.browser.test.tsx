@@ -1,7 +1,7 @@
 import { MantineProvider } from "@mantine/core";
 import { createRoot } from "react-dom/client";
 import { expect, it, vi } from "vitest";
-import BrandPage from "./page";
+import BrandPage from "./BrandPage";
 
 it("offers the matching downloads for each labelled brand preview", async () => {
   const host = document.body.appendChild(document.createElement("div"));

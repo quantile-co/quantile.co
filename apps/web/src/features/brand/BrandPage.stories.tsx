@@ -1,29 +1,34 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect } from "storybook/test";
-import { SkipLink } from "../components/SkipLink/SkipLink";
-import Home from "./page";
-import classes from "./layout.module.css";
+import SiteLayout from "@/app/(root)/layout";
+import { SkipLink } from "@/components/SkipLink/SkipLink";
+import BrandPage from "./BrandPage";
+import classes from "@/app/layout.module.css";
 
 const meta = {
-  title: "Pages/Home",
-  component: Home,
+  title: "Pages/Brand",
+  component: BrandPage,
   decorators: [
     (Story) => (
       <div className={classes.page}>
         <SkipLink href="#main-content">Skip to content</SkipLink>
-        <Story />
+        <SiteLayout>
+          <Story />
+        </SiteLayout>
       </div>
     ),
   ],
   play: async ({ canvas }) => {
     await expect(
-      canvas.getByRole("heading", { level: 1, name: "Hi, I'm AJ." }),
+      canvas.getByRole("heading", { level: 1, name: "Brand assets" }),
     ).toBeVisible();
     await expect(
-      canvas.getByRole("link", { name: "Book a call" }),
-    ).toHaveAttribute("href", "https://cal.com/aj-welch/book-a-call");
+      canvas
+        .getAllByRole("link")
+        .filter((link) => link.hasAttribute("download")),
+    ).toHaveLength(10);
   },
-} satisfies Meta<typeof Home>;
+} satisfies Meta<typeof BrandPage>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 export const Light: Story = {};

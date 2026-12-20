@@ -2,16 +2,16 @@ import { Title } from "@mantine/core";
 import Image from "next/image";
 import type { ReactElement } from "react";
 import { CTAButton } from "@/components/CTAButton/CTAButton";
-import { LandingPage } from "@/components/LandingPage/LandingPage";
 import { SocialProofSection } from "@/components/SocialProofSection/SocialProofSection";
 import { ThemeSwitcher } from "@/components/ThemeSwitcher/ThemeSwitcher";
+import { LandingPage } from "@/features/lp/components/LandingPage/LandingPage";
 import {
   createPageMetadata,
   organization,
   site,
   website,
-} from "@/lib/metadata";
-import classes from "./page.module.css";
+} from "@/utils/metadata";
+import classes from "./ConsultingPage.module.css";
 
 const pageTitle = "Data and AI Engineering";
 

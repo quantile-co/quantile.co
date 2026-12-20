@@ -1,8 +1,8 @@
 import "@fontsource-variable/outfit";
-import "../app/globals.css";
+import "../src/styles/globals.css";
 import { type MantineColorScheme, MantineProvider } from "@mantine/core";
 import type { Preview } from "@storybook/nextjs-vite";
-import { theme } from "../app/theme";
+import { theme } from "../src/app/theme";
 
 const preview: Preview = {
   initialGlobals: { theme: "light" },

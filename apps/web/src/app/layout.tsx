@@ -1,5 +1,5 @@
 import "@fontsource-variable/outfit";
-import "./globals.css";
+import "@/styles/globals.css";
 import {
   ColorSchemeScript,
   MantineProvider,
@@ -9,7 +9,7 @@ import type { Metadata } from "next";
 import type { ReactElement, ReactNode } from "react";
 import { SkipLink } from "@/components/SkipLink/SkipLink";
 import { WebAnalytics } from "@/components/WebAnalytics/WebAnalytics";
-import { site } from "@/lib/metadata";
+import { site } from "@/utils/metadata";
 import { theme } from "./theme";
 import classes from "./layout.module.css";
 

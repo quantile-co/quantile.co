@@ -171,20 +171,22 @@
               ".semgrep/packs/typescript.yaml" = copy factory.semgrep.packs.typescript;
               ".semgrep/packs/github-actions.yaml" = copy factory.semgrep.packs.github-actions;
               ".semgrepignore" = copy factory.semgrep.ignoreFile;
-              "apps/web/app/favicon.ico" = copy "${factory.brand.directory}/favicon.ico";
-              "apps/web/app/icon.svg" = copy "${factory.brand.directory}/icon.svg";
-              "apps/web/app/apple-icon.png" = copy "${factory.brand.directory}/apple-icon.png";
-              "apps/web/app/opengraph-image.png" = copy "${factory.brand.directory}/social-1200x630.png";
-              "apps/web/app/opengraph-image.alt.txt" = copy "${factory.brand.directory}/social-1200x630.alt.txt";
-              "apps/web/app/twitter-image.png" = copy "${factory.brand.directory}/social-1200x630.png";
-              "apps/web/app/twitter-image.alt.txt" = copy "${factory.brand.directory}/social-1200x630.alt.txt";
-              "apps/web/app/(root)/brand/opengraph-image.png" =
+              "apps/web/src/app/favicon.ico" = copy "${factory.brand.directory}/favicon.ico";
+              "apps/web/src/app/icon.svg" = copy "${factory.brand.directory}/icon.svg";
+              "apps/web/src/app/apple-icon.png" = copy "${factory.brand.directory}/apple-icon.png";
+              "apps/web/src/app/opengraph-image.png" = copy "${factory.brand.directory}/social-1200x630.png";
+              "apps/web/src/app/opengraph-image.alt.txt" =
+                copy "${factory.brand.directory}/social-1200x630.alt.txt";
+              "apps/web/src/app/twitter-image.png" = copy "${factory.brand.directory}/social-1200x630.png";
+              "apps/web/src/app/twitter-image.alt.txt" =
+                copy "${factory.brand.directory}/social-1200x630.alt.txt";
+              "apps/web/src/app/(root)/brand/opengraph-image.png" =
                 copy "${factory.brand.directory}/brand-social-1200x630.png";
-              "apps/web/app/(root)/brand/opengraph-image.alt.txt" =
+              "apps/web/src/app/(root)/brand/opengraph-image.alt.txt" =
                 copy "${factory.brand.directory}/brand-social-1200x630.alt.txt";
-              "apps/web/app/(root)/brand/twitter-image.png" =
+              "apps/web/src/app/(root)/brand/twitter-image.png" =
                 copy "${factory.brand.directory}/brand-social-1200x630.png";
-              "apps/web/app/(root)/brand/twitter-image.alt.txt" =
+              "apps/web/src/app/(root)/brand/twitter-image.alt.txt" =
                 copy "${factory.brand.directory}/brand-social-1200x630.alt.txt";
               "apps/web/public/images/brand/social-preview-1200x630.png" =
                 copy "${factory.brand.directory}/social-1200x630.png";

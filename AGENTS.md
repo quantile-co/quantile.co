@@ -89,6 +89,12 @@ Do not add scans to shell hooks, checks or CI.
 - [.envrc](.envrc): pinned direnv shell and managed-file entry point.
 - [package.json](package.json): workspace commands.
 - [apps/web/](apps/web/): Next application, configuration, assets and tests.
+  Source follows the Langfuse web layout under `src/`, with `@/*` pointing at
+  `./src/*`. Keep routes thin and product code under `features/`: `src/app`
+  routes re-export pages from `src/features/<name>/`, shared UI lives in
+  `src/components/`, app-wide server code such as tracing in `src/server/`,
+  React hooks in `src/hooks/` and pure helpers in `src/utils/` (no `fns/` or
+  `lib/`). `public/` stays at the app root.
 - [apps/repo/](apps/repo/): repository checks and fixes.
 - [apps/github/](apps/github/): worker image publication for Build.
 - [.agents/](.agents/): Factory-managed Amp orb setup and resume hooks.

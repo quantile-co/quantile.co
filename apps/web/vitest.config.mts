@@ -22,7 +22,7 @@ const browser = () => ({
 });
 
 export default defineConfig({
-  resolve: { alias: { "@": dirname } },
+  resolve: { alias: { "@": path.join(dirname, "src") } },
   test: {
     projects: [
       {
@@ -40,12 +40,7 @@ export default defineConfig({
         test: {
           name: "unit",
           environment: "node",
-          include: [
-            "app/**/*.test.{ts,tsx}",
-            "components/**/*.test.{ts,tsx}",
-            "lib/**/*.test.ts",
-            "*.test.ts",
-          ],
+          include: ["src/**/*.test.{ts,tsx}", "*.test.ts"],
           exclude: ["**/*.browser.test.{ts,tsx}"],
         },
       },
@@ -73,10 +68,7 @@ export default defineConfig({
         },
         test: {
           name: "browser",
-          include: [
-            "app/**/*.browser.test.tsx",
-            "components/**/*.browser.test.tsx",
-          ],
+          include: ["src/**/*.browser.test.tsx"],
           browser: browser(),
         },
       },

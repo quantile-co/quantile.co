@@ -2,7 +2,7 @@ import { Container, Text, Title } from "@mantine/core";
 import type { Metadata } from "next";
 import Image from "next/image";
 import type { ReactElement } from "react";
-import classes from "./page.module.css";
+import classes from "./BrandPage.module.css";
 
 const brandDescription =
   "Download the Quantile logo, wordmark, and social banners.";

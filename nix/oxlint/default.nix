@@ -31,8 +31,8 @@ in
             }
             {
               files = [
-                "apps/web/app/**/page.tsx"
-                "apps/web/app/**/layout.tsx"
+                "apps/web/src/app/**/page.tsx"
+                "apps/web/src/app/**/layout.tsx"
                 "apps/*/cli.ts"
                 "**/*.test.{ts,tsx}"
                 "**/test.ts"
@@ -41,7 +41,7 @@ in
               rules."node/no-process-env" = "off";
             }
             {
-              files = [ "apps/web/components/**/*.{ts,tsx}" ];
+              files = [ "apps/web/src/components/**/*.{ts,tsx}" ];
               rules."eslint/no-restricted-imports" = [
                 "error"
                 {

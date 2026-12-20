@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { site } from "@/lib/metadata";
+import { site } from "@/utils/metadata";
 import { metadata } from "./page";
 
 it("sets the homepage title and canonical URL", () => {

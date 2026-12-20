@@ -1,6 +1,6 @@
 import "@fontsource-variable/outfit";
 // oxlint-disable-next-line eslint/no-restricted-imports -- This browser fixture needs the site's actual global layout styles.
-import "@/app/globals.css";
+import "@/styles/globals.css";
 import { MantineProvider } from "@mantine/core";
 import { createRoot, type Root } from "react-dom/client";
 import { afterAll, afterEach, expect, it, vi } from "vitest";

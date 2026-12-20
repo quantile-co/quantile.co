@@ -1,5 +1,5 @@
 import "@fontsource-variable/outfit";
-import "@/app/globals.css";
+import "@/styles/globals.css";
 import { MantineProvider } from "@mantine/core";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, expect, it, vi } from "vitest";
