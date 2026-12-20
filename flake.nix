@@ -2,7 +2,7 @@
   description = "Quantile marketing site";
 
   inputs = {
-    factory.url = "github:quantile-co/factory/7ec1b1f7807f5305549c9146dc2e650c219d9308";
+    factory.url = "github:quantile-co/factory/94ec7eca769986fcc08ddb2bfad215e55dfe1445";
     nixpkgs.follows = "factory/nixpkgs";
   };
 
@@ -30,6 +30,11 @@
           quantile-co.factory = {
             nixcache.publicKey = "quantile-co-nix-1:yta4fRrxneMltwNdE96I8yVACRYREZaP9qarCINA2HU=";
             github.workflows.context = "public";
+            github.workflows.build.vcr = {
+              teamId = "team_SWcJOnIajY83F2vPJLzgUMDe";
+              teamSlug = "quantile-co";
+              project = "quantile-co";
+            };
             flake.packages = {
               direnv = pkgs.direnv;
               renovate = factory.renovate.package;
@@ -163,6 +168,7 @@
               );
               ".github/actionlint.yaml" = copy factory.actionlint.configFile;
               ".github/check-squared.json" = copy factory.check-squared.configFile;
+              ".github/workflows/build.yaml" = copy factory.github.workflows.build.configFile;
               ".github/workflows/check.yaml" = copy factory.github.workflows.check.configFile;
               ".github/workflows/github-code-quality.yaml" = copy factory.github.workflows.codeQuality.configFile;
               ".github/workflows/test.yaml" = copy factory.github.workflows.test.configFile;

@@ -19,7 +19,7 @@
     "test:storybook": "pnpm --filter @quantile-co/quantile.co-web run test:storybook",
     "github:check": "factory-github check",
     "github:test": "factory-github test",
-    "github:build": "tsx apps/github/cli.ts build",
+    "github:build": "factory-github build --daemon worker=.#worker-image",
     "skills:sync": "skills experimental_sync --agent amp --copy --yes",
     "github:code-quality": "factory-github code-quality"
   },
@@ -132,7 +132,7 @@
   ],
   "devDependencies": {
     "@oxlint/plugins": "1.98.0",
-    "@quantile-co/factory": "0.2.0",
+    "@quantile-co/factory": "0.4.0",
     "@types/node": "26.6.12",
     "husky": "9.1.7",
     "knip": "6.56.2",

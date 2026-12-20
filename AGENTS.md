@@ -31,9 +31,10 @@ Test, Build and release are manual, and nothing enforces their order. Release
 a revision in three steps: run Test on `main`; run Build on `main`, which pushes
 the Nix worker image (`.#worker-image`) to Vercel Container Registry tagged with
 that revision, using registry-only OIDC; then an owner pushes the same revision
-to `production`. Build never writes to Git. Factory's `build` in
-`@quantile-co/factory-github` does the publishing; `apps/github/cli.ts` supplies
-only this site's Vercel team, project and daemon. `vercel.ts` writes the worker
+to `production`. Build never writes to Git. Factory's Build workflow does the
+publishing: its `build` job runs `factory-github build` without an OIDC token,
+and its `vcr` job pushes the image with pinned tools. `flake.nix` supplies only
+this site's Vercel team, project and daemon. `vercel.ts` writes the worker
 daemon's Containerfile `FROM` the image tagged with `VERCEL_GIT_COMMIT_SHA`, so a
 deployment fails unless Build published that revision. `vercel.ts` lets Vercel build only
 `production`, and Production domain auto-assignment is on, so the push to

@@ -68,18 +68,27 @@ it.each(["check", "test"])(
   },
 );
 
-it("builds only by hand on main, in one job without stored credentials", () => {
+it("builds only by hand on main, with OIDC only in the image push", () => {
   const data = workflow("build");
   expect(data.on).toEqual({ workflow_dispatch: null });
   expect(data.concurrency["cancel-in-progress"]).toBe(false);
-  expect(Object.keys(data.jobs)).toEqual(["build"]);
-  const job = data.jobs.build;
-  expect(job.if.split(/\s*&&\s*/).sort()).toEqual([
+  expect(Object.keys(data.jobs)).toEqual(["build", "vcr"]);
+  const { build, vcr } = data.jobs;
+  expect(build.if.split(/\s*&&\s*/).sort()).toEqual([
     "github.event_name == 'workflow_dispatch'",
     "github.ref == 'refs/heads/main'",
   ]);
-  expect(job.permissions).toEqual({ contents: "read", "id-token": "write" });
-  expect(job.steps.at(-1).run).toContain("pnpm run github:build\n");
+  // The job that runs pnpm install never gets an OIDC token.
+  expect(build.permissions ?? data.permissions).toEqual({ contents: "read" });
+  expect(
+    build.steps.some(
+      (step: { run?: string }) =>
+        step.run?.includes("pnpm run github:build\n") === true,
+    ),
+  ).toBe(true);
+  expect(vcr.needs).toBe("build");
+  expect(vcr.permissions).toEqual({ contents: "read", "id-token": "write" });
+  expect(JSON.stringify(vcr)).not.toMatch(/pnpm|direnv|actions\/checkout/);
   // Registry-only OIDC; no stored credential, environment or Git write.
   expect(JSON.stringify(data)).not.toMatch(/\bsecrets\.|\bvars\.|environment/);
 });
