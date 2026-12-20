@@ -10,15 +10,13 @@ function workflow(phase: string) {
 }
 
 it.each(["check", "test"])(
-  "keeps public %s read-only with job-local caches",
+  "keeps OIDC tokens out of public %s's All job",
   (phase) => {
     const data = workflow(phase);
-    expect(Object.keys(data.jobs)).toEqual(["all"]);
+    expect(Object.keys(data.jobs)).toEqual(["all", "stage"]);
+    expect(data.permissions).toEqual({ contents: "read" });
     const job = data.jobs.all;
-    expect(job.permissions ?? data.permissions).toEqual({
-      contents: "read",
-      "id-token": "write",
-    });
+    expect(job.permissions).toBeUndefined();
     expect(job.environment).toBeUndefined();
     const steps = job.steps as {
       if?: string;
@@ -34,29 +32,32 @@ it.each(["check", "test"])(
     const task = steps.find(
       (step) =>
         step.run?.includes(
-          phase === "check" ? "pnpm run check" : "pnpm run github:test",
+          phase === "check" ? "pnpm run github:check" : "pnpm run github:test",
         ) === true,
     );
     expect(task).toBeDefined();
-    expect(
-      task?.env?.TURBO_CACHE ?? job.env?.TURBO_CACHE ?? data.env?.TURBO_CACHE,
-    ).toBe("local:rw");
+    // Without the Namespace Turbo cache, Turbo stays local.
     expect(JSON.stringify(data)).not.toMatch(
       /\bsecrets\b|remote:|nscloud-cache-action|actions\/cache@/,
     );
-    // Only main jobs push to Cachix, revealing the writer token through OIDC.
+    // All only reads Cachix; Stage pushes what it built on main.
     expect(
       steps.find(
         (step) => step.uses?.startsWith("cachix/cachix-action@") === true,
       )?.with?.authToken,
-    ).toBe(
-      `\${{ github.ref == 'refs/heads/main' && 'replaced-from-vault' || '' }}`,
-    );
+    ).toBeUndefined();
+    const stage = data.jobs.stage;
+    expect(stage.needs).toBe("all");
+    expect(stage.if).toBe("github.ref == 'refs/heads/main'");
+    expect(stage.permissions).toEqual({
+      contents: "read",
+      "id-token": "write",
+    });
     expect(
-      steps.find(
-        (step) => step.run?.includes("cachix authtoken --stdin") === true,
-      )?.if,
-    ).toBe("github.ref == 'refs/heads/main'");
+      stage.steps.some((step: { uses?: string }) =>
+        step.uses?.startsWith("actions/checkout@"),
+      ),
+    ).toBe(false);
     if (phase === "check") {
       expect(Object.keys(data.on).sort()).toEqual([
         "push",

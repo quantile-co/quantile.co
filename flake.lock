@@ -45,17 +45,17 @@
         "semgrep-rules": "semgrep-rules"
       },
       "locked": {
-        "lastModified": 1797728039,
-        "narHash": "sha256-oCSApUooTBfoT283cj8+ckVZ0OGSq/IeD8rabaeM6dQ=",
+        "lastModified": 1797749434,
+        "narHash": "sha256-+nWzQq5KEUSCCe8O6FRtg+O/YPhQ2N6L+hc+ciARpFs=",
         "owner": "quantile-co",
         "repo": "factory",
-        "rev": "7ec1b1f7807f5305549c9146dc2e650c219d9308",
+        "rev": "26a4da2f6cfe5228f027ff51310ed2556b6e50c2",
         "type": "github"
       },
       "original": {
         "owner": "quantile-co",
         "repo": "factory",
-        "rev": "7ec1b1f7807f5305549c9146dc2e650c219d9308",
+        "rev": "26a4da2f6cfe5228f027ff51310ed2556b6e50c2",
         "type": "github"
       }
     },

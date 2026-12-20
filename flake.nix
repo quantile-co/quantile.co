@@ -2,7 +2,7 @@
   description = "Quantile marketing site";
 
   inputs = {
-    factory.url = "github:quantile-co/factory/7ec1b1f7807f5305549c9146dc2e650c219d9308";
+    factory.url = "github:quantile-co/factory/26a4da2f6cfe5228f027ff51310ed2556b6e50c2";
     nixpkgs.follows = "factory/nixpkgs";
   };
 
@@ -28,7 +28,10 @@
         in
         {
           quantile-co.factory = {
-            nixcache.publicKey = "quantile-co-nix-1:yta4fRrxneMltwNdE96I8yVACRYREZaP9qarCINA2HU=";
+            nixcache = {
+              publicKey = "quantile-co-cache-1:BTf3y3kWIqF9UNZxQa4DeLAnYLHqnHDKhTPPeKbo8bg=";
+              signingSecret = "sec_nbsm8f42nk";
+            };
             github.workflows.context = "public";
             flake.packages = {
               direnv = pkgs.direnv;
