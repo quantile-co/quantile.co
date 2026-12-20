@@ -15,6 +15,16 @@ writeFileSync(
 export const config = {
   git: { deploymentEnabled: { "**": false, production: true } },
   services: { web: { root: "apps/web/", framework: "nextjs" } },
+  // mta-sts.quantile.co exists for the MTA-STS policy, which mail servers
+  // fetch without following redirects. Send everything else to the site.
+  redirects: [
+    {
+      source: "/:path((?!\\.well-known/mta-sts\\.txt$).*)",
+      has: [{ type: "host", value: "mta-sts.quantile.co" }],
+      destination: "https://quantile.co/:path",
+      permanent: true,
+    },
+  ],
   rewrites: [{ source: "/(.*)", destination: { service: "web" } }],
   daemons: {
     worker: {
