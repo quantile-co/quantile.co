@@ -2,7 +2,7 @@ import {
   build,
   CommandFailure,
   processRunner,
-} from "@quantile-co/factory-github";
+} from "@quantile-co/factory/github";
 import { Command } from "commander";
 
 function required(name: string): string {

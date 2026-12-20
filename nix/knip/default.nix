@@ -12,7 +12,7 @@
             # and Amp loads Factory's generated plugin.
             ignore = [
               ".semgrep/tests/**"
-              ".amp/plugins/factory.js"
+              ".amp/plugins/factory.ts"
             ];
             # The repository CLI runs Oxlint, its type-aware linter and Oxfmt.
             ignoreDependencies = [

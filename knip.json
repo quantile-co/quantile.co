@@ -3,7 +3,7 @@
   "workspaces": {
     ".": {
       "entry": ["vercel.ts"],
-      "ignore": [".semgrep/tests/**", ".amp/plugins/factory.js"],
+      "ignore": [".semgrep/tests/**", ".amp/plugins/factory.ts"],
       "ignoreDependencies": ["oxfmt", "oxlint", "oxlint-tsgolint"]
     }
   }
