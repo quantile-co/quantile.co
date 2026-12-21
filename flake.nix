@@ -58,7 +58,7 @@
                 pkgs.git-lfs
                 pkgs.jq
                 pkgs.nix
-                pkgs.nodejs_24
+                pkgs.nodejs_26
                 pkgs.pnpm
                 pkgs.gh
                 pkgs.namespace-cli
