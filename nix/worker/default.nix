@@ -14,7 +14,7 @@ in
     tag = "nix";
     config = {
       Entrypoint = [
-        (pkgs.lib.getExe pkgs.nodejs-slim_24)
+        (pkgs.lib.getExe pkgs.nodejs-slim_26)
         "${worker}"
       ];
       User = "65534:65534";

@@ -33,7 +33,6 @@ in
               files = [
                 "apps/web/src/app/**/page.tsx"
                 "apps/web/src/app/**/layout.tsx"
-                "apps/*/cli.ts"
                 "**/*.test.{ts,tsx}"
                 "**/test.ts"
                 "**/*.config.{ts,js,mjs,cjs,mts,cts}"

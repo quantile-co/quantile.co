@@ -9,55 +9,67 @@ function workflow(phase: string) {
   return parse(read(`.github/workflows/${phase}.yaml`));
 }
 
+interface Step {
+  if?: string;
+  uses?: string;
+  with?: Record<string, unknown>;
+  run?: string;
+  env?: Record<string, string>;
+}
+
+const mainOnly = "github.ref == 'refs/heads/main'";
+const mainEnvironment = { name: "main", deployment: false };
+
+// Jobs that can mint an OIDC token run in the main environment, which only
+// main can use, and run no repository code and no actions.
+function expectMainJob(job: {
+  if: string;
+  environment: unknown;
+  steps: Step[];
+}) {
+  expect(job.if).toBe(mainOnly);
+  expect(job.environment).toEqual(mainEnvironment);
+  expect(job.steps.every((step) => step.uses === undefined)).toBe(true);
+}
+
 it.each(["check", "test"])(
   "keeps OIDC tokens out of public %s's All job",
   (phase) => {
     const data = workflow(phase);
-    expect(Object.keys(data.jobs)).toEqual(["all", "stage"]);
+    expect(Object.keys(data.jobs)).toEqual(["all", "sign"]);
     expect(data.permissions).toEqual({ contents: "read" });
     const job = data.jobs.all;
     expect(job.permissions).toBeUndefined();
     expect(job.environment).toBeUndefined();
-    const steps = job.steps as {
-      if?: string;
-      uses?: string;
-      with?: Record<string, unknown>;
-      run?: string;
-      env?: Record<string, string>;
-    }[];
+    // Every code job mounts the repository's own volume.
+    expect(job["runs-on"]).toMatch(
+      /;overrides\.cache-tag=repo-\$\{\{ github\.repository_id \}\}$/,
+    );
+    const steps = job.steps as Step[];
     expect(
       steps.find((step) => step.uses?.startsWith("actions/checkout@") === true)
         ?.with?.["persist-credentials"],
     ).toBe(false);
-    const task = steps.find(
-      (step) =>
-        step.run?.includes(
-          phase === "check" ? "pnpm run github:check" : "pnpm run github:test",
-        ) === true,
-    );
-    expect(task).toBeDefined();
-    // Without the Namespace Turbo cache, Turbo stays local.
-    expect(JSON.stringify(data)).not.toMatch(
-      /\bsecrets\b|remote:|nscloud-cache-action|actions\/cache@/,
-    );
-    // All only reads Cachix; Stage pushes what it built on main.
+    expect(
+      steps.find(
+        (step) =>
+          step.run?.includes(
+            phase === "check"
+              ? "pnpm run github:check"
+              : "pnpm run github:test",
+          ) === true,
+      ),
+    ).toBeDefined();
+    expect(JSON.stringify(data)).not.toMatch(/\bsecrets\b|actions\/cache@/);
+    // All only reads Cachix; Sign pushes what it built on main.
     expect(
       steps.find(
         (step) => step.uses?.startsWith("cachix/cachix-action@") === true,
       )?.with?.authToken,
     ).toBeUndefined();
-    const stage = data.jobs.stage;
-    expect(stage.needs).toBe("all");
-    expect(stage.if).toBe("github.ref == 'refs/heads/main'");
-    expect(stage.permissions).toEqual({
-      contents: "read",
-      "id-token": "write",
-    });
-    expect(
-      stage.steps.some((step: { uses?: string }) =>
-        step.uses?.startsWith("actions/checkout@"),
-      ),
-    ).toBe(false);
+    const sign = data.jobs.sign;
+    expect(sign.needs).toBe("all");
+    expectMainJob(sign);
     if (phase === "check") {
       expect(Object.keys(data.on).sort()).toEqual([
         "push",
@@ -69,18 +81,34 @@ it.each(["check", "test"])(
   },
 );
 
-it("builds only by hand on main, in one job without stored credentials", () => {
+it("builds by hand on main, then signs and pushes the worker image", () => {
   const data = workflow("build");
   expect(data.on).toEqual({ workflow_dispatch: null });
   expect(data.concurrency["cancel-in-progress"]).toBe(false);
-  expect(Object.keys(data.jobs)).toEqual(["build"]);
-  const job = data.jobs.build;
-  expect(job.if.split(/\s*&&\s*/).sort()).toEqual([
+  expect(Object.keys(data.jobs)).toEqual(["build", "sign", "push-vcr"]);
+  const build = data.jobs.build;
+  expect(build.if.split(/\s*&&\s*/).sort()).toEqual([
     "github.event_name == 'workflow_dispatch'",
-    "github.ref == 'refs/heads/main'",
+    mainOnly,
   ]);
-  expect(job.permissions).toEqual({ contents: "read", "id-token": "write" });
-  expect(job.steps.at(-1).run).toContain("pnpm run github:build\n");
-  // Registry-only OIDC; no stored credential, environment or Git write.
-  expect(JSON.stringify(data)).not.toMatch(/\bsecrets\.|\bvars\.|environment/);
+  // Build runs the site's code, so it can't mint an OIDC token.
+  expect(build.permissions).toBeUndefined();
+  expect(build.environment).toBeUndefined();
+  expect(
+    (build.steps as Step[]).some(
+      (step) => step.run?.includes("pnpm run github:build") === true,
+    ),
+  ).toBe(true);
+  expectMainJob(data.jobs.sign);
+  const push = data.jobs["push-vcr"];
+  expect(push.needs).toBe("sign");
+  expectMainJob(push);
+  expect(push.permissions).toEqual({ contents: "read", "id-token": "write" });
+  const env = (push.steps as Step[]).at(-1)?.env;
+  expect(env).toMatchObject({
+    VERCEL_TEAM_ID: "team_SWcJOnIajY83F2vPJLzgUMDe",
+    VERCEL_TEAM_SLUG: "quantile-co",
+    VERCEL_PROJECT: "quantile-co",
+  });
+  expect(JSON.stringify(data)).not.toMatch(/\bsecrets\.|\bvars\./);
 });

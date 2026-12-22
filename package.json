@@ -19,19 +19,18 @@
     "test:storybook": "pnpm --filter @quantile-co/quantile.co-web run test:storybook",
     "github:check": "factory-github check",
     "github:test": "factory-github test",
-    "github:build": "tsx apps/github/cli.ts build",
+    "github:build": "factory-github build --daemon worker=.#worker-image",
     "github:code-quality": "factory-github code-quality"
   },
   "devDependencies": {
     "@oxlint/plugins": "1.98.0",
-    "@quantile-co/factory": "0.3.0",
+    "@quantile-co/factory": "0.4.0",
     "@types/node": "26.6.12",
     "husky": "9.1.7",
     "knip": "6.56.2",
     "oxfmt": "0.83.0",
     "oxlint": "1.98.0",
     "oxlint-tsgolint": "7.0.2009",
-    "tsx": "4.23.15",
     "turbo": "2.11.14",
     "typescript": "7.0.2",
     "vitest": "5.1.2"

@@ -28,12 +28,14 @@ passing Check does **not** authorize Build; require separate explicit review
 before each production phase. Do not commit credentials or customer payloads.
 
 Test, Build and release are manual, and nothing enforces their order. Release
-a revision in three steps: run Test on `main`; run Build on `main`, which pushes
-the Nix worker image (`.#worker-image`) to Vercel Container Registry tagged with
-that revision, using registry-only OIDC; then an owner pushes the same revision
-to `production`. Build never writes to Git. Factory's `build` in
-`@quantile-co/factory-github` does the publishing; `apps/github/cli.ts` supplies
-only this site's Vercel team, project and daemon. `vercel.ts` writes the worker
+a revision in three steps: run Test on `main`; run Build on `main`, whose
+Push > VCR job pushes the Nix worker image (`.#worker-image`) to Vercel Container
+Registry tagged with that revision, using registry-only OIDC; then an owner
+pushes the same revision to `production`. Build never writes to Git. Factory
+generates Build: its Build job runs `factory-github build --daemon` without an
+OIDC token, Sign checks the image, and Push > VCR pushes it from the `main`
+environment. `flake.nix` supplies only this site's Vercel team, project and
+daemon. `vercel.ts` writes the worker
 daemon's Containerfile `FROM` the image tagged with `VERCEL_GIT_COMMIT_SHA`, so a
 deployment fails unless Build published that revision. `vercel.ts` lets Vercel build only
 `production`, and Production domain auto-assignment is on, so the push to
@@ -96,7 +98,7 @@ Do not add scans to shell hooks, checks or CI.
   React hooks in `src/hooks/` and pure helpers in `src/utils/` (no `fns/` or
   `lib/`). `public/` stays at the app root.
 - [apps/repo/](apps/repo/): repository checks and fixes.
-- [apps/github/](apps/github/): worker image publication for Build.
+- [apps/github/](apps/github/): tests for the generated workflows.
 - [.agents/](.agents/): Factory-managed Amp orb setup and resume hooks.
 - [packages/testing/](packages/testing/): reusable browser-test support.
 - [apps/web/next.config.ts](apps/web/next.config.ts): Next configuration and headers.

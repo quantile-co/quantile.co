@@ -2,7 +2,7 @@
   description = "Quantile marketing site";
 
   inputs = {
-    factory.url = "github:quantile-co/factory/c5f5bbcaf986704d3fe10e04408a004689127d49";
+    factory.url = "github:quantile-co/factory/4ddaf5ee158d007e6b2d4acb00a8b37b113f6ada";
     nixpkgs.follows = "factory/nixpkgs";
   };
 
@@ -32,7 +32,13 @@
               publicKey = "quantile-co-cache-1:BTf3y3kWIqF9UNZxQa4DeLAnYLHqnHDKhTPPeKbo8bg=";
               signingSecret = "sec_nbsm8f42nk";
             };
-            github.workflows.context = "public";
+            # Build pushes the worker image to Vercel Container Registry.
+            # Public identifiers, not credentials.
+            github.workflows.build.vcr = {
+              teamId = "team_SWcJOnIajY83F2vPJLzgUMDe";
+              teamSlug = "quantile-co";
+              project = "quantile-co";
+            };
             flake.packages = {
               direnv = pkgs.direnv;
               renovate = factory.renovate.package;
@@ -169,6 +175,7 @@
               ".github/workflows/check.yaml" = copy factory.github.workflows.check.configFile;
               ".github/workflows/github.yaml" = copy factory.github.workflows.github.configFile;
               ".github/workflows/test.yaml" = copy factory.github.workflows.test.configFile;
+              ".github/workflows/build.yaml" = copy factory.github.workflows.build.configFile;
               ".github/renovate.json" = copy factory.renovate.configFile;
               ".github/workflows/renovate.yaml" = copy factory.github.workflows.renovate.configFile;
               ".semgrep/packs/typescript.yaml" = copy factory.semgrep.packs.typescript;
