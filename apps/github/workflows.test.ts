@@ -18,17 +18,18 @@ interface Step {
 }
 
 const mainOnly = "github.ref == 'refs/heads/main'";
-const mainEnvironment = { name: "main", deployment: false };
-
-// Jobs that can mint an OIDC token run in the main environment, which only
-// main can use, and run no repository code and no actions.
-function expectMainJob(job: {
-  if: string;
-  environment: unknown;
-  steps: Step[];
-}) {
+// Jobs that can mint an OIDC token run in their own environment, sign or
+// push, which only main can use, and run no repository code and no actions.
+function expectMainJob(
+  job: {
+    if: string;
+    environment: unknown;
+    steps: Step[];
+  },
+  environment: "sign" | "push",
+) {
   expect(job.if).toBe(mainOnly);
-  expect(job.environment).toEqual(mainEnvironment);
+  expect(job.environment).toEqual({ name: environment, deployment: false });
   expect(job.steps.every((step) => step.uses === undefined)).toBe(true);
 }
 
@@ -69,7 +70,7 @@ it.each(["check", "test"])(
     ).toBeUndefined();
     const sign = data.jobs.sign;
     expect(sign.needs).toBe("all");
-    expectMainJob(sign);
+    expectMainJob(sign, "sign");
     if (phase === "check") {
       expect(Object.keys(data.on).sort()).toEqual([
         "push",
@@ -99,10 +100,10 @@ it("builds by hand on main, then signs and pushes the worker image", () => {
       (step) => step.run?.includes("pnpm run github:build") === true,
     ),
   ).toBe(true);
-  expectMainJob(data.jobs.sign);
+  expectMainJob(data.jobs.sign, "sign");
   const push = data.jobs["push-vcr"];
   expect(push.needs).toBe("sign");
-  expectMainJob(push);
+  expectMainJob(push, "push");
   expect(push.permissions).toEqual({ contents: "read", "id-token": "write" });
   const env = (push.steps as Step[]).at(-1)?.env;
   expect(env).toMatchObject({
