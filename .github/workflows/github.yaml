@@ -54,7 +54,7 @@ jobs:
             --option trusted-public-keys 'cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY= quantile-co.cachix.org-1:OM+kQzUqP3Ija8QQMUxvQNs97u6PB5/s83ZJe7c9WIQ=' \
             --option require-sigs true /nix/store/gqfqbn5pp0id15zz4954m6bwypk2zcgq-nodejs-slim-26.13.1
           test "$(NIX_CONFIG="experimental-features = nix-command flakes" "$RUNNER_TEMP/nix-static" --store "local?root=$tools" eval --raw --expr \
-            '(builtins.fetchTree { type = "tarball"; url = "https://github.com/quantile-co/factory/archive/4a3e2820ddaaef66a05c75577eee07926592883c.tar.gz"; narHash = "sha256-asGUwve4L1FWdmfURcAtWleDncerQrGfebNbT01ehes="; }).outPath')" = /nix/store/vb6bafagslj080c799x19ggxhlk3x147-source
+            '(builtins.fetchTree { type = "tarball"; url = "https://github.com/quantile-co/factory/archive/660f3946da7497b42e38b56d49c06e84c3cf1b75.tar.gz"; narHash = "sha256-G7cU/dJLMYWLMJTJq/RXONSeWcIMUs8czlQJ89jmDHE="; }).outPath')" = /nix/store/1d9i8dhjjzn996p7sz2jgcnyws3njala-source
           # Node must load every library from this store, never through its
           # RUNPATH from the volume, so a failed listing fails the step.
           NIX_CONFIG="experimental-features = nix-command" "$nix" --store "local?root=$tools" \
@@ -70,7 +70,7 @@ jobs:
           fi
           LC_ALL=C "$tools/nix/store/r3hvhzl5fxhrgn0rfy5g7rda17702pj4-glibc-2.44-57/lib/ld-linux-x86-64.so.2" --inhibit-cache --library-path "$libraries" \
             "$tools/nix/store/gqfqbn5pp0id15zz4954m6bwypk2zcgq-nodejs-slim-26.13.1/bin/node" --openssl-config=/dev/null \
-            "$tools/nix/store/vb6bafagslj080c799x19ggxhlk3x147-source/packages/github/src/cache.ts" nix
+            "$tools/nix/store/1d9i8dhjjzn996p7sz2jgcnyws3njala-source/packages/github/src/cache.ts" nix
 
       - name: Check the caches
         env:
@@ -86,8 +86,8 @@ jobs:
             --option trusted-public-keys 'cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY= quantile-co.cachix.org-1:OM+kQzUqP3Ija8QQMUxvQNs97u6PB5/s83ZJe7c9WIQ=' \
             --option require-sigs true /nix/store/gqfqbn5pp0id15zz4954m6bwypk2zcgq-nodejs-slim-26.13.1 /nix/store/whn036b911g1mdbmjvwy1i2jis1kyq3x-namespace-cli-0.0.595
           test "$(NIX_CONFIG="experimental-features = nix-command flakes" "$RUNNER_TEMP/nix-static" eval --raw --expr \
-            '(builtins.fetchTree { type = "tarball"; url = "https://github.com/quantile-co/factory/archive/4a3e2820ddaaef66a05c75577eee07926592883c.tar.gz"; narHash = "sha256-asGUwve4L1FWdmfURcAtWleDncerQrGfebNbT01ehes="; }).outPath')" = /nix/store/vb6bafagslj080c799x19ggxhlk3x147-source
-          /nix/store/gqfqbn5pp0id15zz4954m6bwypk2zcgq-nodejs-slim-26.13.1/bin/node /nix/store/vb6bafagslj080c799x19ggxhlk3x147-source/packages/github/src/cache.ts
+            '(builtins.fetchTree { type = "tarball"; url = "https://github.com/quantile-co/factory/archive/660f3946da7497b42e38b56d49c06e84c3cf1b75.tar.gz"; narHash = "sha256-G7cU/dJLMYWLMJTJq/RXONSeWcIMUs8czlQJ89jmDHE="; }).outPath')" = /nix/store/1d9i8dhjjzn996p7sz2jgcnyws3njala-source
+          /nix/store/gqfqbn5pp0id15zz4954m6bwypk2zcgq-nodejs-slim-26.13.1/bin/node /nix/store/1d9i8dhjjzn996p7sz2jgcnyws3njala-source/packages/github/src/cache.ts
 
       - name: Install Nix
         uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31.11.5
