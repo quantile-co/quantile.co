@@ -2,7 +2,7 @@
   description = "Quantile marketing site";
 
   inputs = {
-    factory.url = "github:quantile-co/factory/4ddaf5ee158d007e6b2d4acb00a8b37b113f6ada";
+    factory.url = "github:quantile-co/factory/6403c42a99a2fd33b383c5a3ce0b8f52ed98d5ef";
     nixpkgs.follows = "factory/nixpkgs";
   };
 
@@ -28,6 +28,8 @@
         in
         {
           quantile-co.factory = {
+            # Workflow steps run Factory's GitHub package from this pinned revision.
+            github.workflows.source = inputs.factory;
             nixcache = {
               publicKey = "quantile-co-cache-1:BTf3y3kWIqF9UNZxQa4DeLAnYLHqnHDKhTPPeKbo8bg=";
               signingSecret = "sec_nbsm8f42nk";

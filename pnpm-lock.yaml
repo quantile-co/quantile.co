@@ -192,8 +192,8 @@ importers:
         specifier: 1.98.0
         version: 1.98.0
       '@quantile-co/factory':
-        specifier: 0.4.0
-        version: 0.4.0
+        specifier: 0.5.0
+        version: 0.5.0
       '@types/node':
         specifier: 26.6.12
         version: 26.6.12
@@ -1765,8 +1765,8 @@ packages:
   '@polka/url@1.0.0-next.29':
     resolution: {integrity: sha512-wwQAWhWSuHaag8c4q/KN/vCoeOJYshAIvMQwD4GpSb3OiZklFfvAgmj0VCBBImRpuF/aFgIRzllXlVX93Jevww==}
 
-  '@quantile-co/factory@0.4.0':
-    resolution: {integrity: sha512-bvFv0t35OPiN/CylyA8aBwkyvTm9dgJLkS00IWD2j8VHyLdpWlkHqhWbppLgqFkzxChcFpeSDiEFXnGeTPgwvg==}
+  '@quantile-co/factory@0.5.0':
+    resolution: {integrity: sha512-cJ5/6Itt9ph38aMiAArFhVBUZwWjTSpiZFjAn55kau4Y++nK5sZVrFKxztTpshqYp2rHigv+Ce2km21jpkiWlg==}
     engines: {node: 26.x}
     hasBin: true
 
@@ -4347,7 +4347,7 @@ snapshots:
 
   '@polka/url@1.0.0-next.29': {}
 
-  '@quantile-co/factory@0.4.0': {}
+  '@quantile-co/factory@0.5.0': {}
 
   '@rolldown/binding-android-arm-eabi@1.2.15':
     optional: true

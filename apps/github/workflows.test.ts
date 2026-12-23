@@ -106,9 +106,9 @@ it("builds by hand on main, then signs and pushes the worker image", () => {
   expect(push.permissions).toEqual({ contents: "read", "id-token": "write" });
   const env = (push.steps as Step[]).at(-1)?.env;
   expect(env).toMatchObject({
-    VERCEL_TEAM_ID: "team_SWcJOnIajY83F2vPJLzgUMDe",
-    VERCEL_TEAM_SLUG: "quantile-co",
-    VERCEL_PROJECT: "quantile-co",
+    QUANTILE_FACTORY_VERCEL_TEAM_ID: "team_SWcJOnIajY83F2vPJLzgUMDe",
+    QUANTILE_FACTORY_VERCEL_TEAM_SLUG: "quantile-co",
+    QUANTILE_FACTORY_VERCEL_PROJECT: "quantile-co",
   });
   expect(JSON.stringify(data)).not.toMatch(/\bsecrets\.|\bvars\./);
 });
