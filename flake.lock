@@ -46,34 +46,34 @@
         "semgrep-rules": "semgrep-rules"
       },
       "locked": {
-        "lastModified": 1798045862,
-        "narHash": "sha256-cko5i+H1UrR9nad6tKN4hqgExxdhfYfOowbo2u5KkW0=",
+        "lastModified": 1798152741,
+        "narHash": "sha256-Myshq4t4+yv8z/8DvXp9iHsMq59oCEVS+7u4lo3Alto=",
         "owner": "quantile-co",
         "repo": "factory",
-        "rev": "dbe8dc0c98f26b356f9c9c922d76a9d7f0a73177",
+        "rev": "acea4180084202956b44ab0f4c2cfcb6fd3f5682",
         "type": "github"
       },
       "original": {
         "owner": "quantile-co",
         "repo": "factory",
-        "rev": "dbe8dc0c98f26b356f9c9c922d76a9d7f0a73177",
+        "rev": "acea4180084202956b44ab0f4c2cfcb6fd3f5682",
         "type": "github"
       }
     },
     "factory_2": {
       "flake": false,
       "locked": {
-        "lastModified": 1797981711,
-        "narHash": "sha256-Fk+bS2+WwUkj3aFYTiXaLg/gtYwpikdqQTHGQ4SagZE=",
+        "lastModified": 1798144716,
+        "narHash": "sha256-vOrb62wK3RII+IGiQR9+gdljnMQevn0+OLG9ZQqg3+A=",
         "owner": "quantile-co",
         "repo": "factory",
-        "rev": "d71ae869bb6994382f6e4c6cdc1bdbae877c8424",
+        "rev": "966eefbda94ee853f91c498e45bcd5ef1864cc5b",
         "type": "github"
       },
       "original": {
         "owner": "quantile-co",
         "repo": "factory",
-        "rev": "d71ae869bb6994382f6e4c6cdc1bdbae877c8424",
+        "rev": "966eefbda94ee853f91c498e45bcd5ef1864cc5b",
         "type": "github"
       }
     },

@@ -44,7 +44,6 @@ Open <http://localhost:3000>.
 
 ```sh
 pnpm run check
-pnpm run fix
 ```
 
 ### Tests

@@ -10,29 +10,28 @@
   "scripts": {
     "prepare": "husky",
     "dev": "pnpm --filter @quantile-co/quantile.co-web run dev",
-    "check": "TURBO_CACHE=\"${TURBO_CACHE:-local:rw}\" turbo run check && factory-repo check",
-    "fix": "factory-repo fix",
+    "check": "TURBO_CACHE=\"${TURBO_CACHE:-local:rw}\" turbo run check && factory check",
     "test": "pnpm run check && TURBO_CACHE=\"${TURBO_CACHE:-local:rw}\" turbo run test",
     "build": "TURBO_CACHE=\"${TURBO_CACHE:-local:rw}\" turbo run build",
     "storybook": "pnpm --filter @quantile-co/quantile.co-web run storybook",
     "build:storybook": "pnpm --filter @quantile-co/quantile.co-web run build:storybook",
     "test:storybook": "pnpm --filter @quantile-co/quantile.co-web run test:storybook",
-    "github:check": "factory-github check",
-    "github:test": "factory-github test",
-    "github:build": "factory-github build --daemon worker=.#worker-image",
-    "github:code-quality": "factory-github code-quality"
+    "skills:sync": "skills sync --agent amp --copy --yes --no-telemetry --no-frozen-lockfile --no-gitignore --no-remote --include '@quantile-co/factory-*'"
   },
   "devDependencies": {
     "@oxlint/plugins": "1.98.0",
-    "@quantile-co/factory": "0.7.1",
+    "@quantile-co/factory-amp": "0.8.1",
+    "@quantile-co/factory-cli": "0.8.1",
+    "@quantile-co/factory-shared": "0.8.1",
     "@types/node": "26.6.12",
     "husky": "9.1.7",
     "knip": "6.56.2",
     "oxfmt": "0.83.0",
     "oxlint": "1.98.0",
-    "oxlint-tsgolint": "7.0.2009",
+    "oxlint-tsgolint": "7.1.2000",
+    "skills": "1.12.2",
     "turbo": "2.11.14",
-    "typescript": "7.0.2",
+    "typescript": "7.1.2",
     "vitest": "5.1.2"
   }
 }

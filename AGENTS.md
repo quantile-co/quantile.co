@@ -32,7 +32,7 @@ a revision in three steps: run Test on `main`; run Build on `main`, whose
 Push > VCR job pushes the Nix worker image (`.#worker-image`) to Vercel Container
 Registry tagged with that revision, using registry-only OIDC; then an owner
 pushes the same revision to `production`. Build never writes to Git. Factory
-generates Build: its Build job runs `factory-github build --daemon` without an
+generates Build: its Build job runs Factory's Worker with `build --daemon` without an
 OIDC token, Sign checks the image, and Push > VCR pushes it from the `main`
 environment. `flake.nix` supplies only this site's Vercel team, project and
 daemon. `vercel.ts` writes the worker

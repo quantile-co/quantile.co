@@ -4,7 +4,13 @@
     ".": {
       "entry": ["vercel.ts"],
       "ignore": [".semgrep/tests/**", ".amp/plugins/factory.ts"],
-      "ignoreDependencies": ["oxfmt", "oxlint", "oxlint-tsgolint"]
+      "ignoreDependencies": [
+        "@quantile-co/factory-amp",
+        "@quantile-co/factory-shared",
+        "oxfmt",
+        "oxlint",
+        "oxlint-tsgolint"
+      ]
     }
   }
 }

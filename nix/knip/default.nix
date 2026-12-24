@@ -15,7 +15,10 @@
               ".amp/plugins/factory.ts"
             ];
             # The repository CLI runs Oxlint, its type-aware linter and Oxfmt.
+            # Amp loads the plugin package, and skills sync copies Shared's skill.
             ignoreDependencies = [
+              "@quantile-co/factory-amp"
+              "@quantile-co/factory-shared"
               "oxfmt"
               "oxlint"
               "oxlint-tsgolint"

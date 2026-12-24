@@ -42,7 +42,7 @@ it.each(["check", "test"])(
     const job = data.jobs.all;
     expect(job.permissions).toBeUndefined();
     expect(job.environment).toBeUndefined();
-    // Every code job mounts the repository's own volume.
+    // Every job that runs repository code mounts the repository's own volume.
     expect(job["runs-on"]).toMatch(
       /;overrides\.cache-tag=repo-\$\{\{ github\.repository_id \}\}$/,
     );
@@ -51,14 +51,12 @@ it.each(["check", "test"])(
       steps.find((step) => step.uses?.startsWith("actions/checkout@") === true)
         ?.with?.["persist-credentials"],
     ).toBe(false);
+    // The pinned Worker runs the phase's script; the repository supplies none.
     expect(
-      steps.find(
-        (step) =>
-          step.run?.includes(
-            phase === "check"
-              ? "pnpm run github:check"
-              : "pnpm run github:test",
-          ) === true,
+      steps.find((step) =>
+        new RegExp(`/apps/worker/src/index\\.ts ${phase}$`).test(
+          step.run?.trim() ?? "",
+        ),
       ),
     ).toBeDefined();
     expect(JSON.stringify(data)).not.toMatch(/\bsecrets\b|actions\/cache@/);
@@ -96,8 +94,10 @@ it("builds by hand on main, then signs and pushes the worker image", () => {
   expect(build.permissions).toBeUndefined();
   expect(build.environment).toBeUndefined();
   expect(
-    (build.steps as Step[]).some(
-      (step) => step.run?.includes("pnpm run github:build") === true,
+    (build.steps as Step[]).some((step) =>
+      /\/apps\/worker\/src\/index\.ts build --daemon 'worker=\.#worker-image'$/m.test(
+        step.run ?? "",
+      ),
     ),
   ).toBe(true);
   expectMainJob(data.jobs.sign, "sign");

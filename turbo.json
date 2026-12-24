@@ -28,9 +28,6 @@
     "check": {
       "cache": false
     },
-    "fix": {
-      "cache": false
-    },
     "test": {
       "cache": false
     }
