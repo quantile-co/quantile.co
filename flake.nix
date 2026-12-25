@@ -2,7 +2,7 @@
   description = "Quantile marketing site";
 
   inputs = {
-    factory.url = "github:quantile-co/factory/cfdb2435ea829af024fa71cb0194bf862b08b1fe";
+    factory.url = "github:quantile-co/factory/e03629b49927722e85f3dfbb02d817584f33f375";
     nixpkgs.follows = "factory/nixpkgs";
   };
 
@@ -174,41 +174,6 @@
               ".semgrep/packs/typescript.yaml" = copy factory.semgrep.packs.typescript;
               ".semgrep/packs/github-actions.yaml" = copy factory.semgrep.packs.github-actions;
               ".semgrepignore" = copy factory.semgrep.ignoreFile;
-              "apps/web/src/app/favicon.ico" = copy "${factory.brand.directory}/favicon.ico";
-              "apps/web/src/app/icon.svg" = copy "${factory.brand.directory}/icon.svg";
-              "apps/web/src/app/apple-icon.png" = copy "${factory.brand.directory}/apple-icon.png";
-              "apps/web/src/app/opengraph-image.png" = copy "${factory.brand.directory}/social-1200x630.png";
-              "apps/web/src/app/opengraph-image.alt.txt" =
-                copy "${factory.brand.directory}/social-1200x630.alt.txt";
-              "apps/web/src/app/twitter-image.png" = copy "${factory.brand.directory}/social-1200x630.png";
-              "apps/web/src/app/twitter-image.alt.txt" =
-                copy "${factory.brand.directory}/social-1200x630.alt.txt";
-              "apps/web/src/app/(root)/brand/opengraph-image.png" =
-                copy "${factory.brand.directory}/brand-social-1200x630.png";
-              "apps/web/src/app/(root)/brand/opengraph-image.alt.txt" =
-                copy "${factory.brand.directory}/brand-social-1200x630.alt.txt";
-              "apps/web/src/app/(root)/brand/twitter-image.png" =
-                copy "${factory.brand.directory}/brand-social-1200x630.png";
-              "apps/web/src/app/(root)/brand/twitter-image.alt.txt" =
-                copy "${factory.brand.directory}/brand-social-1200x630.alt.txt";
-              "apps/web/public/images/brand/social-preview-1200x630.png" =
-                copy "${factory.brand.directory}/social-1200x630.png";
-              "apps/web/public/images/brand/logo-dark.svg" = copy "${factory.brand.directory}/logo-dark.svg";
-              "apps/web/public/images/brand/logo-light.svg" = copy "${factory.brand.directory}/logo-light.svg";
-              "apps/web/public/images/brand/logo-dark-1024.png" =
-                copy "${factory.brand.directory}/logo-dark-1024.png";
-              "apps/web/public/images/brand/logo-light-1024.png" =
-                copy "${factory.brand.directory}/logo-light-1024.png";
-              "apps/web/public/images/brand/wordmark-dark.svg" =
-                copy "${factory.brand.directory}/wordmark-dark.svg";
-              "apps/web/public/images/brand/wordmark-light.svg" =
-                copy "${factory.brand.directory}/wordmark-light.svg";
-              "apps/web/public/images/brand/wordmark-dark-1600.png" =
-                copy "${factory.brand.directory}/wordmark-dark-1600.png";
-              "apps/web/public/images/brand/wordmark-light-1600.png" =
-                copy "${factory.brand.directory}/wordmark-light-1600.png";
-              "apps/web/public/images/brand/x-header-1500x500.png" =
-                copy "${factory.brand.directory}/x-header-1500x500.png";
             };
           };
         };

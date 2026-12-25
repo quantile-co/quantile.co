@@ -5,11 +5,15 @@
       "entry": ["vercel.ts"],
       "ignore": [".semgrep/tests/**", ".amp/plugins/factory.ts"],
       "ignoreDependencies": [
+        "@fontsource/prompt",
         "@quantile-co/factory-amp",
         "@quantile-co/factory-shared",
         "oxfmt",
         "oxlint",
-        "oxlint-tsgolint"
+        "oxlint-tsgolint",
+        "fontkit",
+        "png-to-ico",
+        "sharp"
       ]
     }
   }

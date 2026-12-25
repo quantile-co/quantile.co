@@ -15,13 +15,18 @@
               ".amp/plugins/factory.ts"
             ];
             # The repository CLI runs Oxlint, its type-aware linter and Oxfmt.
-            # Amp loads the plugin package, and skills sync copies Shared's skill.
+            # Amp loads the plugin package, and skills sync copies Shared's skill,
+            # whose brand generator imports the font, fontkit, png-to-ico and sharp.
             ignoreDependencies = [
+              "@fontsource/prompt"
               "@quantile-co/factory-amp"
               "@quantile-co/factory-shared"
               "oxfmt"
               "oxlint"
               "oxlint-tsgolint"
+              "fontkit"
+              "png-to-ico"
+              "sharp"
             ];
           };
         };
