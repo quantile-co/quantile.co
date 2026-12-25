@@ -1,6 +1,3 @@
-# Never expose legacy local state from existing worktrees.
-.devenv/
-.devenv.flake.nix
 .direnv/
 node_modules/
 dist/
@@ -21,12 +18,6 @@ next-env.d.ts
 # Skills that orb setup copies from Factory's packages, and the lockfile it writes.
 /.agents/skills/quantile-brand/
 /skills-lock.json
-
-# Legacy memory is preserved read-only; keep local recovery and indexes private.
-/.pi/memory/SCRATCHPAD.md
-/.pi/memory/recovery/
-/.qmd/index.sqlite*
-/.qmd/.qmd-embed.lock
 
 # Application build output, local credentials and development artifacts.
 .quantile/
