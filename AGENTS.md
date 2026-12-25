@@ -6,6 +6,8 @@ quantile.co is the public `quantile-co/quantile.co` marketing site.
 pointers to repository entry points. Do not add policies, decisions, runbooks,
 implementation details or session notes here; Git history keeps them.
 
+**README edits require explicit approval.** Preserve approved marketing copy.
+
 ## Repository map
 
 - [README.md](README.md): setup and development entry points.
