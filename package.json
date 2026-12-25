@@ -21,9 +21,9 @@
   "devDependencies": {
     "@fontsource/prompt": "5.3.1",
     "@oxlint/plugins": "1.98.0",
-    "@quantile-co/factory-amp": "0.9.0",
-    "@quantile-co/factory-cli": "0.9.0",
-    "@quantile-co/factory-shared": "0.9.0",
+    "@quantile-co/factory-amp": "0.9.1",
+    "@quantile-co/factory-cli": "0.9.1",
+    "@quantile-co/factory-shared": "0.9.1",
     "@types/node": "26.6.12",
     "fontkit": "2.0.4",
     "husky": "9.1.7",
