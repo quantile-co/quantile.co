@@ -192,14 +192,14 @@ importers:
         specifier: 1.98.0
         version: 1.98.0
       '@quantile-co/factory-amp':
-        specifier: 0.8.1
-        version: 0.8.1
+        specifier: 0.9.0
+        version: 0.9.0
       '@quantile-co/factory-cli':
-        specifier: 0.8.1
-        version: 0.8.1
+        specifier: 0.9.0
+        version: 0.9.0
       '@quantile-co/factory-shared':
-        specifier: 0.8.1
-        version: 0.8.1
+        specifier: 0.9.0
+        version: 0.9.0
       '@types/node':
         specifier: 26.6.12
         version: 26.6.12
@@ -1774,17 +1774,17 @@ packages:
   '@polka/url@1.0.0-next.29':
     resolution: {integrity: sha512-wwQAWhWSuHaag8c4q/KN/vCoeOJYshAIvMQwD4GpSb3OiZklFfvAgmj0VCBBImRpuF/aFgIRzllXlVX93Jevww==}
 
-  '@quantile-co/factory-amp@0.8.1':
-    resolution: {integrity: sha512-N7LkzxQnd1xhoshM0tliNuZ6cMD22ijoTbmRZnBUkj+HbJ3Ew1KDT+fwmXGzWJCXkzoxLvhsJeoxEW/jCYRV+A==}
+  '@quantile-co/factory-amp@0.9.0':
+    resolution: {integrity: sha512-Qu0nx9SIIny5gaOa2H/V5YhlRJDhBQiz1ctU4OVvuRj+RyEC4saNln4vI7de74gqi9p8Kng+j3GfhMWmUl1/Zw==}
 
-  '@quantile-co/factory-cli@0.8.1':
-    resolution: {integrity: sha512-xWDW4ojFvIlslQBs98p7WXvSQNffwdTUqGyFFvTHSmzwdGwT0wzqHySGO6EdjpFYvKf+yPs97B3zV4mXiDQh4w==}
+  '@quantile-co/factory-cli@0.9.0':
+    resolution: {integrity: sha512-4jCC4BgblfPePwLs30Jn9/GMWHJa50sFjd2Wfyy1srfTYDjOpE7YQZeDUr1lZwWJ5rA4xjuFiqHnncpXTLJ0bA==}
     cpu: [x64]
     os: [linux]
     hasBin: true
 
-  '@quantile-co/factory-shared@0.8.1':
-    resolution: {integrity: sha512-pxpY6a+SgnIldZcDA+whiI6rpzEDPox5kiz20xYPj9jogTFvCk8s/zjNGaYIgOsg8xY/rfL11CSOH33ccG0xLQ==}
+  '@quantile-co/factory-shared@0.9.0':
+    resolution: {integrity: sha512-p3EQor/ZkxgacodwEy9Ipcf4Fpmm28ki6EOU8T7pW5eVhTePz0aoLB5TJ44fcZr5+09QYMcZzUX9g3/lTZTtSg==}
     engines: {node: 26.x}
 
   '@rolldown/binding-android-arm-eabi@1.2.15':
@@ -4507,11 +4507,11 @@ snapshots:
 
   '@polka/url@1.0.0-next.29': {}
 
-  '@quantile-co/factory-amp@0.8.1': {}
+  '@quantile-co/factory-amp@0.9.0': {}
 
-  '@quantile-co/factory-cli@0.8.1': {}
+  '@quantile-co/factory-cli@0.9.0': {}
 
-  '@quantile-co/factory-shared@0.8.1': {}
+  '@quantile-co/factory-shared@0.9.0': {}
 
   '@rolldown/binding-android-arm-eabi@1.2.15':
     optional: true

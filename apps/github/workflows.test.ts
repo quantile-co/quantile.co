@@ -51,10 +51,10 @@ it.each(["check", "test"])(
       steps.find((step) => step.uses?.startsWith("actions/checkout@") === true)
         ?.with?.["persist-credentials"],
     ).toBe(false);
-    // The pinned Worker runs the phase's script; the repository supplies none.
+    // The pinned Worker binary runs the phase's script; the repository supplies none.
     expect(
       steps.find((step) =>
-        new RegExp(`/apps/worker/src/index\\.ts ${phase}$`).test(
+        new RegExp(`"\\$RUNNER_TEMP/factory-worker" ${phase}$`).test(
           step.run?.trim() ?? "",
         ),
       ),
@@ -95,7 +95,7 @@ it("builds by hand on main, then signs and pushes the worker image", () => {
   expect(build.environment).toBeUndefined();
   expect(
     (build.steps as Step[]).some((step) =>
-      /\/apps\/worker\/src\/index\.ts build --daemon 'worker=\.#worker-image'$/m.test(
+      /"\$RUNNER_TEMP\/factory-worker" build --daemon 'worker=\.#worker-image'$/m.test(
         step.run ?? "",
       ),
     ),

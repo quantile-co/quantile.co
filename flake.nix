@@ -2,7 +2,7 @@
   description = "Quantile marketing site";
 
   inputs = {
-    factory.url = "github:quantile-co/factory/acea4180084202956b44ab0f4c2cfcb6fd3f5682";
+    factory.url = "github:quantile-co/factory/cfdb2435ea829af024fa71cb0194bf862b08b1fe";
     nixpkgs.follows = "factory/nixpkgs";
   };
 
@@ -10,11 +10,8 @@
     inputs:
     let
       lib = inputs.nixpkgs.lib;
-      systems = [
-        "x86_64-linux"
-        "aarch64-linux"
-        "aarch64-darwin"
-      ];
+      # Linux x64 only for now, the one platform Factory's binaries target.
+      systems = [ "x86_64-linux" ];
       project =
         { config, pkgs, ... }:
         let
@@ -28,12 +25,6 @@
         in
         {
           quantile-co.factory = {
-            # Workflow steps run Factory's Worker from this pinned revision.
-            github.workflows.source = inputs.factory;
-            nixcache = {
-              publicKey = "quantile-co-cache-1:BTf3y3kWIqF9UNZxQa4DeLAnYLHqnHDKhTPPeKbo8bg=";
-              signingSecret = "sec_nbsm8f42nk";
-            };
             # Build pushes the worker image to Vercel Container Registry.
             # Public identifiers, not credentials.
             github.workflows.build.vcr = {
@@ -45,14 +36,13 @@
             flake.packages = {
               direnv = pkgs.direnv;
               renovate = factory.renovate.package;
-            }
-            // lib.optionalAttrs (pkgs.stdenv.hostPlatform.system == "x86_64-linux") {
               # Vercel runs daemons on linux/amd64 only.
               worker-image = site.worker.image;
             };
             flake.devShell = {
               shellHook = lib.concatStringsSep "\n" [
                 factory.files.shellHook
+                factory.amp.nixcache.shellHook
                 ''
                   export NEXT_TELEMETRY_DISABLED=1
                   export PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH="${factory.playwright.withVersion (builtins.fromJSON (builtins.readFile ./apps/web/package.json)).devDependencies.playwright}/bin/chromium-headless-shell"
@@ -88,12 +78,10 @@
                 agents.antigravity-cli
                 agents.hunk
                 factory.langfuse.package
-                factory.amp.nixcache.package
-                factory.prek.package
-                factory.prek.tools.package
-                factory.nixfmt.package
-                factory.deadnix.package
-                factory.statix.package
+                pkgs.commitizen
+                pkgs.nixfmt
+                pkgs.deadnix
+                pkgs.statix
                 factory.editorconfig.checker.package
                 factory.markdownlint-cli2.package
               ];
@@ -120,6 +108,10 @@
                 source = factory.turbo.configFile;
                 mode = "seed";
               };
+              "factory.json" = {
+                source = factory.flake.factoryJsonFile;
+                mode = "seed";
+              };
               "LICENSE" = copy factory.license.mitFile;
               "NOTICE.md" = copy factory.license.noticeFile;
               ".gitignore" = copy site.git.ignoreFile;
@@ -131,7 +123,6 @@
               ".editorconfig" = copy factory.editorconfig.configFile;
               ".editorconfig-checker.json" = copy site.editorconfig.checker.configFile;
               ".markdownlint-cli2.jsonc" = copy factory.markdownlint-cli2.configFile;
-              ".pre-commit-config.yaml" = copy factory.prek.configFile;
               ".gitleaks.toml" = copy factory.gitleaks.configFile;
               ".cz.toml" = copy factory.commitizen.configFile;
               ".shellcheckrc" = copy factory.shellcheck.configFile;
@@ -174,8 +165,6 @@
                 }
               );
               ".github/actionlint.yaml" = copy factory.actionlint.configFile;
-              ".github/check.json" = copy factory.check.configFile;
-              ".github/check-squared.json" = copy factory.check.configFile;
               ".github/workflows/check.yaml" = copy factory.github.workflows.check.configFile;
               ".github/workflows/audit.yaml" = copy factory.github.workflows.audit.configFile;
               ".github/workflows/test.yaml" = copy factory.github.workflows.test.configFile;
