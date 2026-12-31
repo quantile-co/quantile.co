@@ -12,7 +12,7 @@ minimumReleaseAgeExclude:
 
 # Remove when the Storybook docgen plugin updates its glob dependency.
 overrides:
-  '@joshwooding/vite-plugin-react-docgen-typescript@0.7.0>glob': 14.0.9
+  '@joshwooding/vite-plugin-react-docgen-typescript@0.7.0>glob': 15.0.14
 
 allowBuilds:
   esbuild: false
